@@ -15,11 +15,11 @@ import PaymentPlansSection from "@/components/PaymentPlansSection";
 export const metadata: Metadata = {
   title: "In-Person Dog Training",
   description:
-    "Hands-on, in-person dog training with certified Cali K9 trainers. 12-session and Elite 24-session packages, plus VIP one-on-one training. San Jose, North Hollywood, Brooklyn & Miami.",
+    "Hands-on, in-person dog training with certified Cali K9 trainers. VIP one-on-one training, plus Elite 24-session and 12-session packages. San Jose, North Hollywood, Brooklyn & Miami.",
   openGraph: {
     title: "In-Person Dog Training | Cali K9\u00ae",
     description:
-      "Hands-on, in-person dog training with certified Cali K9 trainers. 12-session and Elite 24-session packages, plus VIP one-on-one training. San Jose, North Hollywood, Brooklyn & Miami.",
+      "Hands-on, in-person dog training with certified Cali K9 trainers. VIP one-on-one training, plus Elite 24-session and 12-session packages. San Jose, North Hollywood, Brooklyn & Miami.",
     url: "https://calik9.com/in-person",
     images: ["https://calik9.com/images/cdn/66a311486dce452f20d2ffcd.webp"],
   },
@@ -110,30 +110,37 @@ export default function InPersonPage() {
       >
         <hr className="border-0 border-t border-white/[0.12] mt-0 mb-9" />
 
-        {/* ── In-Person Dog Training Package (12 Sessions) ── */}
-        <PackageHeading as="h2">
-          In-Person Dog Training Package (12 Sessions)
-        </PackageHeading>
-        <p className="font-ui text-sm tracking-[1px] text-white/55 -mt-2 mb-5">
-          (for dogs with no aggression or anxiety issues)
+        {/* ── VIP Dog Training ── */}
+        <PackageHeading as="h2">VIP Dog Training</PackageHeading>
+
+        <p className="font-body text-base text-white/70 leading-relaxed mb-6">
+          Cali K9&rsquo;s VIP package delivers one-on-one, fully personalized
+          training tailored to your dog&rsquo;s needs, lifestyle, and goals.
+          Sessions focus on advanced skills including reliable off-leash
+          obedience, professional service-dog task training, and specialized
+          behaviors for high-performance or lifestyle demands. With flexible
+          scheduling, premium support, and measurable progress plans, this
+          program is ideal for owners who want elite results and lasting
+          reliability.
         </p>
 
         <PackageList
           title="What's Included:"
           items={[
-            { text: "2 Private Training Sessions", bold: true },
-            "2 Semi-Private Sessions",
-            "4 Group Classes",
-            "4 Group Zoom Classes",
+            { text: "10 VIP Sessions", bold: true },
+            { text: "Dog Training Starter Kit", bold: true },
+            "1 Year of Group Classes",
+            "1 Year of Group Zoom Classes",
             "Obedience",
             "Socialization",
-            "Urban Agility",
+            "Agility",
+            "Behavior Modification",
             "Problem Solving Techniques",
           ]}
         />
 
         <PriceBlock
-          price="$1,497"
+          price="$5,997"
           note="one-time · Payment plans available"
         />
 
@@ -166,37 +173,30 @@ export default function InPersonPage() {
 
         <hr className="border-0 border-t border-white/[0.12] my-9" />
 
-        {/* ── VIP Dog Training ── */}
-        <PackageHeading as="h2">VIP Dog Training</PackageHeading>
-
-        <p className="font-body text-base text-white/70 leading-relaxed mb-6">
-          Cali K9&rsquo;s VIP package delivers one-on-one, fully personalized
-          training tailored to your dog&rsquo;s needs, lifestyle, and goals.
-          Sessions focus on advanced skills including reliable off-leash
-          obedience, professional service-dog task training, and specialized
-          behaviors for high-performance or lifestyle demands. With flexible
-          scheduling, premium support, and measurable progress plans, this
-          program is ideal for owners who want elite results and lasting
-          reliability.
+        {/* ── In-Person Dog Training Package (12 Sessions) ── */}
+        <PackageHeading as="h2">
+          In-Person Dog Training Package (12 Sessions)
+        </PackageHeading>
+        <p className="font-ui text-sm tracking-[1px] text-white/55 -mt-2 mb-5">
+          (for dogs with no aggression or anxiety issues)
         </p>
 
         <PackageList
           title="What's Included:"
           items={[
-            { text: "10 VIP Sessions", bold: true },
-            { text: "Dog Training Starter Kit", bold: true },
-            "1 Year of Group Classes",
-            "1 Year of Group Zoom Classes",
+            { text: "2 Private Training Sessions", bold: true },
+            "2 Semi-Private Sessions",
+            "4 Group Classes",
+            "4 Group Zoom Classes",
             "Obedience",
             "Socialization",
-            "Agility",
-            "Behavior Modification",
+            "Urban Agility",
             "Problem Solving Techniques",
           ]}
         />
 
         <PriceBlock
-          price="$5,997"
+          price="$1,497"
           note="one-time · Payment plans available"
         />
 
