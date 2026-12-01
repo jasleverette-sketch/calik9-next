@@ -99,6 +99,9 @@ type Submission = {
   // Which of the three result pages the visitor was shown (mixed dogs are
   // resolved to their dominant profile client-side).
   resultType?: "pushy" | "fearful" | "untrained";
+  // Where the assessment was taken when it isn't the assessment page itself,
+  // e.g. "masterclass-thank-you" → tag quiz-entry-masterclass-thank-you.
+  entry?: string;
   // Where the visitor came from (components/AttributionCapture.tsx).
   attribution?: Record<string, string | undefined>;
   answers: Record<string, string | number | string[] | undefined>;
@@ -240,6 +243,8 @@ export async function POST(req: Request) {
   // the profile whose result page they actually saw.
   const tags = ["quiz-completed", `quiz-${tier}`];
   if (resultType) tags.push(`quiz-result-${resultType}`);
+  const entry = slug(asText(body.entry));
+  if (entry) tags.push(`quiz-entry-${entry}`);
   const dog = asText(a.dogType).toLowerCase();
   if (dog.startsWith("pushy")) tags.push("quiz-dog-pushy");
   else if (dog.startsWith("fearful")) tags.push("quiz-dog-fearful");

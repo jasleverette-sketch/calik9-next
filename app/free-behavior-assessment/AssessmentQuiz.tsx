@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { readAttribution } from "@/lib/attribution";
-import { SESSIONS } from "@/lib/masterclass-sessions";
+import { nextOccurrence, SESSIONS } from "@/lib/masterclass-sessions";
 import { DOG_TYPES, SESSION_KEY, resolveDogType, type SessionResult } from "./results/content";
 
 // After the contact gate, the visitor is sent to one of three real result
@@ -163,8 +163,35 @@ function ContinueButton({ onClick, className = "" }: { onClick: () => void; clas
 // mode "masterclass" (/free-masterclass/assessment): the contact step also
 // registers them for the next live masterclass through /api/masterclass/register
 // (tags mc-registered + mc-form-assessment), and the result page confirms the seat.
-export default function AssessmentQuiz({ mode = "results" }: { mode?: "results" | "masterclass" } = {}) {
+// mode "registered" (/free-masterclass/thank-you): they already registered
+// through the GHL form, so the contact step is pre-filled from GHL's saved
+// contact (localStorage "_ud") and the result page confirms the seat. Tagged
+// quiz-entry-masterclass-thank-you. No Lead pixel (the thank-you page fired it).
+type QuizMode = "results" | "masterclass" | "registered";
+
+const GHL_LOCATION_ID = "9RVPGbjB6dCgPVsRbKEE";
+
+// The contact GHL's form embed saved on this domain when they registered.
+function ghlStickyContact(): { name: string; email: string; phone: string } | null {
+  try {
+    const raw = window.localStorage.getItem("_ud");
+    const u = raw
+      ? (JSON.parse(raw) as { full_name?: string; first_name?: string; last_name?: string; email?: string; phone?: string; location_id?: string })
+      : null;
+    if (!u || u.location_id !== GHL_LOCATION_ID || !u.email) return null;
+    return {
+      name: u.full_name || [u.first_name, u.last_name].filter(Boolean).join(" "),
+      email: u.email,
+      phone: u.phone || "",
+    };
+  } catch {
+    return null;
+  }
+}
+
+export default function AssessmentQuiz({ mode = "results" }: { mode?: QuizMode } = {}) {
   const registerForMasterclass = mode === "masterclass";
+  const alreadyRegistered = mode === "registered";
   const router = useRouter();
   const [consent, setConsent] = useState(false);
   const [step, setStep] = useState<Step>(1);
@@ -193,7 +220,17 @@ export default function AssessmentQuiz({ mode = "results" }: { mode?: "results" 
   const goNext = (from: Step) => {
     setHistory((h) => [...h, from]);
     if (typeof from === "number") {
-      setStep(from < TOTAL_STEPS ? from + 1 : "contact");
+      const next = from < TOTAL_STEPS ? from + 1 : "contact";
+      // Already registered: fill the contact step from GHL's saved contact.
+      if (next === "contact" && alreadyRegistered) {
+        const c = ghlStickyContact();
+        if (c) {
+          setFirstName((v) => v || c.name);
+          setEmail((v) => v || c.email);
+          setPhone((v) => v || c.phone);
+        }
+      }
+      setStep(next);
     }
   };
 
@@ -282,8 +319,20 @@ export default function AssessmentQuiz({ mode = "results" }: { mode?: "results" 
     // Base pixel (init + PageView) loads globally in the root layout.
     const w = window as typeof window & { fbq?: (...args: unknown[]) => void };
     if (typeof w.fbq === "function") {
-      w.fbq("track", "Lead");
-      if (registerForMasterclass) w.fbq("track", "CompleteRegistration");
+      if (alreadyRegistered) {
+        // The thank-you page already counted this person as a Lead.
+        w.fbq("trackCustom", "AssessmentCompleted");
+      } else {
+        w.fbq("track", "Lead");
+        if (registerForMasterclass) w.fbq("track", "CompleteRegistration");
+      }
+    }
+    if (alreadyRegistered) {
+      try {
+        registration = { session: nextOccurrence(SESSIONS[0]).full, registeredAt: Date.now() };
+      } catch {
+        registration = { session: "", registeredAt: Date.now() };
+      }
     }
 
     const opt = (q: number) => (answers[q] ? SINGLE_SELECT[q]?.options[answers[q] - 1] : undefined);
@@ -326,6 +375,7 @@ export default function AssessmentQuiz({ mode = "results" }: { mode?: "results" 
       tier: tier(),
       resultType: type,
       attribution,
+      ...(alreadyRegistered ? { entry: "masterclass-thank-you" } : {}),
       answers: {
         dogType: opt(1),
         dogName: dogName.trim(),
@@ -576,7 +626,16 @@ export default function AssessmentQuiz({ mode = "results" }: { mode?: "results" 
           <div className="font-ui text-[12px] font-bold tracking-[2px] uppercase text-blue-500 mb-2.5">
             Assessment Complete
           </div>
-          {registerForMasterclass ? (
+          {alreadyRegistered ? (
+            <>
+              <h3 className="font-display text-[26px] max-md:text-[22px] text-ink leading-tight mb-1.5">
+                Your Personalized Results Are Ready.
+              </h3>
+              <p className="font-body text-[13px] text-gray-muted mb-5">
+                Confirm where to send your video plan and we&rsquo;ll show you your dog type right now.
+              </p>
+            </>
+          ) : registerForMasterclass ? (
             <>
               <h3 className="font-display text-[26px] max-md:text-[22px] text-ink leading-tight mb-1.5">
                 Last Step: Reserve Your Free Seat.
@@ -659,6 +718,8 @@ export default function AssessmentQuiz({ mode = "results" }: { mode?: "results" 
               ? submitting
                 ? "Reserving your seat…"
                 : "Reserve My Seat & See My Results →"
+              : alreadyRegistered && !submitting
+                ? "Show Me My Results & Video Plan →"
               : submitting
                 ? "Loading your results…"
                 : "Show Me My Results →"}

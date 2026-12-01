@@ -3,6 +3,7 @@ import Script from "next/script";
 import Link from "next/link";
 import EventDate from "../EventDate";
 import { MASTERCLASS_NAME } from "@/lib/masterclass-sessions";
+import AssessmentQuiz from "@/app/free-behavior-assessment/AssessmentQuiz";
 
 export const metadata: Metadata = {
   title: "Your Seat Is Reserved",
@@ -59,6 +60,34 @@ export default function MasterclassThankYouPage() {
             link and the 50-Step Roadmap are on the way to your inbox.
           </p>
           <EventDate center showDuration />
+          <a href="#assessment" className="btn btn-gold btn-lg mt-8 inline-block max-md:w-full">
+            Get My Personalized Training Videos &darr;
+          </a>
+        </div>
+      </section>
+
+      {/* ── Bonus: behavior assessment → 7-day personalized video plan ──
+          AssessmentQuiz mode="registered": contact step pre-filled from the
+          GHL form they just submitted; the result page confirms their seat. */}
+      <section id="assessment" className="py-14 max-md:py-10 bg-white scroll-mt-4">
+        <div className="max-w-[760px] mx-auto px-10 max-md:px-6 max-[480px]:px-4">
+          <div className="text-center mb-8 max-md:mb-6">
+            <span className="font-ui text-[15px] font-semibold tracking-[4px] uppercase text-blue-500 block mb-3">
+              Free Bonus
+            </span>
+            <h2 className="font-display text-[clamp(30px,4vw,42px)] leading-[0.93] text-ink mb-4">
+              WANT TRAINING VIDEOS MADE FOR YOUR DOG?
+            </h2>
+            <p className="font-body text-base text-gray-muted leading-relaxed max-w-[560px] mx-auto">
+              Take the free 2-minute behavior assessment below. You&rsquo;ll see your dog&rsquo;s type
+              right away, and we&rsquo;ll send you a training video a day for 7 days, picked for dogs
+              like yours, so you show up to class ready.
+            </p>
+          </div>
+          <AssessmentQuiz mode="registered" />
+          <p className="font-ui text-[11px] tracking-[1.5px] uppercase text-gray-muted/70 text-center mt-4">
+            12 Questions &middot; 2 Minutes &middot; 100% Free
+          </p>
         </div>
       </section>
 
