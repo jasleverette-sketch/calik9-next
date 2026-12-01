@@ -66,7 +66,7 @@ export default function MasterclassThankYouPage() {
         </div>
       </section>
 
-      {/* ── Bonus: behavior assessment → 7-day personalized video plan ──
+      {/* ── Bonus: behavior assessment → 5-day personalized video plan ──
           AssessmentQuiz mode="registered": contact step pre-filled from the
           GHL form they just submitted; the result page confirms their seat. */}
       <section id="assessment" className="py-14 max-md:py-10 bg-white scroll-mt-4">
@@ -80,7 +80,7 @@ export default function MasterclassThankYouPage() {
             </h2>
             <p className="font-body text-base text-gray-muted leading-relaxed max-w-[560px] mx-auto">
               Take the free 2-minute behavior assessment below. You&rsquo;ll see your dog&rsquo;s type
-              right away, and we&rsquo;ll send you a training video a day for 7 days, picked for dogs
+              right away, and we&rsquo;ll send you a training video a day for 5 days, picked for dogs
               like yours, so you show up to class ready.
             </p>
           </div>

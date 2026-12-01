@@ -455,9 +455,9 @@ export default function ResultPage({ type }: { type: DogType }) {
                 </li>
                 <li>
                   <strong className="text-white">
-                    2. Watch for Day 1 tomorrow.
+                    2. Check for your first video.
                   </strong>{" "}
-                  One short video a day for 7 days, picked for{" "}
+                  It&rsquo;s in your inbox now, then one a day for 5 days, picked for{" "}
                   {dog || "your dog"} and dogs like {dog ? "them" : "yours"}.
                 </li>
                 <li>

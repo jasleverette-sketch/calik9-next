@@ -7,7 +7,7 @@ import { SectionHead } from "@/components/ProofSections";
 export const metadata: Metadata = {
   title: "Learn How To Train Your Dog With Jas Leverette",
   description:
-    "Take the free 2-minute behavior assessment to reserve your seat at Jas Leverette's live masterclass and get a 7-day training video plan built for your dog.",
+    "Take the free 2-minute behavior assessment to reserve your seat at Jas Leverette's live masterclass and get a 5-day training video plan built for your dog.",
   // Funnel page. Keep out of search while in review.
   robots: { index: false, follow: false },
 };
@@ -16,14 +16,14 @@ export const metadata: Metadata = {
 // FAQ, final CTA), with the behavior assessment in place of the GHL form.
 // The assessment's contact step reserves the seat (AssessmentQuiz
 // mode="masterclass" → /api/masterclass/register, tags mc-registered +
-// mc-form-assessment) and saves the quiz (quiz-result-* tags drive the 7-day
+// mc-form-assessment) and saves the quiz (quiz-result-* tags drive the 5-day
 // video sequences); the result page then confirms the seat.
 
 const CTA = "Start My Free Assessment →";
 
 const BENEFITS = [
   "Find out which of 3 dog types you have",
-  "Get a 7-day training video plan built for your dog",
+  "Get a 5-day training video plan built for your dog",
   "Learn the Cali K9 training framework, live with Jas",
   "Understand the roadmap to reliable obedience",
   "Start making progress in only 15 minutes per day",
@@ -40,11 +40,12 @@ const STEPS = [
   },
   {
     title: "Get Your Personalized Plan",
-    body: "See your dog's type right away, then get one training video a day for 7 days, matched to it.",
+    body: "See your dog's type right away, then get one training video a day for 5 days, matched to it.",
   },
 ];
 
-// What each 7-day video plan covers (the GHL email sequences send these).
+// What each 5-day video plan covers (the GHL email sequences send these;
+// Day 1 is the same 5 Pillars video for every type, sent right away).
 const PLANS: { type: DogType; forWho: string; days: string[] }[] = [
   {
     type: "pushy",
@@ -53,10 +54,8 @@ const PLANS: { type: DogType; forWho: string; days: string[] }[] = [
       "Why the bad behavior keeps coming back",
       "Getting a response the first time you ask",
       "Stopping the pulling, step by step",
-      "The mistakes that make it worse",
       "Real dog: from biting to listening",
-      "The 15-minute daily routine",
-      "The full Cali K9 system",
+      "The 15-minute routine to start fixing it",
     ],
   },
   {
@@ -66,10 +65,8 @@ const PLANS: { type: DogType; forWho: string; days: string[] }[] = [
       "Why the bad behavior keeps coming back",
       "Where to start with a reactive dog",
       "Real dog: a scared Malinois who needed trust",
-      "Calming a dog that barks at everything",
       "Using rewards with a dog that bites",
       "Real dog: a reactive Rottweiler, calm in class",
-      "The full Cali K9 system",
     ],
   },
   {
@@ -80,9 +77,7 @@ const PLANS: { type: DogType; forWho: string; days: string[] }[] = [
       "Obedience around real-world distractions",
       "Loose-leash walking that actually lasts",
       "The 15-minute daily routine: 10 skills",
-      "The myths that keep owners stuck",
       "Real dog: off-leash in Times Square",
-      "The full Cali K9 system",
     ],
   },
 ];
@@ -100,7 +95,7 @@ const FAQ_LEAD = [
   },
   {
     q: "What's in the personalized video plan?",
-    a: "One short training video a day for 7 days, picked for your dog's type: pushy and overconfident, fearful or reactive, or a good dog that's just never been trained. They arrive by email starting the day after you register.",
+    a: "One short training video a day for 5 days, picked for your dog's type: pushy and overconfident, fearful or reactive, or a good dog that's just never been trained. The first one lands in your inbox as soon as you finish, then one a day after that.",
   },
   {
     q: "Do I see my results right away?",
@@ -116,7 +111,7 @@ function StartCta({ label = CTA }: { label?: string }) {
   );
 }
 
-// How it works + the three 7-day plans, shown right after the press logos.
+// How it works + the three 5-day plans, shown right after the press logos.
 function AssessmentSections() {
   return (
     <>
@@ -149,7 +144,7 @@ function AssessmentSections() {
               <div key={plan.type} className="bg-white border border-border rounded-2xl overflow-hidden shadow-sm flex flex-col">
                 <div className="bg-ink px-6 pt-6 pb-5">
                   <span className={`inline-block font-ui text-[10.5px] font-bold tracking-[1.5px] uppercase px-3 py-1 rounded-full mb-3 ${PLAN_ACCENT[plan.type]}`}>
-                    7-Day Plan
+                    5-Day Plan
                   </span>
                   <h3 className="font-display text-[24px] text-white leading-tight mb-1.5">{RESULTS[plan.type].label.toUpperCase()}</h3>
                   <p className="font-body text-[13.5px] text-white/65 leading-snug">{plan.forWho}</p>
@@ -188,11 +183,11 @@ export default function MasterclassAssessmentPage() {
         desktop: (
           <>
             Take the free 2-minute behavior assessment to reserve your seat. Learn the same Cali K9&reg;
-            system Jas Leverette has used to transform thousands of dogs, and get a 7-day video plan
+            system Jas Leverette has used to transform thousands of dogs, and get a 5-day video plan
             built for yours.
           </>
         ),
-        mobile: <>Take the 2-minute assessment to reserve your seat and get a 7-day video plan built for your dog.</>,
+        mobile: <>Take the 2-minute assessment to reserve your seat and get a 5-day video plan built for your dog.</>,
       }}
       ctaLabel={CTA}
       afterLogos={<AssessmentSections />}
