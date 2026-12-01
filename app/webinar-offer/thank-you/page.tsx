@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import BookingEmbed from "@/components/BookingEmbed";
 
 export const metadata: Metadata = {
@@ -29,14 +28,6 @@ const STEPS = [
 export default function WebinarOfferThankYouPage() {
   return (
     <main>
-      {/* Meta Pixel: Purchase event for the $79 offer. Base pixel loads in the root layout. */}
-      <Script id="meta-pixel-purchase-79" strategy="afterInteractive">
-        {`(function firePurchase(tries){
-          if (typeof window.fbq === 'function') { window.fbq('track','Purchase',{value:79.00,currency:'USD'}); }
-          else if (tries > 0) { setTimeout(function(){ firePurchase(tries - 1); }, 300); }
-        })(20);`}
-      </Script>
-
       <section
         className="relative overflow-hidden pt-[108px] pb-16 max-md:pt-[96px] max-md:pb-10"
         style={{ background: "linear-gradient(135deg, #0A1F3C 0%, #122E85 55%, #1A3FAB 100%)" }}

@@ -1,25 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 
 export default function BundleThanks() {
   const params = useSearchParams();
   const bump = params.get("bump") === "1";
-  const total = bump ? 44 : 27;
-
-  useEffect(() => {
-    // Meta Pixel Purchase — base pixel loads globally in the root layout.
-    const w = window as typeof window & { fbq?: (...args: unknown[]) => void };
-    let tries = 10;
-    const fire = () => {
-      if (typeof w.fbq === "function") {
-        w.fbq("track", "Purchase", { value: total, currency: "USD", content_name: "Starter Bundle" });
-      } else if (tries-- > 0) setTimeout(fire, 300);
-    };
-    fire();
-  }, [total]);
 
   const steps = [
     {

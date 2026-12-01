@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import Link from "next/link";
 import FormEmbed from "@/components/FormEmbed";
 import BookingEmbed from "@/components/BookingEmbed";
@@ -41,15 +40,6 @@ const MASTERCLASS_BENEFITS = [
 export default function BookCallThankYouPage() {
   return (
     <main>
-      {/* Meta Pixel: Purchase event for the $7 call reservation. Base pixel
-          loads in the root layout. */}
-      <Script id="meta-pixel-purchase-call" strategy="afterInteractive">
-        {`(function firePurchase(tries){
-          if (typeof window.fbq === 'function') { window.fbq('track','Purchase',{value:7.00,currency:'USD'}); }
-          else if (tries > 0) { setTimeout(function(){ firePurchase(tries - 1); }, 300); }
-        })(20);`}
-      </Script>
-
       {/* ── Booking confirmation ── */}
       <section
         className="relative overflow-hidden pt-[108px] pb-14 max-md:pt-[96px] max-md:pb-10"

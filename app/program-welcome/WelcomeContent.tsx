@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { parseTier, TIER_INFO, type Tier } from "@/lib/package-checkout";
@@ -39,18 +38,6 @@ export default function WelcomeContent() {
   const params = useSearchParams();
   const tier = parseTier(params.get("tier"));
   const info = TIER_INFO[tier];
-  const total = Number(params.get("total")) || info.price;
-
-  useEffect(() => {
-    // Meta Pixel Purchase — base pixel loads globally in the root layout.
-    const w = window as typeof window & { fbq?: (...args: unknown[]) => void };
-    let tries = 10;
-    const fire = () => {
-      if (typeof w.fbq === "function") w.fbq("track", "Purchase", { value: total, currency: "USD", content_name: info.name });
-      else if (tries-- > 0) setTimeout(fire, 300);
-    };
-    fire();
-  }, [total, info.name]);
 
   return (
     <>

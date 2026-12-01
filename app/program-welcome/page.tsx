@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 
 // Redirect target for the Elite / VIP GHL payment links. Append
 // ?tier=elite or ?tier=vip (and optionally &total=1194) to each link's
-// redirect URL so the page and the Purchase pixel know what was bought.
+// redirect URL so the page knows what was bought. No Meta Purchase
+// fires here: Purchase is reserved for evaluations (sent from GHL).
 export default function ProgramWelcomePage() {
   return (
     <main>
