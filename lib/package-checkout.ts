@@ -26,22 +26,22 @@ export const TIER_INFO: Record<
   },
 };
 
-export const KIT_PRICE = 147;
+export const KIT_PRICE = 197;
 export const TREATS_PRICE = 27;
 
 // Keys: `${tier}` | `${tier}-kit` | `${tier}-treats`
 // A null entry leaves that button inert until the payment link is pasted in.
 export const PAYMENT_LINKS: Record<string, string | null> = {
   "elite": "https://link.fastpaydirect.com/payment-link/6aa88de332f95ae35594aa11", // $997
-  "elite-kit": "https://link.fastpaydirect.com/payment-link/6aa891f332f95ae35594aa1c", // $997 + $147 kit = $1,144 — GHL link still charges the old $197 kit ($1,194) until updated
+  "elite-kit": "https://link.fastpaydirect.com/payment-link/6aa891f332f95ae35594aa1c", // $997 + $197 kit = $1,194
   "elite-treats": "https://link.fastpaydirect.com/payment-link/6aa8922fceb12d9fc1a8ce53", // $1,024
   "vip": "https://link.fastpaydirect.com/payment-link/6aa8929fceb12d9fc1a8ce54", // $2,497
   "vip-treats": "https://link.fastpaydirect.com/payment-link/6aa892c932f95ae35594aa1e", // $2,524
   "academy": "https://link.fastpaydirect.com/payment-link/6a9617c6d6768df054449011", // $97/mo
-  "academy-kit": "https://link.fastpaydirect.com/payment-link/6abae8c1c0e70c7fefb711c8", // $97/mo + $147 kit → /program-welcome?tier=academy&total=244
+  "academy-kit": "https://link.fastpaydirect.com/payment-link/6abae8c1c0e70c7fefb711c8", // $97/mo + $197 kit → /program-welcome?tier=academy&total=294
   "academy-treats": "https://link.fastpaydirect.com/payment-link/6abae9b8c0e70c7fefb711ce", // $97/mo + $27 treats → /program-welcome?tier=academy&total=124
   "academy-founder": null, // $47/mo × 12 then $97/mo — PASTE GHL LINK → /program-welcome?tier=academy-founder&total=47
-  "academy-founder-kit": null, // $47/mo + $147 kit — PASTE GHL LINK → /program-welcome?tier=academy-founder&total=194
+  "academy-founder-kit": null, // $47/mo + $197 kit — PASTE GHL LINK → /program-welcome?tier=academy-founder&total=244
   "academy-founder-treats": null, // $47/mo + $27 treats — PASTE GHL LINK → /program-welcome?tier=academy-founder&total=74
 };
 

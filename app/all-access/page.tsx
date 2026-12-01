@@ -140,7 +140,7 @@ const VALUE_STACK = [
   { item: "Lifetime Cali K9 Academy", value: "$4,997" },
   { item: "12 Months VIP Coaching", value: "$5,000" },
   { item: "1 Year Of Unlimited Train With Jas & Academy Training Sessions", value: "$4,000" },
-  { item: "Dog Training Starter Kit", value: "$147" },
+  { item: "Dog Training Starter Kit", value: "$197" },
   { item: "Lifetime All Access Community", value: "$2,500" },
   { item: "Priority Video Feedback", value: "$1,500" },
   { item: "Advanced Workshops", value: "$1,000+" },
@@ -326,7 +326,7 @@ export default function AllAccessPage() {
             ))}
             <div className="flex items-center justify-between gap-4 px-6 py-5 bg-amber-400/10 border-t-2 border-amber-400/50">
               <span className="font-ui text-sm font-bold tracking-[2px] uppercase text-white">Total Value</span>
-              <span className="font-display text-3xl text-amber-400">$19,144</span>
+              <span className="font-display text-3xl text-amber-400">$19,194</span>
             </div>
           </div>
           <div className="text-center mt-8">
@@ -477,7 +477,7 @@ export default function AllAccessPage() {
                 One-time payment &middot; Not a subscription
               </p>
               <p className="font-ui text-[11px] tracking-[1.5px] uppercase text-amber-400/90 mt-2">
-                $19,144 total value
+                $19,194 total value
               </p>
             </div>
             <ul className="px-8 py-6 space-y-2.5 max-[480px]:px-5">

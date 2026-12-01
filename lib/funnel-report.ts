@@ -269,7 +269,7 @@ let paymentsScope: "ok" | "denied" | "unknown" = "unknown";
 let appointmentsScope: "ok" | "denied" | "unknown" = "unknown";
 
 const DAY = 24 * 60 * 60 * 1000;
-const ACADEMY_AMOUNTS = new Set([47, 74, 97, 124, 194, 244]);
+const ACADEMY_AMOUNTS = new Set([47, 74, 97, 124, 194, 244, 294]);
 
 function classifyTx(tx: Record<string, unknown>): { kind: CloseKind; label: string } | null {
   const amount = Number(tx.amount) || 0;
