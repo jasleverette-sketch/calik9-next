@@ -5,7 +5,7 @@ import EventDate from "../EventDate";
 export const metadata: Metadata = {
   title: "Your Next Step: Learn How To Train Your Dog With Jas Leverette",
   description:
-    "Based on your Free Behavior Assessment, the free live masterclass with Jas Leverette is the best next step for you and your dog. Live every Wednesday on Zoom.",
+    "Based on your Free Behavior Assessment, the free live masterclass with Jas Leverette is the best next step for you and your dog. Live every Saturday on Zoom.",
   // Funnel page. Keep out of search while in review.
   robots: { index: false, follow: false },
 };
@@ -27,7 +27,7 @@ export default function MasterclassInvitePage() {
               THIS WEEK
             </h1>
             <p className="font-body text-lg text-white/80 leading-relaxed max-w-[640px] mx-auto mb-7">
-              Live every Wednesday with <strong className="text-white">Jas Leverette</strong>, host of
+              Live every Saturday with <strong className="text-white">Jas Leverette</strong>, host of
               Netflix&rsquo;s <em>Canine Intervention</em>. In one session you&rsquo;ll see the exact
               framework your assessment points to &mdash; and what to do first with your dog this
               week.

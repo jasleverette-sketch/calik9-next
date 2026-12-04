@@ -36,7 +36,7 @@ const STEPS = [
   },
   {
     title: "Reserve Your Free Seat",
-    body: "Your last step saves your spot at the live masterclass with Jas, every Wednesday on Zoom.",
+    body: "Your last step saves your spot at the live masterclass with Jas, every Saturday on Zoom.",
   },
   {
     title: "Get Your Personalized Plan",

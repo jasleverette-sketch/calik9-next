@@ -1,9 +1,11 @@
 // Live masterclass schedule. Shared by the date blocks (EventDate), the
 // on-site registration form (/free-masterclass-live) and its API route.
 //
-// As of 2026-10-27 the masterclass runs once a week: Wednesday 4 PM Pacific.
-// (Monday and Saturday were dropped.) Add a row to SESSIONS to bring a day back;
-// every date block, FAQ answer and session picker follows automatically.
+// As of 2026-12-04 the masterclass runs once a week: Saturday 12 PM Pacific,
+// first class Saturday, December 12 (it replaced Wednesday 4 PM Pacific).
+// Registration on /free-masterclass is the GHL "Cali K9 Masterclass Live"
+// calendar. Add a row to SESSIONS to bring a day back; every date block, FAQ
+// answer and session picker follows automatically.
 
 export type SessionId = "monday" | "wednesday" | "saturday";
 
@@ -13,14 +15,23 @@ export type Session = {
   weekday: number; // 0 = Sunday
   hourPacific: number;
   label: string;
+  // Los Angeles date (YYYY-MM-DD) of the first class; earlier dates are skipped.
+  startsOn?: string;
 };
 
 export const SESSIONS: readonly Session[] = [
-  { id: "wednesday", day: "Wednesday", weekday: 3, hourPacific: 16, label: "4:00 PM Pacific / 7:00 PM Eastern" },
+  {
+    id: "saturday",
+    day: "Saturday",
+    weekday: 6,
+    hourPacific: 12,
+    label: "12:00 PM Pacific / 3:00 PM Eastern",
+    startsOn: "2026-12-12",
+  },
 ];
 
-// Sessions /free-masterclass (GHL form) advertises.
-export const CLASSIC_SESSIONS: SessionId[] = ["wednesday"];
+// Sessions /free-masterclass and the GHL-form pages advertise.
+export const CLASSIC_SESSIONS: SessionId[] = ["saturday"];
 export const ALL_SESSIONS: SessionId[] = SESSIONS.map((s) => s.id);
 
 // The masterclass's name, shown on the masterclass pages, thank-you pages and
@@ -76,9 +87,14 @@ export type Occurrence = {
   full: string; // "Monday, October 19 · 4:00 PM Pacific / 7:00 PM Eastern"
 };
 
-// The next time this session starts (today's slot counts until it begins).
+// The next time this session starts (today's slot counts until it begins),
+// never before the session's startsOn date.
 export function nextOccurrence(session: Session, now: Date = new Date()): Occurrence {
-  const { y, m, d } = laToday(now);
+  let { y, m, d } = laToday(now);
+  if (session.startsOn) {
+    const [sy, sm, sd] = session.startsOn.split("-").map(Number);
+    if (Date.UTC(sy, sm - 1, sd) > Date.UTC(y, m, d)) [y, m, d] = [sy, sm - 1, sd];
+  }
   for (let i = 0; i <= 7; i++) {
     const day = new Date(Date.UTC(y, m, d + i));
     if (day.getUTCDay() !== session.weekday) continue;
