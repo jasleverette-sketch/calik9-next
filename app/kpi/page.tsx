@@ -106,7 +106,7 @@ function Chart({ days }: { days: Day[] }) {
 
 function Login({ error }: { error: boolean }) {
   return (
-    <section className="flex min-h-[70vh] items-center justify-center bg-off px-4">
+    <section className="flex min-h-[70vh] items-center justify-center bg-off px-4 pb-14 pt-[108px]">
       <form action={signIn} className="w-full max-w-sm rounded-lg border border-border bg-white p-8 shadow-md">
         <h1 className="font-display text-4xl text-ink">KPI</h1>
         <p className="mt-1 text-sm text-gray-muted">Enter the password to view this page.</p>
@@ -134,7 +134,7 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
   const newestFirst = [...days].reverse();
 
   return (
-    <section className="bg-off px-4 py-10 md:py-14">
+    <section className="bg-off px-4 pb-14 pt-[108px] md:pt-[124px]">
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -162,7 +162,34 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
           </div>
         )}
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <h2 className="mt-10 font-display text-3xl text-ink">Every day</h2>
+        <p className="text-sm text-gray-muted">Newest first.</p>
+        <div className="mt-3 overflow-x-auto rounded-lg border border-border bg-white shadow-sm">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-cream font-ui text-xs uppercase tracking-[1.5px] text-gray-muted">
+              <tr>
+                <th className="px-4 py-3">Day</th>
+                <th className="px-4 py-3 text-right">Evaluations</th>
+                <th className="px-4 py-3 text-right">Meta spend</th>
+                <th className="px-4 py-3 text-right">Cost per eval</th>
+                <th className="px-4 py-3 text-right">Eval revenue</th>
+              </tr>
+            </thead>
+            <tbody>
+              {newestFirst.map((d, i) => (
+                <tr key={d.date} className={i > 0 && i % 7 === 0 ? "border-t-2 border-blue-100" : "border-t border-border"}>
+                  <td className="px-4 py-2.5 whitespace-nowrap">{dayLabel(d.date)}</td>
+                  <td className="px-4 py-2.5 text-right tabular-nums">{num.format(d.evals)}</td>
+                  <td className="px-4 py-2.5 text-right tabular-nums">{usd0.format(d.spend)}</td>
+                  <td className="px-4 py-2.5 text-right tabular-nums">{cpe(d.spend, d.evals)}</td>
+                  <td className="px-4 py-2.5 text-right tabular-nums">{usd0.format(d.revenue)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Card label="Evaluations, last 7 days" value={num.format(last7.evals)}
             sub={prev7 && <><Change now={last7.evals} before={prev7.evals} /> vs {num.format(prev7.evals)} the 7 days before</>} />
           <Card label="Meta spend, last 7 days" value={usd0.format(last7.spend)}
@@ -209,33 +236,6 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
         <p className="text-sm text-gray-muted">Point at a day to see its numbers.</p>
         <div className="mt-3 rounded-lg border border-border bg-white p-4 shadow-sm">
           <Chart days={days} />
-        </div>
-
-        <h2 className="mt-12 font-display text-3xl text-ink">Every day</h2>
-        <p className="text-sm text-gray-muted">Newest first.</p>
-        <div className="mt-3 overflow-x-auto rounded-lg border border-border bg-white shadow-sm">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-cream font-ui text-xs uppercase tracking-[1.5px] text-gray-muted">
-              <tr>
-                <th className="px-4 py-3">Day</th>
-                <th className="px-4 py-3 text-right">Evaluations</th>
-                <th className="px-4 py-3 text-right">Meta spend</th>
-                <th className="px-4 py-3 text-right">Cost per eval</th>
-                <th className="px-4 py-3 text-right">Eval revenue</th>
-              </tr>
-            </thead>
-            <tbody>
-              {newestFirst.map((d, i) => (
-                <tr key={d.date} className={i > 0 && i % 7 === 0 ? "border-t-2 border-blue-100" : "border-t border-border"}>
-                  <td className="px-4 py-2.5 whitespace-nowrap">{dayLabel(d.date)}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{num.format(d.evals)}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{usd0.format(d.spend)}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{cpe(d.spend, d.evals)}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{usd0.format(d.revenue)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
         </div>
 
         <details className="mt-10 text-sm text-gray-muted">
