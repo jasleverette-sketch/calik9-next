@@ -33,6 +33,7 @@ const LANDER_ROUTES = new Set([
   "/free-masterclass-live",
   "/free-masterclass-live/thank-you",
   "/admin/funnel-report",
+  "/kpi",
 ]);
 
 export function isLanderPath(pathname: string): boolean {
