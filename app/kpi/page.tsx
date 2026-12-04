@@ -58,6 +58,35 @@ function Card({ label, value, sub }: { label: string; value: string; sub: React.
   );
 }
 
+function DayTable({ rows }: { rows: Day[] }) {
+  return (
+    <div className="mt-3 overflow-x-auto rounded-lg border border-border bg-white shadow-sm">
+      <table className="w-full text-left text-sm">
+        <thead className="bg-cream font-ui text-xs uppercase tracking-[1.5px] text-gray-muted">
+          <tr>
+            <th className="px-4 py-3">Day</th>
+            <th className="px-4 py-3 text-right">Evaluations</th>
+            <th className="px-4 py-3 text-right">Meta spend</th>
+            <th className="px-4 py-3 text-right">Cost per eval</th>
+            <th className="px-4 py-3 text-right">Eval revenue</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((d, i) => (
+            <tr key={d.date} className={i > 0 && i % 7 === 0 ? "border-t-2 border-blue-100" : "border-t border-border"}>
+              <td className="px-4 py-2.5 whitespace-nowrap">{dayLabel(d.date)}</td>
+              <td className="px-4 py-2.5 text-right tabular-nums">{num.format(d.evals)}</td>
+              <td className="px-4 py-2.5 text-right tabular-nums">{usd0.format(d.spend)}</td>
+              <td className="px-4 py-2.5 text-right tabular-nums">{cpe(d.spend, d.evals)}</td>
+              <td className="px-4 py-2.5 text-right tabular-nums">{usd0.format(d.revenue)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function Chart({ days }: { days: Day[] }) {
   const W = 760, left = 52, right = 8, top = 22, h = 120, gap = 34, bottom = 22;
   const H = top + h + gap + h + bottom;
@@ -162,32 +191,9 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
           </div>
         )}
 
-        <h2 className="mt-10 font-display text-3xl text-ink">Every day</h2>
+        <h2 className="mt-10 font-display text-3xl text-ink">Last 7 days</h2>
         <p className="text-sm text-gray-muted">Newest first.</p>
-        <div className="mt-3 overflow-x-auto rounded-lg border border-border bg-white shadow-sm">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-cream font-ui text-xs uppercase tracking-[1.5px] text-gray-muted">
-              <tr>
-                <th className="px-4 py-3">Day</th>
-                <th className="px-4 py-3 text-right">Evaluations</th>
-                <th className="px-4 py-3 text-right">Meta spend</th>
-                <th className="px-4 py-3 text-right">Cost per eval</th>
-                <th className="px-4 py-3 text-right">Eval revenue</th>
-              </tr>
-            </thead>
-            <tbody>
-              {newestFirst.map((d, i) => (
-                <tr key={d.date} className={i > 0 && i % 7 === 0 ? "border-t-2 border-blue-100" : "border-t border-border"}>
-                  <td className="px-4 py-2.5 whitespace-nowrap">{dayLabel(d.date)}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{num.format(d.evals)}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{usd0.format(d.spend)}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{cpe(d.spend, d.evals)}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{usd0.format(d.revenue)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DayTable rows={newestFirst.slice(0, 7)} />
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Card label="Evaluations, last 7 days" value={num.format(last7.evals)}
@@ -237,6 +243,10 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
         <div className="mt-3 rounded-lg border border-border bg-white p-4 shadow-sm">
           <Chart days={days} />
         </div>
+
+        <h2 className="mt-12 font-display text-3xl text-ink">Every day</h2>
+        <p className="text-sm text-gray-muted">All {range} days, newest first.</p>
+        <DayTable rows={newestFirst} />
 
         <details className="mt-10 text-sm text-gray-muted">
           <summary className="cursor-pointer font-semibold text-ink">How these are counted</summary>
