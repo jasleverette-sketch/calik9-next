@@ -1,9 +1,7 @@
 "use client";
 
-import Script from "next/script";
+import MasterclassCalendar from "@/components/MasterclassCalendar";
 import { useCallback, useEffect, useState } from "react";
-
-const FORM_ID = "hZHHQAAWiOEP0ADyInGy";
 
 export default function RegisterModal({ className = "" }: { className?: string }) {
   const [open, setOpen] = useState(false);
@@ -80,33 +78,14 @@ export default function RegisterModal({ className = "" }: { className?: string }
                 SAVE YOUR SPOT
               </h2>
               <p className="font-body text-sm text-gray-muted leading-relaxed">
-                Enter your details and we&rsquo;ll send your Zoom link.
+                Pick your Saturday and we&rsquo;ll send your Zoom link.
               </p>
             </div>
 
             <div className="px-4 pb-4">
-              <iframe
-                src={`https://api.leadconnectorhq.com/widget/form/${FORM_ID}`}
-                id={`inline-${FORM_ID}`}
-                data-layout="{'id':'INLINE'}"
-                data-trigger-type="alwaysShow"
-                data-trigger-value=""
-                data-activation-type="alwaysActivated"
-                data-activation-value=""
-                data-deactivation-type="neverDeactivate"
-                data-deactivation-value=""
-                data-form-name="Webinar Lead From $79 Offer"
-                data-height="447"
-                data-layout-iframe-id={`inline-${FORM_ID}`}
-                data-form-id={FORM_ID}
-                title="Webinar Lead From $79 Offer"
-                className="w-full border-none rounded-sm block"
-                style={{ height: "447px" }}
-              />
+              <MasterclassCalendar bare />
             </div>
           </div>
-
-          <Script src="https://link.msgsndr.com/js/form_embed.js" strategy="afterInteractive" />
         </div>
       )}
     </>

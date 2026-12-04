@@ -3,7 +3,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import EventDate from "../../../free-masterclass/EventDate";
-import FormEmbed from "@/components/FormEmbed";
+import MasterclassCalendar from "@/components/MasterclassCalendar";
 import { posterFor } from "@/lib/video-poster";
 import {
   MODULES,
@@ -38,9 +38,8 @@ const INVITE_VIDEO =
   "https://assets.cdn.filesafe.space/9RVPGbjB6dCgPVsRbKEE/media/6ac434c6c478ac5535f089ca.mp4";
 
 // Every result page closes the same way, whatever the budget answer: the free
-// Saturday masterclass, with the GHL webinar registration form (same one the
-// masterclass page used before its calendar) embedded at the bottom. No call or Academy CTA here.
-const WEBINAR_FORM_ID = "hZHHQAAWiOEP0ADyInGy";
+// Saturday masterclass, with the GHL masterclass calendar (same one the
+// masterclass page uses) embedded at the bottom. No call or Academy CTA here.
 
 export default function ResultPage({ type }: { type: DogType }) {
   const r = RESULTS[type];
@@ -500,12 +499,7 @@ export default function ResultPage({ type }: { type: DogType }) {
               </h2>
               <EventDate center />
             </div>
-            <FormEmbed
-              formId={WEBINAR_FORM_ID}
-              formName="Webinar Registration"
-              title="Reserve Your Free Seat"
-              height={447}
-            />
+            <MasterclassCalendar />
             <p className="font-ui text-xs tracking-[1.5px] uppercase text-white/40 text-center mt-3">
               Free &middot; Live on Zoom &middot; Replay sent to everyone who
               registers

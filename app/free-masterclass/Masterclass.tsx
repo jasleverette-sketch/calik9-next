@@ -1,7 +1,7 @@
 import type React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import FormEmbed from "@/components/FormEmbed";
+import MasterclassCalendar from "@/components/MasterclassCalendar";
 import EventDate from "./EventDate";
 import Faq from "./Faq";
 import StickyCta from "./StickyCta";
@@ -10,7 +10,8 @@ import { CLASSIC_SESSIONS, dayPhrase, MASTERCLASS_NAME, type SessionId } from "@
 import RoadmapBonus from "@/components/RoadmapBonus";
 import { SectionHead, PressLogos, BeforeAfterVideos, RealResults, TrainerJas, MissionCompact } from "@/components/ProofSections";
 
-// The focused registration page keeps the existing design and GHL form.
+// The focused registration page keeps the existing design; registration is the
+// GHL masterclass calendar.
 // Its event details live beside registration, with concise takeaways, proof,
 // roadmap and planner sections. Other masterclass variants keep their layout.
 
@@ -112,7 +113,7 @@ function RegisterCta({ label = "Reserve My Free Seat →", light = false }: { la
   );
 }
 
-// `registration` replaces the GHL form in the hero (used by
+// `registration` replaces the GHL calendar in the hero (used by
 // /free-masterclass-live for the on-site form, and by
 // /free-masterclass/assessment for the behavior assessment). `sessions`
 // controls which live sessions the page advertises.
@@ -252,14 +253,7 @@ export default function Masterclass({
                     <EventDate center sessions={sessions} showCountdown showDuration />
                   </div>
                 )}
-                {registration ?? (
-                  <FormEmbed
-                    formId="hZHHQAAWiOEP0ADyInGy"
-                    formName="Webinar Registration"
-                    title={focused ? "Reserve My Free Seat" : "Reserve Your Free Seat"}
-                    height={447}
-                  />
-                )}
+                {registration ?? <MasterclassCalendar />}
                 <p className="font-ui text-xs tracking-[1.5px] uppercase text-white/40 text-center mt-3">
                   100% Free &middot; No Credit Card Required
                   {focused && <span className="block mt-1.5">50-Step Roadmap Included</span>}

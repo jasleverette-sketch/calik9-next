@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import FormEmbed from "@/components/FormEmbed";
+import MasterclassCalendar from "@/components/MasterclassCalendar";
 import BookingEmbed from "@/components/BookingEmbed";
 import EventDate from "../../free-masterclass/EventDate";
 
@@ -158,12 +158,7 @@ export default function BookCallThankYouPage() {
             </div>
 
             <div id="register" className="scroll-mt-24">
-              <FormEmbed
-                formId="hZHHQAAWiOEP0ADyInGy"
-                formName="Webinar Registration"
-                title="Reserve Your Free Seat"
-                height={447}
-              />
+              <MasterclassCalendar />
               <p className="font-ui text-xs tracking-[1.5px] uppercase text-white/40 text-center mt-3">
                 100% Free &middot; No Credit Card Required
               </p>

@@ -18,7 +18,7 @@ const subscribeNoop = () => () => {};
 
 // The quiz's session (first name / email / phone / dog name), if this visitor
 // just completed the Free Behavior Assessment in this tab.
-function readQuizSession(): string | null {
+export function readQuizSession(): string | null {
   try {
     return window.sessionStorage.getItem(SESSION_KEY);
   } catch {
@@ -28,7 +28,7 @@ function readQuizSession(): string | null {
 
 // GHL forms accept prefill values as URL query parameters keyed by field:
 // first_name / last_name / email / phone, and custom fields by their key.
-function prefillParams(raw: string | null): string {
+export function prefillParams(raw: string | null): string {
   if (!raw) return "";
   try {
     const s = JSON.parse(raw) as SessionResult;
