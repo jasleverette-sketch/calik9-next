@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
-/* ── Sale Banner (components/SaleBanner.tsx) ── */
+/* ── Promo banner offset ── */
 :root { --banner-h: 0px; }
-/* Push every page down by the height of the fixed promo banner (SaleBanner sets
-   --banner-h; 0 when there is no banner), so page spacing only has to allow for the
-   68px header. Same timing as the header's slide when the banner is dismissed.
+/* No promo banner is mounted right now, so --banner-h stays 0 and this does nothing.
+   A fixed promo bar above the header (the Black Friday 2026 one was
+   components/SaleBanner.tsx, removed 2026-12-04; see git history) sets --banner-h to
+   its height: the header (Nav.tsx) moves down by it and this pushes every page down by
+   it, so page spacing only has to allow for the 68px header.
    A layout-only class, not #main-content: /about-us and /team render their own
    <main id="main-content"> inside the layout's. */
 .site-main {
