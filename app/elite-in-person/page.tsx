@@ -42,10 +42,10 @@ export default function EliteInPersonPage() {
       <ServiceHero
         sidebar={
           <FormEmbed
-            formId="H1lYuIqvPk8pw9DJqBit"
-            formName="In Person Group Class"
-            title="Book Your In-Person Training"
-            height={834}
+            formId="bqX04cdyIEabjGMiF5uN"
+            formName="Elite In Person Training"
+            title="Book Your Elite In-Person Training"
+            height={1067}
           />
         }
         intro={
