@@ -229,6 +229,13 @@ export default function Masterclass({
               </ul>
 
               {!focused && <EventDate sessions={sessions} />}
+              {/* Desktop only: fills the space under the checklist. Phones and
+                  tablets already show this block right above the calendar. */}
+              {focused && (
+                <div className="max-lg:hidden">
+                  <EventDate sessions={sessions} showCountdown showDuration />
+                </div>
+              )}
             </div>
 
             <div className="mc-hero-media">
