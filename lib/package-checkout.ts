@@ -42,7 +42,7 @@ export const PAYMENT_LINKS: Record<string, string | null> = {
   "academy-treats": "https://link.fastpaydirect.com/payment-link/6abae9b8c0e70c7fefb711ce", // $97/mo + $27 treats → /program-welcome?tier=academy&total=124
   "all-access": "https://link.fastpaydirect.com/payment-link/6ac6aa85075ea22a20cdcf99", // $1,997 → /program-welcome?tier=all-access&total=1997
   "all-access-kit": "https://link.fastpaydirect.com/payment-link/6b1713005655bbe50c8cdc2b", // $1,997 + $197 kit = $2,194 → /program-welcome?tier=all-access&total=2194
-  "all-access-treats": null, // $1,997 + $27 treats = $2,024 — PASTE GHL LINK → /program-welcome?tier=all-access&total=2024
+  "all-access-treats": "https://link.fastpaydirect.com/payment-link/6b1713fc69d7f15863abf625", // $1,997 + $27 treats = $2,024 → /program-welcome?tier=all-access&total=2024
   "academy-founder": null, // $47/mo × 12 then $97/mo — PASTE GHL LINK → /program-welcome?tier=academy-founder&total=47
   "academy-founder-kit": null, // $47/mo + $197 kit — PASTE GHL LINK → /program-welcome?tier=academy-founder&total=244
   "academy-founder-treats": null, // $47/mo + $27 treats — PASTE GHL LINK → /program-welcome?tier=academy-founder&total=74

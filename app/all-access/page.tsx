@@ -11,10 +11,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// GHL payment links for All Access. Drop them in when the products exist;
-// until then the pricing card shows a "checkout opens shortly" note.
-// GHL payment link for All Access, $1,997 one-time.
-const CHECKOUT_URL = "https://link.fastpaydirect.com/payment-link/6ac6aa85075ea22a20cdcf99";
+// Same order flow as Elite: Training Kit offer → (if declined) Turbo Treats
+// offer → one combined GHL payment link. Links live in lib/package-checkout.ts.
+const START_ORDER_URL = "/training-kit-upsell?tier=all-access";
 
 const INCLUDED = [
   {
@@ -183,9 +182,9 @@ const FAQS = [
 
 function PricingButtons() {
   return (
-    <a href={CHECKOUT_URL} className="btn btn-gold btn-lg w-full text-center">
+    <Link href={START_ORDER_URL} className="btn btn-gold btn-lg w-full text-center">
       Get All Access &mdash; $1,997 &rarr;
-    </a>
+    </Link>
   );
 }
 
@@ -228,9 +227,9 @@ export default function AllAccessPage() {
               />
             </video>
           </div>
-          <a href={CHECKOUT_URL} className="btn btn-gold btn-lg">
+          <Link href={START_ORDER_URL} className="btn btn-gold btn-lg">
             Get All Access &mdash; $1,997 &rarr;
-          </a>
+          </Link>
           <p className="font-ui text-xs tracking-[1.5px] uppercase text-white/40 mt-4">
             One-Time Payment &middot; Not A Subscription
           </p>
@@ -518,9 +517,9 @@ export default function AllAccessPage() {
             Academy access, 12 months of VIP coaching, 1 year of unlimited Train With Jas and Academy training sessions, priority video
             feedback, the advanced workshops, and a permanent seat in the All Access community.
           </p>
-          <a href={CHECKOUT_URL} className="btn btn-gold btn-lg">
+          <Link href={START_ORDER_URL} className="btn btn-gold btn-lg">
             Get All Access &mdash; $1,997 &rarr;
-          </a>
+          </Link>
           <p className="font-ui text-xs text-white/35 mt-10">
             <Link href="/privacy-policy" className="hover:text-white/60">Privacy Policy</Link>
             {" · "}
