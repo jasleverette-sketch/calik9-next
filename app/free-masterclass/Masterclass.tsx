@@ -229,8 +229,8 @@ export default function Masterclass({
               </ul>
 
               {!focused && <EventDate sessions={sessions} />}
-              {/* Desktop only: fills the space under the checklist. Phones and
-                  tablets already show this block right above the calendar. */}
+              {/* Desktop only: under the checklist. Phones and tablets show
+                  this block right above the calendar instead. */}
               {focused && (
                 <div className="max-lg:hidden">
                   <EventDate sessions={sessions} showCountdown showDuration />
@@ -255,8 +255,9 @@ export default function Masterclass({
               </div>
 
               <div id="register" className="scroll-mt-24">
+                {/* Phones and tablets only. Desktop shows it under the checklist. */}
                 {focused && (
-                  <div className="mb-5">
+                  <div className="mb-5 lg:hidden">
                     <EventDate center sessions={sessions} showCountdown showDuration />
                   </div>
                 )}
