@@ -30,7 +30,7 @@ const NEXT_STEPS: Record<Tier, { title: string; desc: string; href?: string; cta
     { title: "Book your onboarding call", desc: "This is where we walk you through everything included in All Access, go over your dog and your goals, and book your Train With Jas sessions directly with Jas.", href: "https://api.leadconnectorhq.com/widget/bookings/calik9-onboarding", cta: "Book my onboarding call" },
     { title: "Join the VIP WhatsApp group", desc: "Your direct line to the team for the next 12 months — questions, videos of your dog, anything you're stuck on.", href: "https://chat.whatsapp.com/F0KUFKhEUzo7o0ES4RdOD1?mode=gi_t", cta: "Join the WhatsApp group" },
     { title: "Check your inbox", desc: "Your lifetime Academy login and the Start Here onboarding video arrive within a few minutes. Search for “Cali K9” if it isn't there. Have a look around before the call." },
-    { title: "Your gear ships", desc: "Any Turbo Treats included with your order ship from Cali K9 within 1–2 business days with tracking by email." },
+    { title: "Your gear ships", desc: "If you added the Training Kit or Turbo Treats, they ship from Cali K9 within 1–2 business days with tracking by email." },
   ],
 };
 

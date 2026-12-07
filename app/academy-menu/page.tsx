@@ -79,7 +79,7 @@ const COMPARE: { label: string; values: [string, string, string] }[] = [
   { label: "Train With Jas coaching sessions", values: ["—", "4 sessions", "Unlimited for 1 year"] },
   { label: "Video review & personal feedback", values: ["—", "✓", "✓ Priority"] },
   { label: "Private WhatsApp support", values: ["—", "—", "✓ 12 months"] },
-  { label: "Training Kit", values: ["Optional add-on", "Optional add-on", "Turbo Treats bonus"] },
+  { label: "Training Kit", values: ["Optional add-on", "Optional add-on", "Optional add-on"] },
   { label: "Advanced workshops & preferred member pricing", values: ["—", "—", "✓"] },
 ];
 
