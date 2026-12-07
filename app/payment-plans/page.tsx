@@ -133,7 +133,7 @@ const ONLINE: Plan[] = [
       "Preferred member pricing",
       "Turbo Treats bonus",
     ],
-    price: "$3,997",
+    price: "$1,997",
     detailsHref: "/all-access",
     formId: "3PPQnbpMAMRq7f3JBGjI", // Academy All Access Dog Training - Payment Plans
     formHeight: 1390,
