@@ -201,7 +201,7 @@ export default function AllAccessPage() {
             ★ Cali K9 All Access &middot; $1,997
           </span>
           <h1 className="font-display text-[clamp(36px,5vw,58px)] text-white leading-[0.95] mb-5">
-            LIFETIME ACCESS TO THE ACADEMY. A FULL YEAR OF VIP COACHING WITH JAS.
+            LIFETIME ACCESS TO THE ACADEMY. SIX MONTHS OF VIP COACHING WITH JAS.
           </h1>
           <p className="font-body text-base text-white/70 leading-relaxed max-w-[640px] mx-auto mb-6">
             All Access is the complete Cali K9 Academy &mdash; the 50-Step Roadmap&trade;, all 8
