@@ -60,7 +60,7 @@ export default function InPersonPage() {
               }}
             >
               <em className="italic" style={{ WebkitTextFillColor: "#fff" }}>
-                In-Person Dog Training
+                Cali K9 In-Person Dog Training
               </em>
             </h1>
 
