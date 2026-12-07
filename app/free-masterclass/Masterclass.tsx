@@ -250,22 +250,14 @@ export default function Masterclass({
               </ul>
 
               {!focused && <EventDate sessions={sessions} />}
-              {/* Desktop only: under the checklist. Phones and tablets show
-                  this block right above the calendar instead. */}
-              {focused && (
-                <div className="max-lg:hidden">
-                  <EventDate sessions={sessions} showCountdown showDuration />
-                </div>
-              )}
             </div>
 
             <div className="mc-hero-media">
               {!focused && <div className="mb-6 max-md:mb-4">{heroPhoto}</div>}
 
               <div id="register" className="scroll-mt-24">
-                {/* Phones and tablets only. Desktop shows it under the checklist. */}
                 {focused && (
-                  <div className="mb-5 lg:hidden">
+                  <div className="mb-5">
                     <EventDate center sessions={sessions} showCountdown showDuration />
                   </div>
                 )}
