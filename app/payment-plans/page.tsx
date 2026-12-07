@@ -119,14 +119,14 @@ const ONLINE: Plan[] = [
   {
     id: "all-access",
     name: "Academy All Access",
-    tagline: "The Academy for life, plus a full year of coaching",
+    tagline: "The Academy for life, plus six months of coaching",
     description:
-      "Lifetime access to the Cali K9 Academy for every dog you’ll ever own, plus 12 months of VIP coaching with Jas and the team in your corner.",
+      "Lifetime access to the Cali K9 Academy for every dog you’ll ever own, plus six months of VIP coaching with Jas and the team in your corner.",
     items: [
       { text: "Lifetime Cali K9 Academy", bold: true },
-      { text: "1 Year of Unlimited Train With Jas Sessions", bold: true },
-      "1 year of unlimited Academy training sessions",
-      "12 months of coaching & private WhatsApp access",
+      { text: "Six Months of Unlimited Train With Jas Sessions", bold: true },
+      "Six months of unlimited Academy training sessions",
+      "Six months of coaching & private WhatsApp access",
       "Priority video feedback",
       "Advanced workshops",
       "Lifetime All Access community",
