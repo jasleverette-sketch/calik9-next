@@ -50,7 +50,7 @@ export default function TreatsOffer() {
           <div className="grid grid-cols-2 gap-2 items-start">
             <Image
               src="/images/funnel/turbo-beef.webp"
-              alt="Cali K9 Turbo Treats — Beef Hearts"
+              alt="Cali K9 Turbo Treats — Beef Liver"
               width={400}
               height={400}
               className="w-full h-auto rounded-xl bg-cream"

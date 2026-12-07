@@ -8,7 +8,7 @@ import { KIT_PRICE, TIER_INFO, checkoutUrl, parseTier } from "@/lib/package-chec
 
 const KIT_CONTENTS = [
   "Training Box",
-  "Cali K9 Turbo Treats — 2 bags (Beef Hearts + Chicken Hearts)",
+  "Cali K9 Turbo Treats — 2 bags (Beef Liver + Chicken Hearts)",
   "Treat Pouch",
   "Slip Leash",
   "Long Line",
