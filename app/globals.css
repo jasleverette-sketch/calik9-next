@@ -472,6 +472,27 @@
     row-gap: clamp(1.25rem, 5vw, 2.5rem);
   }
 }
+/* /free-masterclass: photo under the headline on the left, calendar alone on the right. */
+.mc-hero-photo { grid-area: photo; }
+.mc-hero-grid--split {
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    "intro media"
+    "photo media"
+    "details media";
+}
+.mc-hero-grid--split .mc-hero-photo { margin-bottom: 2rem; }
+@media (max-width: 1023px) {
+  .mc-hero-grid--split {
+    grid-template-rows: auto;
+    grid-template-areas:
+      "intro"
+      "photo"
+      "media"
+      "details";
+  }
+  .mc-hero-grid--split .mc-hero-photo { margin-bottom: 0; }
+}
 
 /* ── Standard Hero (services, evaluation, etc.) ── */
 .hero-standard {

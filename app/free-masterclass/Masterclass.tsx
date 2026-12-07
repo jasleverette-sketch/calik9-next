@@ -151,6 +151,22 @@ export default function Masterclass({
   const resolvedCtaLabel = ctaLabel ?? (focused ? "Reserve My Free Seat" : "Reserve My Free Seat →");
   const learnItems = focused ? FOCUSED_LEARN_ITEMS : LEARN_ITEMS;
   const whenPhrase = sessions.length === 1 ? `this ${dayPhrase(sessions)}` : `this week — ${dayPhrase(sessions)} —`;
+  const heroPhoto = (
+    <div className="relative rounded-xl overflow-hidden">
+      <Image
+        src="/images/funnel/results-jas-dutch-shepherd.jpg"
+        alt="Jas Leverette with a Dutch Shepherd"
+        width={1600}
+        height={900}
+        className="w-full h-auto object-cover"
+        priority
+      />
+      <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 bg-white rounded-full pl-3.5 pr-4 py-1.5 shadow-[0_6px_20px_rgba(0,0,0,0.3)]">
+        <span className="font-ui text-[11px] font-bold tracking-[1.5px] uppercase text-ink/60">As seen on</span>
+        <Image src="/images/netflix-wordmark.png" alt="Netflix" width={547} height={153} className="h-[15px] w-auto" />
+      </span>
+    </div>
+  );
   return (
     <main>
       {intro}
@@ -161,8 +177,11 @@ export default function Masterclass({
       >
         <div className="max-w-[1140px] mx-auto px-10 max-md:px-6 max-[480px]:px-4 relative z-[1]">
           {/* Desktop: text left, photo + form right. Phones: headline, then
-              photo + form, then the Jas details (see .mc-hero-grid). */}
-          <div className="mc-hero-grid">
+              photo + form, then the Jas details (see .mc-hero-grid).
+              focused (/free-masterclass): on desktop the photo sits under the
+              headline on the left and the tall calendar has the right column
+              to itself (.mc-hero-grid--split). Phones keep the same order. */}
+          <div className={`mc-hero-grid${focused ? " mc-hero-grid--split" : ""}`}>
             <div className="mc-hero-intro max-lg:text-center">
               <span className="inline-flex items-center gap-2 bg-white/[0.12] border border-white/[0.22] text-white font-ui text-[11.5px] font-bold tracking-[1.5px] uppercase px-4 py-2 rounded-full backdrop-blur-md mb-6 max-md:mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400" /> Cali K9 Presents &middot;
@@ -207,6 +226,8 @@ export default function Masterclass({
               </p>
             </div>
 
+            {focused && <div className="mc-hero-photo">{heroPhoto}</div>}
+
             <div className="mc-hero-details max-lg:text-center">
               <div className="mb-8">
                 <span className="inline-flex items-center gap-2 font-ui text-[11px] font-bold tracking-[1.5px] uppercase text-red-400">
@@ -239,20 +260,7 @@ export default function Masterclass({
             </div>
 
             <div className="mc-hero-media">
-              <div className="relative rounded-xl overflow-hidden mb-6 max-md:mb-4">
-                <Image
-                  src="/images/funnel/results-jas-dutch-shepherd.jpg"
-                  alt="Jas Leverette with a Dutch Shepherd"
-                  width={1600}
-                  height={900}
-                  className="w-full h-auto object-cover"
-                  priority
-                />
-                <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 bg-white rounded-full pl-3.5 pr-4 py-1.5 shadow-[0_6px_20px_rgba(0,0,0,0.3)]">
-                  <span className="font-ui text-[11px] font-bold tracking-[1.5px] uppercase text-ink/60">As seen on</span>
-                  <Image src="/images/netflix-wordmark.png" alt="Netflix" width={547} height={153} className="h-[15px] w-auto" />
-                </span>
-              </div>
+              {!focused && <div className="mb-6 max-md:mb-4">{heroPhoto}</div>}
 
               <div id="register" className="scroll-mt-24">
                 {/* Phones and tablets only. Desktop shows it under the checklist. */}
