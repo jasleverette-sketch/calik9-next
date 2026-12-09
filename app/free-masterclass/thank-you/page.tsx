@@ -49,6 +49,16 @@ export default function MasterclassThankYouPage() {
         style={{ background: "linear-gradient(135deg, #0A1F3C 0%, #122E85 55%, #1A3FAB 100%)" }}
       >
         <div className="max-w-[760px] mx-auto px-10 max-md:px-6 max-[480px]:px-4 text-center relative z-[1]">
+          {/* Urgent-help bar: first thing under the logo, for owners who can't wait for class. */}
+          <div className="flex items-center justify-between gap-5 bg-white/[0.08] border border-amber-400/60 rounded-xl px-6 py-4 mb-10 text-left max-md:flex-col max-md:text-center max-md:gap-3 max-md:mb-8">
+            <div>
+              <p className="font-display text-[22px] max-md:text-[20px] text-white leading-tight">NEED HELP WITH YOUR DOG ASAP?</p>
+              <p className="font-body text-[15px] text-white/75 mt-0.5">Speak to the Cali K9 team about your dog here.</p>
+            </div>
+            <Link href="/evaluation-with-behavior-specialist" className="btn btn-gold shrink-0 max-md:w-full">
+              Book Evaluation
+            </Link>
+          </div>
           <span className="inline-flex items-center gap-2 bg-green-500/20 border border-green-500/40 text-green-400 font-ui text-[12px] font-bold tracking-[2px] uppercase px-4 py-2 rounded-full mb-6">
             &#10003; Seat Reserved
           </span>
