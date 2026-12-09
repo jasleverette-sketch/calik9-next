@@ -230,11 +230,13 @@ export default function Masterclass({
 
             <div className="mc-hero-details max-lg:text-center">
               <div className="mb-8">
-                <span className="inline-flex items-center gap-2 font-ui text-[11px] font-bold tracking-[1.5px] uppercase text-red-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" /> Live With
-                  Jas Leverette
-                </span>
-                <div className="font-display text-2xl lg:text-3xl text-white mt-2">JAS LEVERETTE</div>
+                {!focused && (
+                  <span className="inline-flex items-center gap-2 font-ui text-[11px] font-bold tracking-[1.5px] uppercase text-red-400">
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" /> Live With
+                    Jas Leverette
+                  </span>
+                )}
+                <div className={`font-display text-2xl lg:text-3xl text-white${focused ? "" : " mt-2"}`}>JAS LEVERETTE</div>
                 <div className="font-body text-[13.5px] lg:text-[15px] text-white/60 mt-1">
                   Founder of Cali K9&reg; &middot; Host &amp; Executive Producer of Netflix&rsquo;s{" "}
                   <em>Canine Intervention</em>
@@ -258,7 +260,7 @@ export default function Masterclass({
               <div id="register" className="scroll-mt-24">
                 {focused && (
                   <div className="mb-5">
-                    <EventDate center sessions={sessions} showCountdown showDuration />
+                    <EventDate center sessions={sessions} countdownOnly />
                   </div>
                 )}
                 {registration ?? <MasterclassCalendar />}

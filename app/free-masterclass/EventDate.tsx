@@ -20,11 +20,14 @@ export default function EventDate({
   sessions = CLASSIC_SESSIONS,
   showCountdown = false,
   showDuration = false,
+  countdownOnly = false,
 }: {
   center?: boolean;
   sessions?: readonly SessionId[];
   showCountdown?: boolean;
   showDuration?: boolean;
+  // Just the countdown timer: no badge, date line or duration.
+  countdownOnly?: boolean;
 }) {
   const list = sessionsFor(sessions);
   // Keep the server and first client render identical. The browser supplies
@@ -34,7 +37,7 @@ export default function EventDate({
   useEffect(() => {
     const update = () => setNow(Date.now());
     const initial = window.setTimeout(update, 0);
-    const timer = window.setInterval(update, showCountdown ? 1000 : 60_000);
+    const timer = window.setInterval(update, showCountdown || countdownOnly ? 1000 : 60_000);
     // Browser timers can pause in a background tab. Refresh when it returns.
     const onVisibilityChange = () => {
       if (document.visibilityState === "visible") update();
@@ -45,7 +48,7 @@ export default function EventDate({
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, [showCountdown]);
+  }, [showCountdown, countdownOnly]);
 
   const rows = now === null
     ? list.map((s) => ({ id: s.id, date: s.day, label: s.label, local: "", iso: "", at: 0 }))
@@ -78,6 +81,8 @@ export default function EventDate({
 
   return (
     <div className={`flex flex-col gap-2.5 ${center ? "items-center text-center" : "items-center lg:items-start"}`}>
+      {!countdownOnly && (
+        <>
       <span className="bg-amber-400 text-[#2b1d05] font-ui text-[11px] font-bold tracking-[1.2px] uppercase px-3.5 py-1.5 rounded-full text-center">
         Live on Zoom &middot; {list.length === 1 ? `Every ${list[0].day}` : timesAWeek(list.length)}
       </span>
@@ -88,7 +93,9 @@ export default function EventDate({
         </div>
       ))}
       {showDuration && <p className="font-body text-[13px] text-white/75">60 minutes &middot; Join from anywhere</p>}
-      {showCountdown && rows.length > 0 && (
+        </>
+      )}
+      {(showCountdown || countdownOnly) && rows.length > 0 && (
         <div className="w-full max-w-[300px] mt-1">
           <p className="font-ui text-[10px] font-bold tracking-[1.2px] uppercase text-white/70 mb-2">
             Next live class starts in
