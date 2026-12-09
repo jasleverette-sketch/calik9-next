@@ -263,7 +263,7 @@ export default function Masterclass({
                     <EventDate center sessions={sessions} countdownOnly />
                   </div>
                 )}
-                {registration ?? <MasterclassCalendar />}
+                {registration ?? <MasterclassCalendar title={focused ? "" : undefined} />}
                 <p className="font-ui text-xs tracking-[1.5px] uppercase text-white/40 text-center mt-3">
                   100% Free &middot; No Credit Card Required
                   {focused && <span className="block mt-1.5">50-Step Roadmap Included</span>}
