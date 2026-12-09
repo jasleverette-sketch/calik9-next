@@ -15,13 +15,13 @@ import PaymentPlansSection from "@/components/PaymentPlansSection";
 export const metadata: Metadata = {
   title: "Elite In-Person Dog Training",
   description:
-    "Cali K9's Elite in-person dog training package: 24 sessions of private, semi-private, group and Zoom training plus the Dog Training Starter Kit. San Jose, North Hollywood, Brooklyn & Miami.",
+    "Cali K9's Elite in-person dog training package: 24 sessions of private, semi-private, group and Zoom training. San Jose, North Hollywood, Brooklyn & Miami.",
   // Elite-only version of /in-person for direct links. /in-person stays the indexed page.
   robots: { index: false, follow: false },
   openGraph: {
     title: "Elite In-Person Dog Training | Cali K9\u00ae",
     description:
-      "Cali K9's Elite in-person dog training package: 24 sessions of private, semi-private, group and Zoom training plus the Dog Training Starter Kit. San Jose, North Hollywood, Brooklyn & Miami.",
+      "Cali K9's Elite in-person dog training package: 24 sessions of private, semi-private, group and Zoom training. San Jose, North Hollywood, Brooklyn & Miami.",
     url: "https://calik9.com/elite-in-person",
     images: ["https://calik9.com/images/cdn/66a311486dce452f20d2ffcd.webp"],
   },
@@ -122,15 +122,13 @@ export default function EliteInPersonPage() {
           sessions build the foundation one-on-one with your trainer,
           semi-private sessions add focus around other dogs and people, and group
           classes in person and on Zoom keep your dog practicing around real
-          distractions. You also get the Dog Training Starter Kit to keep
-          training consistent at home.
+          distractions.
         </p>
 
         <PackageList
           title="What's Included:"
           items={[
             { text: "2 Private Training Sessions", bold: true },
-            { text: "Dog Training Starter Kit", bold: true },
             "6 Semi-Private Sessions",
             "8 Group Classes",
             "8 Group Zoom Classes",

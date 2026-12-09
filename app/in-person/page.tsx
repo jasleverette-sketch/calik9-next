@@ -155,7 +155,6 @@ export default function InPersonPage() {
           title="What's Included:"
           items={[
             { text: "2 Private Training Sessions", bold: true },
-            { text: "Dog Training Starter Kit", bold: true },
             "6 Semi-Private Sessions",
             "8 Group Classes",
             "8 Group Zoom Classes",

@@ -54,10 +54,9 @@ const IN_PERSON: Plan[] = [
     id: "elite-in-person",
     name: "Elite In-Person Dog Training (24 Sessions)",
     description:
-      "Twice the training of the 12 Session package, plus behavior modification and the Dog Training Starter Kit. Built for dogs that need more time and more structure to reach their goals.",
+      "Twice the training of the 12 Session package, plus behavior modification. Built for dogs that need more time and more structure to reach their goals.",
     items: [
       { text: "2 Private Training Sessions", bold: true },
-      { text: "Dog Training Starter Kit", bold: true },
       "6 Semi-Private Sessions",
       "8 Group Classes",
       "8 Group Zoom Classes",
