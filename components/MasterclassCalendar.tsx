@@ -56,6 +56,13 @@ export default function MasterclassCalendar({
           {title}
         </div>
       )}
+      <p className="font-body text-base md:text-lg text-white text-center leading-snug mb-2">
+        <span className="text-amber-400 font-semibold">Click the Saturday you&rsquo;re available</span> on the
+        calendar below, choose the time, then enter your details to register.
+      </p>
+      <div className="text-center text-amber-400 text-2xl leading-none mb-3 animate-bounce" aria-hidden="true">
+        &darr;
+      </div>
       <div className="bg-white rounded-lg overflow-hidden">{calendar}</div>
     </div>
   );
