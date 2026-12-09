@@ -1,4 +1,5 @@
 import type React from "react";
+import { GOOGLE_REVIEWS } from "@/lib/google-reviews";
 import Image from "next/image";
 import { posterFor } from "@/lib/video-poster";
 
@@ -70,42 +71,7 @@ const REVIEW_SCREENSHOTS = [
   { src: "/images/funnel/review-robert-walker.png", width: 1234, height: 532, alt: "Five-star Google review from Robert Walker: the most educational session, signing up again as a returning client" },
 ];
 
-// Real 5-star Google reviews (Cali K9 of Bay Area and Cali K9 Los Angeles listings,
-// pulled Dec 2026). Quotes are verbatim; "…" marks trimmed parts. Don't rewrite them.
-const GOOGLE_REVIEWS = [
-  {
-    name: "Kelsy H.",
-    place: "San Jose, CA",
-    text: "I have a one year-old rescue GSD/Malinois that I adopted in November and has since developed some reactivity and aggression with dogs and people. We started the CaliK9 program about six weeks ago. … I can’t believe how well he’s doing! … Hamza (our trainer) is incredibly calm, knowledgeable and supportive.",
-  },
-  {
-    name: "Hanna K.",
-    place: "North Hollywood, CA",
-    text: "The tools and guidance we have been provided have shown day and night difference in some of the things I was struggling with. My dogs are showing more engagement and focus, and our walks have gotten so much easier. … 10/10 very happy with my decision to sign up for training with CaliK9",
-  },
-  {
-    name: "Debra S.",
-    place: "San Jose, CA",
-    text: "I’m very happy with the private trainings. I appreciate that they know all the different ways to motivate my Malinois. Now, he can go to my work, cafes, hotels, campgrounds, digital nomad life. … All of the trainers are highly educated and naturals.",
-  },
-  {
-    name: "David M.",
-    place: "North Hollywood, CA",
-    text: "They were patient, knowledgeable, and really took the time to understand our dog and what we needed help with. The training made a noticeable difference in our dog’s behavior, and we learned a lot about how to communicate with and work with our dog at home.",
-  },
-  {
-    name: "Althea R.",
-    place: "North Hollywood, CA",
-    text: "My mixed large breed dog (Malinois, German Shepherd, Staffy, Pit, and Mastiff!) hit 16 months old; the “teenage” high intensity was becoming scary and sometimes unmanageable. … Just three weeks of sessions with Devin….I now have much more confidence to continue effective communication with my dog using the right tools and methods!",
-  },
-  {
-    name: "Manish R.",
-    place: "San Jose, CA",
-    text: "Hamzah is an awesome trainer and has helped train both of my pitt mixes. He has given me tools to work with which gives me confidence in a distracted environment to handle my dogs well. He listens, debugs, and makes an effort to understand.",
-  },
-];
-
-function GoogleReviewCard({ name, place, text }: { name: string; place: string; text: string }) {
+export function GoogleReviewCard({ name, place, text }: { name: string; place?: string; text: string }) {
   return (
     <figure className="break-inside-avoid mb-5 bg-white border border-border rounded-xl p-5 shadow-sm">
       <div className="flex items-center gap-3 mb-2">
@@ -114,7 +80,7 @@ function GoogleReviewCard({ name, place, text }: { name: string; place: string; 
         </span>
         <div className="leading-tight">
           <div className="font-ui font-bold text-[15px] text-ink">{name}</div>
-          <div className="font-body text-[12.5px] text-ink/55">Google review &middot; {place}</div>
+          <div className="font-body text-[12.5px] text-ink/55">Google review{place ? <> &middot; {place}</> : null}</div>
         </div>
       </div>
       <div className="text-[#F59E0B] text-[15px] mb-2" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>

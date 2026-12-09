@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GOOGLE_REVIEWS, MORE_GOOGLE_REVIEWS } from "@/lib/google-reviews";
 import Link from "next/link";
 import Script from "next/script";
 import CelebGrid from "@/components/CelebGrid";
@@ -41,56 +42,7 @@ const VIDEOS = [
   { id: "vvaDqpG1Sho", title: "TNT Shout Out - Kenny Smith" },
 ];
 
-const REVIEWS = [
-  {
-    initials: "MT",
-    name: "Marcus T.",
-    location: "San Jose, CA \u2014 Google Review",
-    quote:
-      "\u201CJas completely transformed our reactive German Shepherd in just a few sessions. What 3 other trainers couldn\u2019t do in a year, he fixed in weeks. The 5-Pillar system actually works.\u201D",
-    result: "Reactive German Shepherd transformed in weeks",
-  },
-  {
-    initials: "JR",
-    name: "Jessica R.",
-    location: "Oakland, CA \u2014 Google Review",
-    quote:
-      "\u201CI was skeptical at first but the Board & Train program is worth every penny. Our dog came back completely different \u2014 calm, focused, obedient. Best money we\u2019ve ever spent.\u201D",
-    result: "Calm, focused & obedient after Board & Train",
-  },
-  {
-    initials: "DL",
-    name: "David & Priya L.",
-    location: "Los Angeles, CA \u2014 Yelp Review",
-    quote:
-      "\u201CAfter watching Canine Intervention we drove 4 hours to work with Cali K9. Worth every mile. Our pit bull went from dog-aggressive to walking past other dogs without a reaction. Unreal.\u201D",
-    result: "Dog-aggressive pit bull now walks past dogs calmly",
-  },
-  {
-    initials: "AK",
-    name: "Amanda K.",
-    location: "Miami, FL \u2014 Google Review",
-    quote:
-      "\u201CThe online program is incredible value. I\u2019ve done 3 other dog training courses and nothing comes close to the depth of Jas\u2019s system. My dog is off-leash reliable at 8 months old.\u201D",
-    result: "Off-leash reliable at 8 months old",
-  },
-  {
-    initials: "CM",
-    name: "Christine M.",
-    location: "Bay Area, CA \u2014 Yelp Review",
-    quote:
-      "\u201CJas understands dog psychology on a level that\u2019s hard to describe. He saw what was driving our dog\u2019s anxiety immediately and gave us a clear plan. Three months later, our dog is a joy to live with.\u201D",
-    result: "Anxiety resolved \u2014 a joy to live with",
-  },
-  {
-    initials: "RJ",
-    name: "Robert J.",
-    location: "New York, NY \u2014 Google Review",
-    quote:
-      "\u201CWe have a Belgian Malinois \u2014 notoriously difficult breed. Jas handled him like it was nothing. The transformation in 30 days was something we never thought possible. Truly elite trainer.\u201D",
-    result: "Belgian Malinois transformed in 30 days",
-  },
-];
+const REVIEWS = [...GOOGLE_REVIEWS, ...MORE_GOOGLE_REVIEWS];
 
 const CASE_STUDIES = [
   {
@@ -280,7 +232,7 @@ export default function TestimonialsPage() {
         <div className="max-w-[1140px] mx-auto px-10 max-md:px-6 max-[480px]:px-4">
           <div className="text-center mb-12">
             <span className="font-ui text-[15px] font-semibold tracking-[4px] uppercase text-blue-500 block mb-3">
-              Google &amp; Yelp &middot; 5 Stars
+              Google Reviews &middot; 5 Stars
             </span>
             <h2 className="font-display text-[clamp(36px,4.5vw,52px)] leading-[0.93] text-ink mb-4">
               VERIFIED REVIEWS
@@ -289,8 +241,8 @@ export default function TestimonialsPage() {
           </div>
           <div className="grid grid-cols-3 gap-6 max-[1024px]:grid-cols-2 max-sm:grid-cols-1">
             {REVIEWS.map((r) => (
-              <div
-                key={r.initials}
+              <figure
+                key={r.name}
                 className="bg-white rounded-xl border border-border p-8 card-hover flex flex-col"
               >
                 <div className="flex gap-[3px]" role="img" aria-label="5 out of 5 stars">
@@ -298,26 +250,23 @@ export default function TestimonialsPage() {
                     <span key={i} className="text-[#F59E0B] text-sm leading-none">&#9733;</span>
                   ))}
                 </div>
-                <p className="font-body text-[15px] text-ink/80 leading-relaxed mb-5 mt-3 italic flex-1">
-                  {r.quote}
-                </p>
-                <div className="flex items-center gap-3 mb-4">
+                <blockquote className="font-body text-[15px] text-ink/80 leading-relaxed mb-5 mt-3 flex-1">
+                  &ldquo;{r.text}&rdquo;
+                </blockquote>
+                <figcaption className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center font-display text-sm text-blue-500 shrink-0">
-                    {r.initials}
+                    {r.name.charAt(0)}
                   </div>
                   <div>
                     <cite className="font-ui text-sm font-bold text-ink not-italic block">
                       {r.name}
                     </cite>
                     <span className="font-ui text-xs text-gray-muted">
-                      {r.location}
+                      {r.place ? <>{r.place} &middot; </> : null}Google Review
                     </span>
                   </div>
-                </div>
-                <div className="font-ui text-xs font-bold tracking-[1px] uppercase text-green-500 bg-green-500/10 rounded-sm px-3 py-1.5 inline-block">
-                  &#10003; {r.result}
-                </div>
-              </div>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
