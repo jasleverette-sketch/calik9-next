@@ -36,7 +36,7 @@ const IN_PERSON: Plan[] = [
     description:
       "Hands-on training with a Certified Cali K9 Trainer at one of our facilities. Your trainer works directly with you and your dog, building obedience, socialization, and real-world skills.",
     items: [
-      { text: "2 Private Training Sessions", bold: true },
+      "2 Private Training Sessions",
       "2 Semi-Private Sessions",
       "4 Group Classes",
       "4 Group Zoom Classes",
@@ -56,7 +56,7 @@ const IN_PERSON: Plan[] = [
     description:
       "Twice the training of the 12 Session package, plus behavior modification. Built for dogs that need more time and more structure to reach their goals.",
     items: [
-      { text: "2 Private Training Sessions", bold: true },
+      "2 Private Training Sessions",
       "6 Semi-Private Sessions",
       "8 Group Classes",
       "8 Group Zoom Classes",
@@ -76,8 +76,8 @@ const IN_PERSON: Plan[] = [
     description:
       "One-on-one, fully personalized training tailored to your dog’s needs, lifestyle, and goals: reliable off-leash obedience, service-dog task training, and specialized behaviors, with flexible scheduling and premium support.",
     items: [
-      { text: "10 VIP Sessions", bold: true },
-      { text: "Dog Training Starter Kit", bold: true },
+      "10 VIP Sessions",
+      "Dog Training Starter Kit",
       "1 Year of Group Classes",
       "1 Year of Group Zoom Classes",
       "Obedience",
@@ -101,8 +101,8 @@ const ONLINE: Plan[] = [
     description:
       "The full Cali K9 5 Pillar, 50-Step System™ online, with 6 months of Academy access and 4 Train With Jas coaching sessions where Jas looks at your dog, corrects your technique, and keeps you accountable.",
     items: [
-      { text: "6 Months of Academy Access", bold: true },
-      { text: "4 Train With Jas Coaching Sessions", bold: true },
+      "6 Months of Academy Access",
+      "4 Train With Jas Coaching Sessions",
       "Complete 50-Step Roadmap™, all 8 modules",
       "Full training video library",
       "Weekly live training with Jas",
@@ -122,8 +122,8 @@ const ONLINE: Plan[] = [
     description:
       "Lifetime access to the Cali K9 Academy for every dog you’ll ever own, plus six months of VIP coaching with Jas and the team in your corner.",
     items: [
-      { text: "Lifetime Cali K9 Academy", bold: true },
-      { text: "Six Months of Unlimited Train With Jas Sessions", bold: true },
+      "Lifetime Cali K9 Academy",
+      "Six Months of Unlimited Train With Jas Sessions",
       "Six months of unlimited Academy training sessions",
       "Six months of coaching & private WhatsApp access",
       "Priority video feedback",
