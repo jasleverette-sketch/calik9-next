@@ -127,8 +127,8 @@ export default function InPersonPage() {
         <PackageList
           title="What's Included:"
           items={[
-            { text: "10 VIP Sessions", bold: true },
-            { text: "Dog Training Starter Kit", bold: true },
+            "10 VIP Sessions",
+            "Dog Training Starter Kit",
             "1 Year of Group Classes",
             "1 Year of Group Zoom Classes",
             "Obedience",
@@ -154,7 +154,7 @@ export default function InPersonPage() {
         <PackageList
           title="What's Included:"
           items={[
-            { text: "2 Private Training Sessions", bold: true },
+            "2 Private Training Sessions",
             "6 Semi-Private Sessions",
             "8 Group Classes",
             "8 Group Zoom Classes",
@@ -183,7 +183,7 @@ export default function InPersonPage() {
         <PackageList
           title="What's Included:"
           items={[
-            { text: "2 Private Training Sessions", bold: true },
+            "2 Private Training Sessions",
             "2 Semi-Private Sessions",
             "4 Group Classes",
             "4 Group Zoom Classes",

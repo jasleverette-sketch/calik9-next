@@ -128,7 +128,7 @@ export default function EliteInPersonPage() {
         <PackageList
           title="What's Included:"
           items={[
-            { text: "2 Private Training Sessions", bold: true },
+            "2 Private Training Sessions",
             "6 Semi-Private Sessions",
             "8 Group Classes",
             "8 Group Zoom Classes",
