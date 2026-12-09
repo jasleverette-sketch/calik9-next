@@ -193,7 +193,7 @@ export default function Masterclass({
                 </span>
               )}
               <h1 className="font-display text-[clamp(38px,5vw,68px)] text-white leading-[0.95] mb-7 max-md:mb-3">
-                {focused ? "TEACH YOUR DOG TO LISTEN, AT HOME AND ON WALKS" : "TRANSFORM YOUR DOG IN JUST 15 MINUTES A DAY"}
+                TRANSFORM YOUR DOG IN JUST 15 MINUTES A DAY
               </h1>
               <p className="font-body text-lg lg:text-xl text-white/70 leading-relaxed mb-8 max-lg:mb-0 max-w-[560px] max-lg:mx-auto max-md:hidden">
                 {heroSub ? heroSub.desktop : focused ? (
