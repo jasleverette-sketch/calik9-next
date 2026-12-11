@@ -140,7 +140,7 @@ export default function EliteInPersonPage() {
         />
 
         <PriceBlock
-          price="$2,997"
+          price="$2,497"
           note="one-time · Payment plans available"
         />
 

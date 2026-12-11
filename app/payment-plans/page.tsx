@@ -65,7 +65,7 @@ const IN_PERSON: Plan[] = [
       "Behavior Modification",
       "Problem Solving Techniques",
     ],
-    price: "$2,997",
+    price: "$2,497",
     detailsHref: "/in-person",
     formId: "OpKkrXF9PeXqPpULvckb", // Elite Dog Training (24 Sessions) - Payment Plans
     formHeight: 1660,
