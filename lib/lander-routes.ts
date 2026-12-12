@@ -67,3 +67,11 @@ const NO_MOBILE_HEADER_ROUTES = new Set([
 export function isNoMobileHeaderPath(pathname: string): boolean {
   return NO_MOBILE_HEADER_ROUTES.has(pathname);
 }
+
+// SecondClose: customers' private plan pages and the staff dashboard. These get
+// no site header or footer, no ad pixels, no chat widget and no visit tracking,
+// because their URLs must not reach anyone else. next.config.ts sets matching
+// headers, including a policy that blocks outside scripts.
+export function isPrivatePath(pathname: string): boolean {
+  return /^\/(?:plan|secondclose)(?:\/|$)/.test(pathname);
+}

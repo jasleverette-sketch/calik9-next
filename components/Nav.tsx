@@ -5,7 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { useCart } from "@/context/CartContext";
-import { isLanderPath, isLogoOnlyHeaderPath, isNoMobileHeaderPath } from "@/lib/lander-routes";
+import { isLanderPath, isLogoOnlyHeaderPath, isNoMobileHeaderPath, isPrivatePath } from "@/lib/lander-routes";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -45,6 +45,8 @@ export default function Nav() {
     }
     return () => { document.body.style.overflow = ""; };
   }, [drawerOpen]);
+
+  if (isPrivatePath(pathname)) return null;
 
   const isActive = (href: string) => pathname === href;
   // Distraction-free lander pages: logo only, no menu/links. Logo-only-header

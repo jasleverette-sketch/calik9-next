@@ -13,6 +13,7 @@ import { usePathname } from "next/navigation";
  *
  * Read it back with readAttribution() from lib/attribution.ts.
  */
+import { isPrivatePath } from "@/lib/lander-routes";
 import { ATTRIBUTION_PARAMS as PARAMS, FIRST_KEY, LAST_KEY } from "@/lib/attribution";
 
 // Write to both stores; each is best-effort so one being blocked never
@@ -40,6 +41,7 @@ function hasEither(key: string): boolean {
 export default function AttributionCapture() {
   const pathname = usePathname();
   useEffect(() => {
+    if (isPrivatePath(pathname)) return; // a private link must not be stored or sent on
     try {
       const qs = new URLSearchParams(window.location.search);
       const touch: Record<string, string> = {};
