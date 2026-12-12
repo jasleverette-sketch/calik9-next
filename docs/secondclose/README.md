@@ -205,6 +205,7 @@ Tests run the real migrations and SQL on an in-memory Postgres. They have no net
 ## Known limitations
 
 - **Not tested for real yet:** a GoHighLevel webhook delivery, the transcript endpoint, sending a text, delivery status, the live AI model, and Supabase. Each needs credentials that don't exist yet.
+- The evaluation detail page runs its queries in parallel. Against a small local Postgres stand-in, that failed with several connections ("Index out of range") and worked with one. The stand-in runs one session at a time, which is the likely cause, but this is not proven. Open a detail page early when testing the real database. If it fails, set `max: 1` in `lib/secondclose/db/index.ts`.
 - GoHighLevel appointment times come without a timezone. They are read as Pacific, which fits the sampled appointments.
 - The sender number is GoHighLevel's default unless `fromNumber` is set for a salesperson.
 - Page activity shows in the dashboard. Salespeople don't get an alert yet.
