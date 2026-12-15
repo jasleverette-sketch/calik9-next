@@ -24,7 +24,7 @@ const PLANS = [
     items: [
       "Complete 50-Step Roadmap™ — all 8 modules",
       "Full training video library",
-      "Saturday Kickstart + weekly live training with Jas",
+      "Kickstart with Jas",
       "Weekly trainer-led live training",
       "Progress tracker & personalized training path",
       "Private member community",
@@ -74,7 +74,7 @@ const COMPARE: { label: string; values: [string, string, string] }[] = [
   { label: "Price", values: ["$97 / month", "$997 one-time", "$1,997 one-time"] },
   { label: "Access", values: ["While you're a member", "6 months", "Lifetime"] },
   { label: "50-Step Roadmap™ & all 8 modules", values: ["✓", "✓", "✓ For life"] },
-  { label: "Saturday live training with Jas", values: ["✓", "✓", "✓"] },
+  { label: "Kickstart with Jas", values: ["✓", "✓", "✓"] },
   { label: "Private member community", values: ["✓", "✓", "✓ Lifetime All Access community"] },
   { label: "Train With Jas coaching sessions", values: ["—", "4 sessions", "Unlimited for six months"] },
   { label: "Video review & personal feedback", values: ["—", "✓", "✓ Priority"] },
