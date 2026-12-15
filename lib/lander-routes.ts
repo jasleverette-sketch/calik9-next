@@ -32,6 +32,7 @@ const LANDER_ROUTES = new Set([
   "/free-masterclass/assessment",
   "/free-masterclass-live",
   "/free-masterclass-live/thank-you",
+  "/trainer-masterclass",
   "/admin/funnel-report",
   "/kpi",
 ]);
