@@ -4,7 +4,7 @@ import AcademyPage, { type AcademyOffer } from "../academy/AcademyPage";
 export const metadata: Metadata = {
   title: "Cali K9 Academy — Past Client Founder Rate",
   description:
-    "A thank-you for training with Cali K9: the complete Online Academy — 8 modules, 50 steps, weekly live coaching with Jas Leverette — at $47/month for your first 12 months, then $97/month.",
+    "A thank-you for training with Cali K9: the complete Online Academy — 8 modules, 50 steps, weekly live coaching with the Cali K9 team — at $47/month for your first 12 months, then $97/month.",
   // Private past-client offer sent by email. Keep out of search.
   robots: { index: false, follow: false },
   // Link preview (email / iMessage / social): the hero video's poster frame.

@@ -131,7 +131,6 @@ const OFFER_STACK = [
   "All 8 Training Modules",
   "Full Training Video Library",
   "Saturday Kickstart Call",
-  "Weekly Live Training With Jas",
   "Weekly Trainer-Led Live Training",
   "Personalized Training Path",
   "Progress Tracker",
@@ -200,7 +199,7 @@ const joinSteps = (offer: AcademyOffer) => [
   { num: "01", title: "Join", desc: `Complete your ${offer.monthly} membership in under two minutes.` },
   { num: "02", title: "Get Instant Access", desc: "You're inside the full member portal immediately. No waiting." },
   { num: "03", title: "Start Your Personalized Roadmap", desc: "Begin at Step 1 on a recommended path built for your dog, with your progress tracker ready to go." },
-  { num: "04", title: "Train With Jas Live Every Week", desc: "Bring your dog and your questions to Academy Live with Jas on Saturdays and the trainer-led session on Wednesdays." },
+  { num: "04", title: "Train Live With Cali K9 Every Week", desc: "Bring your dog and your questions to the trainer-led Academy Live session every Wednesday." },
 ];
 
 // Live schedule. Jas runs these from Morocco (UTC+1, no DST); the US times
@@ -210,7 +209,6 @@ const joinSteps = (offer: AcademyOffer) => [
 const SCHEDULE = [
   { day: "Sat · 9:00 AM PT / 12:00 PM ET", title: "Kickstart", access: "Free · Community", tone: "free" },
   { day: "Tue · 4:00 PM PT / 7:00 PM ET", title: "Elite / All Access Members Only", access: "Elite & All Access", tone: "guest" },
-  { day: "Sat · 10:00 AM PT / 1:00 PM ET", title: "Academy Live With Jas", access: "Members Only", tone: "members" },
   { day: "Wed · 6:00 PM PT / 9:00 PM ET", title: "Trainer-Led Academy Live", access: "Members Only", tone: "members" },
 ];
 
@@ -313,7 +311,7 @@ export default function AcademyPage({ offer }: { offer: AcademyOffer }) {
                 The Cali K9&reg; Online Academy
               </span>
               <h1 className="font-display text-[clamp(30px,3.6vw,46px)] text-white leading-[0.95] mb-4 md:whitespace-nowrap">
-                TRAIN LIVE WITH <span className="text-[#F59E0B]">JAS LEVERETTE</span>
+                TRAIN LIVE WITH <span className="text-[#F59E0B]">CALI K9</span>
               </h1>
               <h2 className="font-ui text-[clamp(20px,2.1vw,26px)] font-bold text-white/90 leading-snug mb-5">
                 The complete Cali K9 training system &mdash;{" "}
@@ -321,7 +319,7 @@ export default function AcademyPage({ offer }: { offer: AcademyOffer }) {
               </h2>
               <p className="font-body text-lg text-white/70 leading-relaxed mb-4 max-w-[540px]">
                 Follow the 8-module, 50-step system from home in 15&ndash;20 minutes a
-                day. Then train live with Jas and the Cali K9 team every week.
+                day. Then train live with the Cali K9 team every week.
                 Whether your dog is reactive, pushy or simply untrained, this is the
                 same method Jas uses with celebrity clients and on Netflix.
               </p>
@@ -507,7 +505,7 @@ export default function AcademyPage({ offer }: { offer: AcademyOffer }) {
                 className="w-full h-auto rounded-xl shadow-[0_20px_60px_rgba(0,0,0,0.4)] max-md:max-w-[420px] max-md:mx-auto"
               />
               <p className="font-ui text-[11px] font-bold tracking-[1.5px] uppercase text-white/40 text-center mt-3">
-                Members Train Live With Jas Every Week
+                Members Train Live Every Week
               </p>
             </div>
             <div>
@@ -516,13 +514,12 @@ export default function AcademyPage({ offer }: { offer: AcademyOffer }) {
                   Not Another Course
                 </span>
                 <h2 className="font-display text-[clamp(30px,4vw,44px)] leading-[0.95] text-white mb-4">
-                  TRAIN LIVE WITH JAS EVERY WEEK
+                  TRAIN LIVE WITH CALI K9 EVERY WEEK
                 </h2>
                 <p className="font-body text-base text-white/70 leading-relaxed max-w-[560px] max-md:mx-auto">
-                  This isn&rsquo;t a course you buy and forget. Every Saturday, Jas goes
-                  live with the Academy for Q&amp;A, case breakdowns and coaching on your
-                  dog. Every Wednesday, a Cali K9 trainer runs a second live session.
-                  You&rsquo;re never training alone.
+                  This isn&rsquo;t a course you buy and forget. Every Wednesday, a Cali K9
+                  trainer goes live with the Academy for Q&amp;A, case breakdowns and
+                  coaching on your dog. You&rsquo;re never training alone.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-4 max-[480px]:grid-cols-1">
@@ -918,7 +915,7 @@ export default function AcademyPage({ offer }: { offer: AcademyOffer }) {
             START TRAINING TODAY &mdash; {offer.monthly.toUpperCase()}
           </h2>
           <p className="font-body text-base text-white/70 leading-relaxed mb-8 max-w-[560px] mx-auto">
-            The complete Cali K9 system, live coaching with Jas every week, and a
+            The complete Cali K9 system, live coaching from the Cali K9 team every week, and a
             roadmap that tells you exactly what to train next. Start at Step 1 today.
           </p>
           <JoinCta offer={offer} label={`Start Training Today — ${offer.monthlyLabel}`} />

@@ -4,7 +4,7 @@ import AcademyPage, { type AcademyOffer } from "./AcademyPage";
 export const metadata: Metadata = {
   title: "Cali K9 Online Academy",
   description:
-    "Train live with Jas Leverette every week. The Cali K9® Online Academy: the complete 8-module, 50-step system plus weekly live coaching, taught by the trainer from Netflix's Canine Intervention. $97/month, cancel anytime.",
+    "Train live with Cali K9 every week. The Cali K9® Online Academy: the complete 8-module, 50-step system plus weekly live coaching, built by the trainer from Netflix's Canine Intervention. $97/month, cancel anytime.",
   // Draft membership sales page. Keep out of search while in review.
   robots: { index: false, follow: false },
 };
