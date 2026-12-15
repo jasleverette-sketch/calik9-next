@@ -79,8 +79,8 @@ const RETURNING_CLIENT_CARDS = [
     desc: "Personalized attention in a smaller group setting. Targeted behavior work with dedicated trainer oversight.",
     href: "/semi-private",
     bg: "linear-gradient(145deg, #180838, #251258, #301A70)",
-    image: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/9RVPGbjB6dCgPVsRbKEE/media/66bd4d94e71424404825b221.jpeg",
-    imageAlt: "Cali K9 semi-private dog training in a small group setting",
+    image: "/images/semi-private-pomeranians.webp",
+    imageAlt: "Two Cali K9 clients with their Pomeranians on training boxes during a semi-private session",
     imagePosition: "center center",
   },
 ];
