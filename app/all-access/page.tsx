@@ -6,7 +6,7 @@ import PaymentPlansSection from "@/components/PaymentPlansSection";
 export const metadata: Metadata = {
   title: "Cali K9 All Access — $1,997",
   description:
-    "Lifetime access to the complete Cali K9 Academy plus six months of VIP coaching, with six months of unlimited Train With Jas sessions and Academy training sessions. One-time payment of $1,997.",
+    "One full year of the complete Cali K9 Academy, VIP coaching, and unlimited Train With Jas and Academy training sessions. One-time payment of $1,997.",
   // Funnel page. Keep out of search while in review.
   robots: { index: false, follow: false },
 };
@@ -17,8 +17,8 @@ const START_ORDER_URL = "/training-kit-upsell?tier=all-access";
 
 const INCLUDED = [
   {
-    title: "Lifetime Cali K9 Academy",
-    tag: "For Life",
+    title: "1 Year Of The Cali K9 Academy",
+    tag: "1 Year",
     highlight: true,
     items: [
       "Complete Cali K9 50-Step Roadmap™",
@@ -26,13 +26,13 @@ const INCLUDED = [
       "All 6 Universities",
       "Full training video library",
       "Training checklists and progress tools",
-      "All future core Academy curriculum updates",
-      "Lifetime access — no monthly Academy fee, ever",
+      "Every core Academy curriculum update released during your year",
+      "12 months of access, no monthly Academy fee",
     ],
   },
   {
-    title: "Six Months Of VIP Coaching",
-    tag: "Six Months",
+    title: "1 Year Of VIP Coaching",
+    tag: "1 Year",
     highlight: true,
     items: [
       "VIP WhatsApp access",
@@ -45,11 +45,11 @@ const INCLUDED = [
   },
   {
     title: "Train With Jas",
-    tag: "Six Months Unlimited",
+    tag: "1 Year Unlimited",
     highlight: true,
     items: [
-      "Six months of unlimited Train With Jas sessions",
-      "Six months of unlimited Academy training sessions",
+      "1 year of unlimited Train With Jas sessions",
+      "1 year of unlimited Academy training sessions",
       "Live coaching",
       "Behavior troubleshooting",
       "Training feedback",
@@ -70,11 +70,11 @@ const INCLUDED = [
     ],
   },
   {
-    title: "Lifetime All Access Community",
-    tag: "For Life",
+    title: "All Access Community",
+    tag: "1 Year",
     highlight: false,
     items: [
-      "Permanent access to the private All Access community",
+      "1 year of access to the private All Access community",
       "Member discussions",
       "Training wins",
       "Special announcements",
@@ -122,18 +122,18 @@ const INCLUDED = [
 ];
 
 const VALUE_STACK = [
-  { item: "Lifetime Cali K9 Academy", value: "$4,997" },
-  { item: "Six Months VIP Coaching", value: "$5,000" },
-  { item: "Six Months Of Unlimited Train With Jas & Academy Training Sessions", value: "$4,000" },
-  { item: "Lifetime All Access Community", value: "$2,500" },
+  { item: "1 Year Of The Cali K9 Academy", value: "$4,997" },
+  { item: "1 Year Of VIP Coaching", value: "$5,000" },
+  { item: "1 Year Of Unlimited Train With Jas & Academy Training Sessions", value: "$4,000" },
+  { item: "1 Year In The All Access Community", value: "$2,500" },
   { item: "Priority Video Feedback", value: "$1,500" },
   { item: "Advanced Workshops", value: "$1,000+" },
-  { item: "Future Academy Updates", value: "Included For Life" },
+  { item: "Academy Updates During Your Year", value: "Included" },
 ];
 
 const YES_ITEMS = [
-  "You want the Academy for the life of your dog — and every dog after — with no monthly fee",
-  "You want six months of Jas and the team involved: WhatsApp, priority feedback, and unlimited live sessions",
+  "You want a full year of the Academy with no monthly fee",
+  "You want a full year of Jas and the team involved: WhatsApp, priority feedback, and unlimited live sessions",
   "You're working through reactivity, aggression, or anxiety and want the advanced workshops on top of the roadmap",
   "You'd rather make one decision now than upgrade tier by tier",
   "You want first access and preferred pricing on everything Cali K9 does next",
@@ -141,17 +141,17 @@ const YES_ITEMS = [
 
 const NO_ITEMS = [
   "6 months of Academy access is enough for your situation",
-  "You don't need the advanced workshops or the lifetime community",
-  "You'd rather start at $997 and decide on lifetime later",
+  "You don't need the advanced workshops or the All Access community",
+  "You'd rather start at $997 and decide on a full year later",
 ];
 
 const PRICE_LIST = [
-  "Lifetime Cali K9 Academy — all 8 modules, 6 Universities, every future update",
-  "Six months of VIP coaching and WhatsApp access",
-  "Six months of unlimited Train With Jas sessions",
-  "Six months of unlimited Academy training sessions",
+  "1 year of the Cali K9 Academy: all 8 modules, 6 Universities, every update during your year",
+  "1 year of VIP coaching and WhatsApp access",
+  "1 year of unlimited Train With Jas sessions",
+  "1 year of unlimited Academy training sessions",
   "Priority video feedback",
-  "Lifetime All Access community",
+  "1 year in the All Access community",
   "Advanced workshops",
   "Preferred member benefits",
   "Turbo Treats bonus",
@@ -159,24 +159,24 @@ const PRICE_LIST = [
 
 const FAQS = [
   {
-    q: "What does “lifetime” actually mean?",
-    a: "Your access to the Cali K9 Academy — the 50-Step Roadmap™, all 8 modules, the 6 Universities, the video library, and every future core curriculum update — never expires and never has a monthly fee. The same goes for the All Access community. The VIP coaching, WhatsApp access, and unlimited Train With Jas and Academy training sessions run for six months from the day you join.",
+    q: "How long does All Access last?",
+    a: "One year from the day you join. For those 12 months you get the full Cali K9 Academy (the 50-Step Roadmap™, all 8 modules, the 6 Universities, the video library, and every core curriculum update released during your year), the All Access community, VIP coaching, WhatsApp access, and unlimited Train With Jas and Academy training sessions. There is no monthly fee.",
   },
   {
     q: "Is this a subscription?",
     a: "No. All Access is a one-time payment of $1,997 — not a recurring membership, and nothing renews.",
   },
   {
-    q: "How do six months of unlimited Train With Jas sessions work?",
-    a: "Each session is live coaching with Jas — behavior troubleshooting, training feedback, video breakdowns, and progress reviews on your dog. There is no session cap for six months: book as many as you like across your six months of VIP coaching, with priority booking. Please cancel or reschedule at least 24 hours ahead.",
+    q: "How does a year of unlimited Train With Jas sessions work?",
+    a: "Each session is live coaching with Jas — behavior troubleshooting, training feedback, video breakdowns, and progress reviews on your dog. There is no session cap for a full year: book as many as you like across your year of VIP coaching, with priority booking. Please cancel or reschedule at least 24 hours ahead.",
   },
   {
     q: "What's the difference between Elite and All Access?",
-    a: "Elite gives you 6 months of Academy access with 4 Train With Jas sessions. All Access gives you six months of VIP coaching with WhatsApp access and six months of unlimited Train With Jas and Academy training sessions, and adds lifetime Academy access, the lifetime All Access community, priority video feedback, the advanced workshops, preferred member benefits, and the Turbo Treats bonus.",
+    a: "Elite gives you 6 months of Academy access with 4 Train With Jas sessions. All Access gives you a full year of everything: Academy access, VIP coaching with WhatsApp access, unlimited Train With Jas and Academy training sessions, and the All Access community, plus priority video feedback, the advanced workshops, preferred member benefits, and the Turbo Treats bonus.",
   },
   {
-    q: "What happens after the six months?",
-    a: "Your Academy and community access continue for life. The VIP coaching, WhatsApp line, and unlimited Train With Jas and Academy training sessions end at the six-month mark.",
+    q: "What happens after the year?",
+    a: "Your All Access membership, including Academy access, the community, VIP coaching, the WhatsApp line, and unlimited Train With Jas and Academy training sessions, ends at the one-year mark. You can stay in the Academy after that with the monthly membership.",
   },
 ];
 
@@ -201,17 +201,17 @@ export default function AllAccessPage() {
             ★ Cali K9 All Access &middot; $1,997
           </span>
           <h1 className="font-display text-[clamp(36px,5vw,58px)] text-white leading-[0.95] mb-5">
-            LIFETIME ACCESS TO THE ACADEMY. SIX MONTHS OF VIP COACHING WITH JAS.
+            ONE FULL YEAR OF THE ACADEMY AND VIP COACHING WITH JAS.
           </h1>
           <p className="font-body text-base text-white/70 leading-relaxed max-w-[640px] mx-auto mb-6">
-            All Access is the complete Cali K9 Academy &mdash; the 50-Step Roadmap&trade;, all 8
-            modules, all 6 Universities, and every future update &mdash; yours for life, with no
-            monthly fee. On top of it: six months of VIP coaching, six months of unlimited Train With Jas and Academy training sessions,
-            priority video feedback, the advanced workshops, and a lifetime seat in the All Access
-            community.
+            All Access is one full year of the complete Cali K9 Academy: the 50-Step Roadmap&trade;,
+            all 8 modules, all 6 Universities, and every update released during your year, with no
+            monthly fee. On top of it: a year of VIP coaching, a year of unlimited Train With Jas and
+            Academy training sessions, priority video feedback, the advanced workshops, and a seat in
+            the All Access community.
           </p>
           <p className="font-ui text-base italic text-blue-200 mb-7">
-            &ldquo;One decision. Every dog you&rsquo;ll ever own.&rdquo;
+            &ldquo;One decision. One full year with Cali K9.&rdquo;
           </p>
           <div className="max-w-[640px] mx-auto mb-7">
             <video
@@ -244,11 +244,11 @@ export default function AllAccessPage() {
               What&rsquo;s Included
             </span>
             <h2 className="font-display text-[clamp(28px,4vw,40px)] leading-[0.95] text-ink max-w-[700px] mx-auto">
-              EVERYTHING CALI K9 OFFERS ONLINE. FOR LIFE.
+              EVERYTHING CALI K9 OFFERS ONLINE. FOR A FULL YEAR.
             </h2>
             <p className="font-body text-base text-gray-muted max-w-[600px] mx-auto mt-4">
               The same Cali K9 5 Pillar, 50-Step System&trade; every tier moves through &mdash;
-              with the Academy unlocked permanently, six months of the highest level of coaching,
+              with the Academy unlocked for a full year, a year of the highest level of coaching,
               and the advanced material that only All Access members get.
             </p>
           </div>
@@ -433,8 +433,7 @@ export default function AllAccessPage() {
             </div>
           </div>
           <p className="font-body text-[13.5px] text-gray-muted mt-6">
-            Direct, individualized coaching on your dog for six months &mdash; and the Academy for
-            every year after.
+            Direct, individualized coaching on your dog and full Academy access, for a whole year.
           </p>
         </div>
       </section>
@@ -510,12 +509,12 @@ export default function AllAccessPage() {
       >
         <div className="max-w-[680px] mx-auto px-6">
           <h2 className="font-display text-[clamp(30px,4.5vw,44px)] text-white leading-[0.95] mb-5">
-            THE ACADEMY FOR LIFE. JAS IN YOUR CORNER FOR SIX MONTHS.
+            THE ACADEMY AND JAS IN YOUR CORNER FOR A FULL YEAR.
           </h2>
           <p className="font-body text-base text-white/70 leading-relaxed mb-7">
-            Join All Access for $1,997 and get lifetime
-            Academy access, six months of VIP coaching, six months of unlimited Train With Jas and Academy training sessions, priority video
-            feedback, the advanced workshops, and a permanent seat in the All Access community.
+            Join All Access for $1,997 and get one full year of Academy access, VIP coaching,
+            unlimited Train With Jas and Academy training sessions, priority video feedback, the
+            advanced workshops, and the All Access community.
           </p>
           <Link href={START_ORDER_URL} className="btn btn-gold btn-lg">
             Get All Access &mdash; $1,997 &rarr;
