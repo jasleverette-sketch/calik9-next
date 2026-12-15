@@ -11,7 +11,7 @@ import { SectionHead, PressLogos } from "@/components/ProofSections";
 // separate so this page only asks for the webinar sign-up.
 
 export const metadata: Metadata = {
-  title: "Free Masterclass for Dog Trainers",
+  title: "How to Grow Your Dog Training Business",
   description:
     "A free live masterclass for dog trainers with Jas Leverette, host of Netflix's Canine Intervention: sharpen your training judgment, your offers and sales, and the systems behind your business.",
   // Funnel page. Keep out of search while in review.
@@ -114,15 +114,14 @@ export default function TrainerMasterclassPage() {
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400" /> Free Live Masterclass &middot; For Dog Trainers
               </span>
               <h1 className="font-display text-[clamp(38px,5vw,68px)] text-white leading-[0.95] mb-7 max-md:mb-3">
-                LEARN TO TRAIN AND BUILD LIKE JAS LEVERETTE
+                HOW TO GROW YOUR DOG TRAINING BUSINESS
               </h1>
               <p className="font-body text-lg lg:text-xl text-white/70 leading-relaxed mb-8 max-lg:mb-0 max-w-[560px] max-lg:mx-auto max-md:hidden">
-                Join Jas live to learn how he makes training decisions, sells his programs, and
-                runs the systems behind Cali K9, so you can apply them to your own business.
+                The training, sales and systems Jas Leverette used to build Cali K9. Join him live
+                and apply them to your own business.
               </p>
               <p className="md:hidden font-body text-[15.5px] text-white/70 leading-snug mx-auto max-w-[360px]">
-                Learn how Jas makes training decisions, sells his programs, and runs the business
-                behind Cali K9.
+                The training, sales and systems Jas Leverette used to build Cali K9.
               </p>
             </div>
 
