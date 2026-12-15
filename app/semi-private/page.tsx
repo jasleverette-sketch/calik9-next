@@ -30,6 +30,15 @@ const MINI_CELEBS = [
   { name: "Jason Derulo", image: "/images/celebs/jason-derulo.png" },
 ];
 
+// Semi-private session photos (same set as the Semi-Private Training list on /trainer-mentorship).
+const SESSION_PHOTOS = [
+  { src: "/images/semi-private/tr-semi-boxes.jpg", title: "Place Work Outdoors", alt: "Owners and dogs doing place work on training boxes outdoors during a Cali K9 semi-private session", w: 749, h: 955 },
+  { src: "/images/semi-private/tr-semi-hug.jpg", title: "Facility Session", alt: "Owner hugging her dog during a Cali K9 semi-private session at the facility", w: 749, h: 1000 },
+  { src: "/images/semi-private/tr-semi-lab.jpg", title: "Place Work Outdoors", alt: "Dog holding place on a training box outdoors during a Cali K9 semi-private session", w: 749, h: 960 },
+  { src: "/images/semi-private/tr-poms-box.jpg", title: "Place Boxes", alt: "Two owners with their Pomeranians on training boxes during a Cali K9 semi-private session", w: 825, h: 1100 },
+  { src: "/images/semi-private/tr-poms-walk.jpg", title: "City Session", alt: "Owners walking their Pomeranians during a Cali K9 semi-private city session", w: 825, h: 1100 },
+];
+
 export default function SemiPrivatePage() {
   return (
     <main>
@@ -210,6 +219,42 @@ export default function SemiPrivatePage() {
           and we&rsquo;ll point you in the right direction.
         </p>
       </ServiceHero>
+
+      {/* ── Semi-private sessions in action ── */}
+      <section className="py-16 max-md:py-10 bg-cream">
+        <div className="max-w-[1240px] mx-auto px-10 max-md:px-6 max-[480px]:px-4">
+          <div className="text-center mb-10">
+            <span className="font-ui text-[14px] font-semibold tracking-[4px] uppercase text-blue-500 block mb-3">
+              Cali K9 In Action
+            </span>
+            <h2 className="font-display text-[clamp(28px,4vw,42px)] leading-[0.95] text-ink mb-3">
+              SEMI-PRIVATE TRAINING
+            </h2>
+            <p className="font-body text-base text-gray-muted max-w-[560px] mx-auto">
+              A small group of owners and their dogs working through the same session together.
+            </p>
+          </div>
+          <div className="grid grid-cols-5 gap-4 max-lg:grid-cols-3 max-md:grid-cols-2">
+            {SESSION_PHOTOS.map((photo) => (
+              <figure key={photo.src} className="m-0">
+                <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-black/5 shadow-md">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 240px"
+                  />
+                </div>
+                <figcaption className="mt-2.5 text-center">
+                  <span className="block font-ui text-[13px] font-bold tracking-[1px] uppercase text-ink">{photo.title}</span>
+                  <span className="block font-ui text-[11px] font-semibold tracking-[1px] uppercase text-gray-muted">Semi-private session</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <PaymentPlansSection />
 
