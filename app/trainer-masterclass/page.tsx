@@ -50,8 +50,9 @@ const FOR_YOU = [
   "You're preparing to hire, develop staff or delegate more.",
 ];
 
-// Three of the trainer stories on /trainer-mentorship (wording kept as is).
-const TRAINERS = [
+// Six of the trainer stories on /trainer-mentorship (wording kept as is).
+// ny-k9.jpg is cropped in on Demola so his face shows.
+const TRAINERS: { img: string; name: string; who: string; story: string; pos?: string }[] = [
   {
     img: "/images/trainer-masterclass/twahlee.jpg",
     name: "Metro Dog Training",
@@ -70,6 +71,26 @@ const TRAINERS = [
     name: "203K9",
     who: "Steven · Stamford, Connecticut",
     story: "Opened 203K9 in multiple locations and became the top dog training company in Connecticut.",
+  },
+  {
+    img: "/images/trainer-masterclass/hector.jpg",
+    name: "Paws & Reflect",
+    who: "Hector · Orange County, CA",
+    story: "Started out unemployed and living off his life savings.",
+    pos: "object-top",
+  },
+  {
+    img: "/images/trainer-masterclass/golden-park.jpg",
+    name: "Keep Them Wagging",
+    who: "Jeff · Norfolk, Connecticut",
+    story: "Was struggling to keep business and to find a training system that actually worked.",
+    pos: "object-top",
+  },
+  {
+    img: "/images/trainer-masterclass/field.jpg",
+    name: "Kayla",
+    who: "Bettendorf, Iowa",
+    story: "At 18, built the largest dog training operation in her city.",
   },
 ];
 
@@ -199,20 +220,20 @@ export default function TrainerMasterclassPage() {
         </div>
       </section>
 
-      {/* ── 3. Trainers Jas has helped (three stories) ── */}
+      {/* ── 3. Trainers Jas has helped ── */}
       <section className="py-14 max-md:py-10 bg-cream">
         <div className="max-w-[1000px] mx-auto px-6 max-[480px]:px-4">
           <SectionHead eyebrow="Trainer Results" title="TRAINERS JAS HAS HELPED" />
-          <div className="grid grid-cols-3 gap-5 max-md:grid-cols-1 max-md:max-w-[420px] max-md:mx-auto">
+          <div className="grid grid-cols-3 gap-5 max-md:grid-cols-2 max-md:gap-3">
             {TRAINERS.map((t) => (
               <figure key={t.name} className="m-0 bg-white border border-border rounded-xl overflow-hidden">
                 <div className="relative aspect-[4/5]">
-                  <Image src={t.img} alt={`${t.name}, ${t.who}`} fill className="object-cover object-center" sizes="(max-width: 768px) 420px, 320px" />
+                  <Image src={t.img} alt={`${t.name}, ${t.who}`} fill className={`object-cover ${t.pos ?? "object-center"}`} sizes="(max-width: 768px) 50vw, 320px" />
                 </div>
-                <figcaption className="p-5">
-                  <div className="font-ui text-[13px] font-bold tracking-[1px] uppercase text-ink">{t.name}</div>
-                  <div className="font-ui text-[11px] font-semibold tracking-[1px] uppercase text-gray-muted mb-2">{t.who}</div>
-                  <p className="font-body text-[14px] text-ink/75 leading-relaxed">{t.story}</p>
+                <figcaption className="p-5 max-md:p-3">
+                  <div className="font-ui text-[13px] max-md:text-[12px] font-bold tracking-[1px] uppercase text-ink">{t.name}</div>
+                  <div className="font-ui text-[11px] max-md:text-[10px] font-semibold tracking-[0.5px] uppercase text-gray-muted mb-2">{t.who}</div>
+                  <p className="font-body text-[14px] max-md:text-[13px] text-ink/75 leading-relaxed max-md:leading-snug">{t.story}</p>
                 </figcaption>
               </figure>
             ))}
