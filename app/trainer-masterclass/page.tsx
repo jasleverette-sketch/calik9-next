@@ -51,7 +51,7 @@ const FOR_YOU = [
 ];
 
 // Six of the trainer stories on /trainer-mentorship (wording kept as is).
-// ny-k9.jpg is cropped in on Demola so his face shows.
+// ny-k9-demola.jpg is a frame from his testimonial video (4.95s) where he faces the camera.
 const TRAINERS: { img: string; name: string; who: string; story: string; pos?: string }[] = [
   {
     img: "/images/trainer-masterclass/twahlee.jpg",
@@ -60,7 +60,7 @@ const TRAINERS: { img: string; name: string; who: string; story: string; pos?: s
     story: "Had never trained a dog in his life. He's been thriving for the last 15 years.",
   },
   {
-    img: "/images/trainer-masterclass/ny-k9.jpg",
+    img: "/images/trainer-masterclass/ny-k9-demola.jpg",
     name: "NY K9 Training",
     who: "Demola · New York",
     story:
