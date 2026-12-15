@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "calik9.com" },
     ],
   },
+  async rewrites() {
+    return [
+      // Trainer & Business Mentorship landing page (static HTML in public/trainer-mentorship).
+      { source: "/trainer-mentorship", destination: "/trainer-mentorship/index.html" },
+    ];
+  },
   async redirects() {
     return [
       // Retired funnel page / renamed pages

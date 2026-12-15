@@ -22,6 +22,7 @@ const SERVICE_LINKS = [
   { href: "/newclientservices#new-clients", label: "New Clients" },
   { href: "/newclientservices#returning-clients", label: "Returning Clients" },
   { href: "/academy-menu", label: "Online Academy" },
+  { href: "/trainer-mentorship", label: "Trainer Mentorship" },
 ];
 
 export default function Nav() {

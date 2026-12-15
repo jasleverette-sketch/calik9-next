@@ -24,7 +24,7 @@ const PLANS = [
     items: [
       "Complete 50-Step Roadmap™ — all 8 modules",
       "Full training video library",
-      "Saturday Kickstart + weekly live training with Jas",
+      "Kickstart with Jas",
       "Weekly trainer-led live training",
       "Progress tracker & personalized training path",
       "Private member community",
@@ -74,7 +74,7 @@ const COMPARE: { label: string; values: [string, string, string] }[] = [
   { label: "Price", values: ["$97 / month", "$997 one-time", "$1,997 one-time"] },
   { label: "Access", values: ["While you're a member", "6 months", "Lifetime"] },
   { label: "50-Step Roadmap™ & all 8 modules", values: ["✓", "✓", "✓ For life"] },
-  { label: "Saturday live training with Jas", values: ["✓", "✓", "✓"] },
+  { label: "Kickstart with Jas", values: ["✓", "✓", "✓"] },
   { label: "Private member community", values: ["✓", "✓", "✓ Lifetime All Access community"] },
   { label: "Train With Jas coaching sessions", values: ["—", "4 sessions", "Unlimited for six months"] },
   { label: "Video review & personal feedback", values: ["—", "✓", "✓ Priority"] },
@@ -82,6 +82,9 @@ const COMPARE: { label: string; values: [string, string, string] }[] = [
   { label: "Training Kit", values: ["Optional add-on", "Optional add-on", "Optional add-on"] },
   { label: "Advanced workshops & preferred member pricing", values: ["—", "—", "✓"] },
 ];
+
+// "Inside the Academy" video, same one as the /academy hero.
+const ACADEMY_VIDEO = "https://assets.cdn.filesafe.space/9RVPGbjB6dCgPVsRbKEE/media/6ab17858966c1acf6d448da3.mp4";
 
 const STATS = [
   { big: "10,000+", small: "Dogs Trained by Jas" },
@@ -103,7 +106,7 @@ export default function OnlineCoursesPage() {
             Cali K9&reg; Online Training
           </span>
           <h1 className="font-display text-[clamp(36px,5vw,58px)] text-white leading-[0.95] mb-4">
-            TRAIN WITH <span className="text-[#F59E0B]">JAS LEVERETTE</span> FROM HOME
+            TRAIN WITH <span className="text-[#F59E0B]">CALI K9</span> FROM HOME
           </h1>
           <h2 className="font-display text-[clamp(22px,2.6vw,32px)] text-white/90 leading-tight mb-5">
             ONE SYSTEM. THREE WAYS IN &mdash;{" "}
@@ -114,6 +117,20 @@ export default function OnlineCoursesPage() {
             celebrity clients and on Netflix. The roadmap is identical. What changes is how
             involved Jas and the team are while you work through it.
           </p>
+          <div className="max-w-[720px] mx-auto mb-10">
+            <video
+              className="w-full h-auto rounded-xl bg-black shadow-[0_20px_60px_rgba(0,0,0,0.4)]"
+              controls
+              playsInline
+              preload="metadata"
+              poster="/images/funnel/academy-jas-teaching.jpg"
+            >
+              <source src={ACADEMY_VIDEO} type="video/mp4" />
+            </video>
+            <p className="font-ui text-[11px] font-bold tracking-[1.5px] uppercase text-white/40 mt-3">
+              Watch: Inside The Cali K9 Academy
+            </p>
+          </div>
           <p className="font-ui text-[15px] font-bold tracking-[1.5px] uppercase text-white/80 mb-3">
             Not sure what&rsquo;s the best fit?
           </p>
