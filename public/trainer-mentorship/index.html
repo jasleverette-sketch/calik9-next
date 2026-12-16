@@ -405,11 +405,15 @@
   .duo .pair .tag{left:10px;bottom:10px;right:auto;max-width:calc(100% - 20px);white-space:normal;letter-spacing:1px}.duo .pair .tag b{font-size:16px;line-height:1.1}
   .hero-video{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.14);aspect-ratio:16/9;background:#06123a}
   .hero-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .hero-video a.vplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-decoration:none;text-align:center;padding:20px;background:radial-gradient(circle at 50% 40%,#1a3fab,#06123a 75%)}
-  .hero-video a.vplay i{width:76px;height:76px;border-radius:50%;background:var(--amber);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-  .hero-video a.vplay i::after{content:"";border-left:22px solid #0a1a5c;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
-  .hero-video a.vplay b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(24px,3vw,34px);letter-spacing:1px;line-height:1.05}
-  .hero-video a.vplay small{font-family:"Barlow Condensed",sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#ffd27a}
+  .hero-video .vplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-decoration:none;text-align:center;padding:20px;background:linear-gradient(180deg,rgba(6,18,58,0) 45%,rgba(6,18,58,.75)),url(/trainer-mentorship/clients/vsl-thumb.jpg) center/cover;border:0;cursor:pointer;font:inherit;width:100%}
+  .hero-video a.vplay:hover i,.hero-video .vplay:focus-visible i{transform:scale(1.08)}
+  .hero-video .vplay i{transition:transform .2s;margin-top:14%}
+  @media (max-width:600px){div.hero-video .vplay i{width:58px;height:58px;margin-top:4%}div.hero-video .vplay i::after{border-left-width:17px;border-top-width:11px;border-bottom-width:11px;margin-left:5px}div.hero-video .vplay .vlabel{display:none}}
+  .hero-video .vplay .vlabel{position:absolute;left:14px;bottom:14px;text-align:left;background:rgba(10,26,92,.88);padding:7px 11px;border-radius:3px;border-left:3px solid var(--amber)}
+  .hero-video .vplay i{width:76px;height:76px;border-radius:50%;background:var(--amber);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .hero-video .vplay i::after{content:"";border-left:22px solid #0a1a5c;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+  .hero-video .vplay b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(18px,2vw,22px);letter-spacing:1px;line-height:1.05}
+  .hero-video .vplay small{display:block;margin-top:2px;font-size:11px!important;font-family:"Barlow Condensed",sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#ffd27a}
   .duo .tag{font-size:11px;letter-spacing:1.5px;padding:8px 10px}.duo .tag b{font-size:18px}
 
   /* Reveal */
@@ -594,7 +598,7 @@
     </div>
     <p class="fine">For working dog trainers and training-business owners with paying clients.</p>
     </div>
-    <div class="hero-video"><iframe src="https://drive.google.com/file/d/1tz_g4pSDPAxVtJj_Mqihx8avw-QhnTf6/preview" title="Cali K9 Trainer &amp; Business Mentorship: video from Jas Leverette" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div></div>
+    <div class="hero-video" id="hero-video"><button type="button" class="vplay" aria-label="Play the mentorship video"><i></i><span class="vlabel"><b>Watch the Mentorship Video</b><small>Jas Leverette · Tap to play</small></span></button></div></div>
   </div>
 </section>
 
@@ -1312,6 +1316,7 @@
   // URL show their poster only.
   const VIDEO_URLS = {};
   const vsrc = f => VIDEO_URLS[f] || '';
+  { const hv=document.getElementById('hero-video'); hv && hv.querySelector('.vplay').addEventListener('click',()=>{ hv.innerHTML='<iframe src="https://drive.google.com/file/d/1tz_g4pSDPAxVtJj_Mqihx8avw-QhnTf6/preview?autoplay=1" title="Cali K9 Trainer and Business Mentorship video" allow="autoplay; fullscreen" allowfullscreen></iframe>'; }); }
   function renderRail(id, items){
     const rail = document.getElementById(id);
     rail.innerHTML = items.map(([f,name,meta,land,story]) => f===null ? `<div class="vcard soon"><div class="soon-in"><span>Video coming soon</span><b>${name}</b>${story?`<p class="story">${story}</p>`:`<em>${meta}</em>`}</div></div>` : `
