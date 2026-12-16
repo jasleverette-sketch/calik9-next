@@ -12,7 +12,7 @@ import { JOIN_FORM_ID, JOIN_FORM_HEIGHT, COURSES, BONUSES } from "@/lib/online-t
 export const metadata: Metadata = {
   title: "Online Dog Training With Jas Leverette",
   description:
-    "Join the Cali K9® Academy for $97/month: the 50-Step Roadmap, the full video library, and live training with Jas Leverette every week. Or get the video courses on their own for $27/month.",
+    "Join the Cali K9® Academy for $97/month: the 50-Step Roadmap, the full video library, and live training with the Cali K9 team every week. Or get the video courses on their own for $27/month.",
   // Funnel page. Keep out of search.
   robots: { index: false, follow: false },
 };
@@ -24,14 +24,9 @@ const INCLUDED = [
     desc: "The whole Cali K9 system in order, from getting to know your dog to real-world proofing. You always know which step comes next.",
   },
   {
-    title: "LIVE TRAINING WITH JAS",
-    tag: "Every Saturday",
-    desc: "Bring your dog and your questions to Academy Live with Jas, every week.",
-  },
-  {
     title: "TRAINER-LED LIVE SESSION",
     tag: "Every Wednesday",
-    desc: "A second live session each week, led by a Cali K9 trainer.",
+    desc: "A live session every week, led by a Cali K9 trainer. Bring your dog and your questions.",
   },
   {
     title: "FULL TRAINING VIDEO LIBRARY",
@@ -69,14 +64,13 @@ const STEPS = [
   { num: "01", title: "Join", desc: "Complete your $97/month membership in under two minutes." },
   { num: "02", title: "Get Instant Access", desc: "You are inside the full member portal immediately. No waiting." },
   { num: "03", title: "Start Your Roadmap", desc: "Begin at Step 1 on a recommended path built for your dog, with your progress tracker ready to go." },
-  { num: "04", title: "Train Live Every Week", desc: "Join Academy Live with Jas on Saturdays and the trainer-led session on Wednesdays." },
+  { num: "04", title: "Train Live With Cali K9 Every Week", desc: "Bring your dog and your questions to the trainer-led Academy Live session every Wednesday." },
 ];
 
 const COMPARE: { label: string; values: [string, string] }[] = [
   { label: "Price", values: ["$97 / month", "$27 / month"] },
   { label: "Training videos you watch on your own", values: ["✓ Full library", "✓"] },
   { label: "50-Step Roadmap™ & all 8 modules", values: ["✓", "—"] },
-  { label: "Live training with Jas", values: ["✓ Every Saturday", "—"] },
   { label: "Trainer-led live sessions", values: ["✓ Every Wednesday", "—"] },
   { label: "Bring your dog and your questions live", values: ["✓", "—"] },
   { label: "Progress tracker & personalized path", values: ["✓", "—"] },
@@ -111,7 +105,7 @@ export default function OnlineDogTrainingPage() {
             Cali K9&reg; Academy &middot; $97/month
           </span>
           <h1 className="font-display text-[clamp(36px,5vw,58px)] text-white leading-[0.95] mb-5">
-            TRAIN YOUR DOG LIVE WITH JAS LEVERETTE, EVERY WEEK
+            TRAIN YOUR DOG LIVE WITH CALI K9, EVERY WEEK
           </h1>
           <p className="font-body text-[17px] max-md:text-base text-white/75 leading-relaxed max-w-[660px] mx-auto mb-7">
             The Cali K9 Academy is the complete online training system from the star of
@@ -149,11 +143,11 @@ export default function OnlineDogTrainingPage() {
               stuck.
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-5 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
+          <div className="flex flex-wrap justify-center gap-5">
             {INCLUDED.map((item, i) => (
               <div
                 key={item.title}
-                className={`rounded-xl p-6 ${
+                className={`rounded-xl p-6 basis-[calc((100%-2.5rem)/3)] max-[900px]:basis-[calc((100%-1.25rem)/2)] max-[560px]:basis-full ${
                   i < 3 ? "bg-blue-50 border-2 border-blue-500" : "bg-white border border-border"
                 }`}
               >
@@ -406,7 +400,7 @@ export default function OnlineDogTrainingPage() {
       <section className="py-16 max-md:py-12 text-center" style={{ background: GRADIENT }}>
         <div className="max-w-[680px] mx-auto px-6">
           <h2 className="font-display text-[clamp(30px,4.5vw,44px)] text-white leading-[0.95] mb-5">
-            THERE ARE NO BAD DOGS. TRAIN YOURS WITH JAS EVERY WEEK.
+            THERE ARE NO BAD DOGS. TRAIN YOURS WITH CALI K9 EVERY WEEK.
           </h2>
           <p className="font-body text-base text-white/70 leading-relaxed mb-7">
             Join the Academy for $97/month and get the roadmap, the video library, and live training
