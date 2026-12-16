@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // The encrypted Ask Jas library is read from disk by the API route.
-  outputFileTracingIncludes: { "/api/ask-jas": ["./data/ask-jas-library.enc"] },
+  // The encrypted Ask Jas and mentorship libraries are read from disk by the API route.
+  outputFileTracingIncludes: {
+    "/api/ask-jas": ["./data/ask-jas-library.enc"],
+    "/api/mentor": ["./data/mentor-library.enc"],
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "cdn.shopify.com" },
