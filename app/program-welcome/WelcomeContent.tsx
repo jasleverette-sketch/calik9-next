@@ -7,7 +7,7 @@ import { parseTier, TIER_INFO, type Tier } from "@/lib/package-checkout";
 const NEXT_STEPS: Record<Tier, { title: string; desc: string; href?: string; cta?: string }[]> = {
   elite: [
     { title: "Check your inbox", desc: "Your Academy login and the Start Here onboarding video arrive within a few minutes. Search for “Cali K9” if it isn't there." },
-    { title: "Book your onboarding call", desc: "A member of the team reaches out within one business day to set your first Wednesday small-group coaching session with Jas." },
+    { title: "Book your onboarding call", desc: "A member of the team reaches out within one business day to book your first Saturday Train With Jas session." },
     { title: "Start Step 1 today", desc: "Watch the Start Here video, meet your dog where they are on the 50-Step Roadmap, and put in your first reps." },
     { title: "Your gear ships", desc: "If you added the Training Kit or Turbo Treats, they ship from Cali K9 within 1–2 business days with tracking by email." },
   ],

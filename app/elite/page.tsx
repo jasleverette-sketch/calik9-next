@@ -19,7 +19,7 @@ const START_ORDER_URL = "/training-kit-upsell?tier=elite";
 const INCLUDED = [
   {
     title: "Full Cali K9 Academy",
-    desc: "The complete Cali K9 5 Pillar, 50-Step System™ — all 8 modules, the full 50-Step Roadmap, video curriculum, Saturday Kickstart & Academy Live, community, and Certificate of Completion eligibility.",
+    desc: "The complete Cali K9 5 Pillar, 50-Step System™ — all 8 modules, the full 50-Step Roadmap, video curriculum, Saturday Kickstart, the Wednesday trainer-led Academy Live session, community, and Certificate of Completion eligibility.",
   },
   {
     title: "6 Months Academy & Library Access",
@@ -27,11 +27,11 @@ const INCLUDED = [
   },
   {
     title: "4 Train With Jas Session Tokens",
-    desc: "4 session tokens for live Wednesday small-group coaching, redeemable anytime throughout your full 6-month term.",
+    desc: "4 session tokens for live Saturday sessions with Jas at 10:00 AM Pacific / 1:00 PM Eastern, redeemable anytime throughout your full 6-month term.",
   },
   {
     title: "Wednesday Troubleshooting & Accountability",
-    desc: "Live coaching at 6:00 PM Eastern / 3:00 PM Pacific for video review, coaching feedback, roadmap adjustments, and advanced problem-solving support.",
+    desc: "Live trainer-led coaching every Wednesday with a Cali K9 trainer for video review, coaching feedback, roadmap adjustments, and advanced problem-solving support.",
   },
 ];
 
@@ -43,8 +43,8 @@ const HOW_STEPS = [
   },
   {
     n: "2",
-    title: "Book Your Wednesday Sessions",
-    desc: "Use your 4 session tokens anytime across your 6-month term to reserve live Wednesday Train With Jas coaching.",
+    title: "Book Your Saturday Sessions With Jas",
+    desc: "Use your 4 session tokens anytime across your 6-month term to reserve a live Saturday Train With Jas session, 10:00 AM Pacific / 1:00 PM Eastern.",
   },
   {
     n: "3",
@@ -78,10 +78,10 @@ const NO_ITEMS = [
 const PRICE_LIST = [
   "Full Cali K9 Academy — all 8 modules & the full 50-Step Roadmap",
   "6 months of Academy & video library access",
-  "4 Train With Jas session tokens, valid for the full 6-month term",
-  "Wednesday coaching: troubleshooting, video review & feedback",
+  "4 Train With Jas session tokens for Saturdays with Jas, valid for the full 6-month term",
+  "Wednesday trainer-led coaching: troubleshooting, video review & feedback",
   "Accountability & roadmap adjustments + advanced problem-solving support",
-  "Saturday Kickstart + Saturday Academy Live with Jas",
+  "Saturday Kickstart",
   "Certificate of Completion",
   "30-Day Progress Guarantee™",
   "1 bag of Turbo Treats",
@@ -91,15 +91,15 @@ const PRICE_LIST = [
 const FAQS = [
   {
     q: "What's the difference between Academy and Elite?",
-    a: "Both run on the exact same Cali K9 5 Pillar, 50-Step System™. Academy is monthly, roadmap-only access — the system tells you what to do. Elite adds 6 months of Academy access plus 4 Train With Jas session tokens for live Wednesday coaching — troubleshooting, video review, feedback, and roadmap adjustments — to help make sure you're doing it correctly.",
+    a: "Both run on the exact same Cali K9 5 Pillar, 50-Step System™. Academy is monthly, roadmap-only access — the system tells you what to do. Elite adds 6 months of Academy access, 4 Train With Jas session tokens for live Saturday sessions with Jas, and trainer-led coaching every Wednesday for troubleshooting, video review, feedback, and roadmap adjustments, to help make sure you're doing it correctly.",
   },
   {
     q: "Is this a subscription?",
     a: "No — Elite is a one-time payment of $997 that includes 6 months of Academy access, not a recurring charge.",
   },
   {
-    q: "How do the Wednesday coaching sessions work?",
-    a: "Elite includes 4 Train With Jas session tokens, redeemable for live small-group Wednesday coaching at 6:00 PM Eastern / 3:00 PM Pacific, anytime across your 6-month term — covering troubleshooting, video review, coaching feedback, and roadmap adjustments. Cancel or reschedule at least 24 hours before your session to keep your token; cancellations inside 24 hours or no-shows use the token.",
+    q: "How do the Train With Jas sessions work?",
+    a: "Elite includes 4 Train With Jas session tokens, each redeemable for a live Saturday session with Jas at 10:00 AM Pacific / 1:00 PM Eastern, anytime across your 6-month term. Sessions cover troubleshooting, video review, coaching feedback, and roadmap adjustments. On Wednesdays, a Cali K9 trainer leads a second live coaching session. Cancel or reschedule at least 24 hours before your session to keep your token; cancellations inside 24 hours or no-shows use the token.",
   },
 ];
 
@@ -129,8 +129,8 @@ export default function ElitePage() {
           <p className="font-body text-base text-white/70 leading-relaxed max-w-[620px] mx-auto mb-6">
             Elite runs on the same Cali K9 5 Pillar, 50-Step System&trade; as Academy &mdash; every
             module, every step of the roadmap, the full video curriculum &mdash; then adds 6 months
-            of Academy access and 4 Train With Jas coaching sessions with a real trainer
-            who&rsquo;s watching your progress.
+            of Academy access and 4 live Saturday Train With Jas sessions with Jas, who&rsquo;s
+            watching your progress.
           </p>
           <p className="font-ui text-base italic text-blue-200 mb-7">
             &ldquo;The roadmap tells you what to do. Elite helps make sure you are doing it
@@ -362,7 +362,7 @@ export default function ElitePage() {
                 className="w-full aspect-[4/3] object-cover object-top rounded-xl shadow-md"
               />
               <p className="font-ui text-sm font-bold tracking-[1px] uppercase text-ink mt-3">
-                A Live Wednesday Check-In With Jas
+                A Live Saturday Session With Jas
               </p>
             </div>
           </div>

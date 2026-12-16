@@ -48,8 +48,8 @@ const INCLUDED = [
     tag: "1 Year Unlimited",
     highlight: true,
     items: [
-      "1 year of unlimited Train With Jas sessions",
-      "1 year of unlimited Academy training sessions",
+      "1 year of unlimited Train With Jas sessions on Saturdays",
+      "1 year of unlimited Wednesday Academy training sessions",
       "Live coaching",
       "Behavior troubleshooting",
       "Training feedback",
@@ -168,7 +168,7 @@ const FAQS = [
   },
   {
     q: "How does a year of unlimited Train With Jas sessions work?",
-    a: "Each session is live coaching with Jas — behavior troubleshooting, training feedback, video breakdowns, and progress reviews on your dog. There is no session cap for a full year: book as many as you like across your year of VIP coaching, with priority booking. Please cancel or reschedule at least 24 hours ahead.",
+    a: "Train With Jas sessions run live with Jas every Saturday at 10:00 AM Pacific / 1:00 PM Eastern: behavior troubleshooting, training feedback, video breakdowns, and progress reviews on your dog. Academy training sessions run every Wednesday with a Cali K9 trainer. There is no session cap for a full year: book as many as you like across your year of VIP coaching, with priority booking. Please cancel or reschedule at least 24 hours ahead.",
   },
   {
     q: "What's the difference between Elite and All Access?",
