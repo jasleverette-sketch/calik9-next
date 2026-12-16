@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getProduct, formatMoney, isServiceProduct } from "@/lib/shopify";
+import { getProduct, formatMoney } from "@/lib/shopify";
 import AddToCartSection from "./AddToCartSection";
 import ExpandableDescription from "./ExpandableDescription";
 import ProductGallery from "./ProductGallery";
@@ -13,8 +13,7 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
   const { handle } = await params;
   if (CUSTOM_PAGES[handle]) redirect(CUSTOM_PAGES[handle]);
   const product = await getProduct(handle);
-  // Training packages and services are not sold in the store.
-  if (!product || isServiceProduct(product)) notFound();
+  if (!product) notFound();
 
   const images = product.images.edges.map((e) => e.node);
   const compareAt = product.compareAtPriceRange.minVariantPrice;
