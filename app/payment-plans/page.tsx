@@ -105,7 +105,7 @@ const ONLINE: Plan[] = [
       "4 Train With Jas Coaching Sessions",
       "Complete 50-Step Roadmap™, all 8 modules",
       "Full training video library",
-      "Weekly live training with Jas",
+      "Weekly trainer-led live sessions (Tuesday & Wednesday)",
       "Troubleshooting, video review & feedback",
       "Accountability & roadmap adjustments",
       "Certificate of Completion",

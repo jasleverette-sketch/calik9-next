@@ -38,7 +38,6 @@ const PLANS: {
       { text: "“3 Motivators” and “10 Rules to Live By” videos", included: true },
       { text: "3 bonus mastery courses: socialization, heeling, recall", included: true },
       { text: "Watch anytime, as often as you like", included: true },
-      { text: "Live training with Jas", included: false },
       { text: "Trainer-led live sessions", included: false },
       { text: "Step-by-step roadmap & progress tracker", included: false },
     ],
@@ -55,8 +54,8 @@ const PLANS: {
     items: [
       { text: "Complete 50-Step Roadmap™, all 8 modules", included: true },
       { text: "Full training video library", included: true },
-      { text: "Live training with Jas every Saturday", included: true },
-      { text: "Trainer-led live session every Wednesday", included: true },
+      { text: "Live Intermediate session every Tuesday with a Cali K9 trainer", included: true },
+      { text: "Live Beginner session every Wednesday with a Cali K9 trainer", included: true },
       { text: "Progress tracker & personalized training path", included: true },
       { text: "Private member community", included: true },
       { text: "Cancel anytime, no long-term contract", included: true },
@@ -70,8 +69,7 @@ const COMPARE: { label: string; values: [string, string] }[] = [
   { label: "Price", values: ["$27 / month", "$97 / month"] },
   { label: "Training videos you watch on your own", values: ["✓", "✓ Full library"] },
   { label: "50-Step Roadmap™ & all 8 modules", values: ["—", "✓"] },
-  { label: "Live training with Jas", values: ["—", "✓ Every Saturday"] },
-  { label: "Trainer-led live sessions", values: ["—", "✓ Every Wednesday"] },
+  { label: "Trainer-led live sessions", values: ["—", "✓ Tuesday & Wednesday"] },
   { label: "Bring your dog and your questions live", values: ["—", "✓"] },
   { label: "Progress tracker & personalized path", values: ["—", "✓"] },
   { label: "Private member community", values: ["—", "✓"] },
@@ -163,7 +161,7 @@ export default function SelfPacedPage() {
             <div className="mc-hero-details max-lg:text-center">
               <JoinButton>Get Started For $27/month &darr;</JoinButton>
               <p className="font-body text-[14.5px] text-white/60 mt-5">
-                Want live training with Jas every week? See the{" "}
+                Want live training every week? See the{" "}
                 <a href="#plans" className="text-amber-300 font-semibold hover:underline">
                   Academy for $97/month
                 </a>
@@ -242,7 +240,7 @@ export default function SelfPacedPage() {
             </h2>
             <p className="font-body text-base text-gray-muted max-w-[620px] mx-auto mt-4">
               Both use the same Cali K9 method. Self-Paced gives you the videos. The Academy adds a
-              step-by-step roadmap and live training with Jas and his trainers every week.
+              step-by-step roadmap and live training with a Cali K9 trainer every week.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-6 items-stretch max-md:grid-cols-1">
@@ -467,7 +465,7 @@ export default function SelfPacedPage() {
           </h2>
           <p className="font-body text-base text-white/70 leading-relaxed mb-7">
             Start with the Self-Paced videos for $27/month, or join the Academy for $97/month and
-            train live with Jas every week.
+            train live with a Cali K9 trainer every week.
           </p>
           <JoinButton>Choose Your Plan &uarr;</JoinButton>
           <p className="font-ui text-xs text-white/35 mt-10">

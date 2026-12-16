@@ -406,7 +406,7 @@ export default function SpecialistBooking({
                     taught by Jas.
                   </p>
                   <ul className="flex flex-col gap-1.5 font-body text-[13.5px] text-ink/80">
-                    {["Full training video library", "Weekly live training with Jas", "Cancel anytime, no long-term contract"].map((t) => (
+                    {["Full training video library", "Weekly live trainer-led sessions", "Cancel anytime, no long-term contract"].map((t) => (
                       <li key={t} className="flex gap-2">
                         <span className="text-blue-500 font-bold shrink-0">&#10003;</span>
                         {t}
