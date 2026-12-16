@@ -178,15 +178,15 @@ export async function getCart(cartId: string): Promise<Cart | null> {
 
 // Training packages and other services are sold on their own pages, never in
 // the store: the store only shows physical products that ship. A product counts
-// as a service if Shopify marks it so, if none of its variants ship, or if its
-// title, type or tags name a training service. Physical training gear (kits,
+// as a service if none of its variants ship, or if its title or product type
+// names a training service. Tags are not checked: apparel carries tags such as
+// "group classes". Physical training gear (kits,
 // boxes, collars, treats) is not caught: none of these words appear in it.
 const SERVICE_WORDS =
   /\b(services?|sessions?|packages?|evaluations?|assessments?|board\s*(?:&|and)\s*train|coaching|academy|courses?|class(?:es)?|memberships?|mentorship|consult(?:ation)?s?|lessons?|programs?|workshops?|certifications?|zoom|vip|elite|all access|subscriptions?)\b/i;
 
 export function isServiceProduct(p: ShopifyProduct): boolean {
   if (SERVICE_WORDS.test(p.productType ?? "")) return true;
-  if (p.tags?.some((t) => SERVICE_WORDS.test(t))) return true;
   if (SERVICE_WORDS.test(p.title ?? "")) return true;
   const variants = p.variants.edges;
   return variants.length > 0 && variants.every((e) => e.node.requiresShipping === false);
