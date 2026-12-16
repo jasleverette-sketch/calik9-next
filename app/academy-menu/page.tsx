@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PaymentPlansSection from "@/components/PaymentPlansSection";
+import OnlineTrainingHowItWorks from "@/components/OnlineTrainingHowItWorks";
 
 export const metadata: Metadata = {
   title: "Online Academy",
@@ -149,6 +150,8 @@ export default function OnlineCoursesPage() {
           </div>
         </div>
       </section>
+
+      <OnlineTrainingHowItWorks />
 
       {/* ── Plans ── */}
       <section className="py-16 max-md:py-10 bg-cream" id="plans">
