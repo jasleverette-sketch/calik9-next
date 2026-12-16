@@ -397,6 +397,19 @@
   .duo .photo:first-child img{object-position:50% 35%}
   .duo .photo:last-child img{object-position:50% 60%}
   @media (max-width:860px){#offer .split{grid-template-columns:1fr}.duo .photo{flex:none;aspect-ratio:4/5}}
+  .duo .pair{flex:2 1 0;min-height:0;display:flex;flex-direction:column;gap:16px}
+  .duo .pair .photo{flex:1 1 0;min-height:0;aspect-ratio:auto}
+  .duo .pair .photo:first-child img{object-position:50% 60%}
+  .duo .pair .photo:last-child img{object-position:50% 40%}
+  @media (max-width:860px){.duo .pair{flex:none;display:grid;grid-template-columns:1fr 1fr}.duo .pair .photo{flex:none}.duo .pair .photo{aspect-ratio:4/5}.duo .pair .tag{font-size:9px;padding:6px 8px}.duo .pair .tag b{font-size:13px}}
+  .duo .pair .tag{left:10px;bottom:10px;right:auto;max-width:calc(100% - 20px);white-space:normal;letter-spacing:1px}.duo .pair .tag b{font-size:16px;line-height:1.1}
+  .hero-video{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.14);aspect-ratio:16/9;background:#06123a}
+  .hero-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .hero-video a.vplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-decoration:none;text-align:center;padding:20px;background:radial-gradient(circle at 50% 40%,#1a3fab,#06123a 75%)}
+  .hero-video a.vplay i{width:76px;height:76px;border-radius:50%;background:var(--amber);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .hero-video a.vplay i::after{content:"";border-left:22px solid #0a1a5c;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+  .hero-video a.vplay b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(24px,3vw,34px);letter-spacing:1px;line-height:1.05}
+  .hero-video a.vplay small{font-family:"Barlow Condensed",sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#ffd27a}
   .duo .tag{font-size:11px;letter-spacing:1.5px;padding:8px 10px}.duo .tag b{font-size:18px}
 
   /* Reveal */
@@ -581,7 +594,7 @@
     </div>
     <p class="fine">For working dog trainers and training-business owners with paying clients.</p>
     </div>
-    <figure class="hero-photo"><img src="/trainer-mentorship/clients/tr-le-k9.jpg" alt="Jas Leverette with Jeremy Jones and TJ Monroe of the Santa Clara County Sheriff's Department and their K-9s in front of the Cali K9 van"><figcaption><b>Jeremy Jones &amp; TJ Monroe</b><span>Santa Clara County Sheriff's Dept. K-9</span></figcaption></figure></div>
+    <div class="hero-video"><iframe src="https://drive.google.com/file/d/1tz_g4pSDPAxVtJj_Mqihx8avw-QhnTf6/preview" title="Cali K9 Trainer &amp; Business Mentorship: video from Jas Leverette" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div></div>
   </div>
 </section>
 
@@ -633,7 +646,10 @@
   <div class="wrap split">
     <div class="duo reveal">
       <div class="photo"><img src="/trainer-mentorship/clients/jas-portrait.jpg" alt="Jas Leverette, founder of Cali K9, with his dog"><div class="tag"><b>Jas Leverette</b>Founder · Cali K9®</div></div>
-      <div class="photo"><img src="/trainer-mentorship/clients/jas-lambo.jpg" alt="Jas Leverette with his dog and his car"><div class="tag"><b>Built on Training</b>The business behind it</div></div>
+      <div class="pair">
+        <div class="photo"><img src="/trainer-mentorship/clients/jas-lambo.jpg" alt="Jas Leverette with his dog and his car"><div class="tag"><b>Built on Training</b>The business behind it</div></div>
+        <div class="photo"><img src="/trainer-mentorship/clients/tr-le-k9.jpg" alt="Jas Leverette with Jeremy Jones and TJ Monroe of the Santa Clara County Sheriff's Department and their K-9s in front of the Cali K9 van"><div class="tag"><b>Jeremy Jones &amp; TJ Monroe</b>Santa Clara County Sheriff's K-9</div></div>
+      </div>
     </div>
     <div class="reveal">
       <div class="eyebrow">Program Overview</div>
