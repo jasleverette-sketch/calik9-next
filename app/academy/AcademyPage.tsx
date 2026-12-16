@@ -209,7 +209,7 @@ const joinSteps = (offer: AcademyOffer) => [
 const SCHEDULE = [
   { day: "Sat · 9:00 AM PT / 12:00 PM ET", title: "Kickstart", access: "Free · Community", tone: "free" },
   { day: "Sat · 10:00 AM PT / 1:00 PM ET", title: "Train With Jas", access: "Elite & All Access", tone: "guest" },
-  { day: "Tue · 4:00 PM PT / 7:00 PM ET", title: "Intermediate · Cali K9 Trainer", access: "Elite & All Access", tone: "guest" },
+  { day: "Tue · 4:00 PM PT / 7:00 PM ET", title: "Intermediate · Cali K9 Trainer", access: "Members Only", tone: "members" },
   { day: "Wed · 6:00 PM PT / 9:00 PM ET", title: "Beginner · Cali K9 Trainer", access: "Members Only", tone: "members" },
 ];
 
