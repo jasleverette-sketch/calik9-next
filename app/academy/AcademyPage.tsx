@@ -199,17 +199,18 @@ const joinSteps = (offer: AcademyOffer) => [
   { num: "01", title: "Join", desc: `Complete your ${offer.monthly} membership in under two minutes.` },
   { num: "02", title: "Get Instant Access", desc: "You're inside the full member portal immediately. No waiting." },
   { num: "03", title: "Start Your Personalized Roadmap", desc: "Begin at Step 1 on a recommended path built for your dog, with your progress tracker ready to go." },
-  { num: "04", title: "Train Live With Cali K9 Every Week", desc: "Bring your dog and your questions to the trainer-led Academy Live session every Wednesday." },
+  { num: "04", title: "Train Live With Cali K9 Every Week", desc: "Bring your dog and your questions to the trainer-led Beginner session every Wednesday." },
 ];
 
 // Live schedule. Jas runs these from Morocco (UTC+1, no DST); the US times
 // below are the Pacific/Eastern equivalents while the US is on daylight time
-// (Sat 5:00 PM / 6:00 PM Morocco; Academy Live 10 AM PT and the Wednesday session 6 PM PT are set in US time directly). When US clocks fall back in
+// (Sat 5:00 PM / 6:00 PM Morocco; Train With Jas Sat 10 AM PT, Intermediate Tue 4 PM PT and Beginner Wed 6 PM PT are set in US time directly). When US clocks fall back in
 // November, each becomes one hour earlier here (8:00 AM PT, etc.).
 const SCHEDULE = [
   { day: "Sat · 9:00 AM PT / 12:00 PM ET", title: "Kickstart", access: "Free · Community", tone: "free" },
-  { day: "Tue · 4:00 PM PT / 7:00 PM ET", title: "Elite / All Access Members Only", access: "Elite & All Access", tone: "guest" },
-  { day: "Wed · 6:00 PM PT / 9:00 PM ET", title: "Trainer-Led Academy Live", access: "Members Only", tone: "members" },
+  { day: "Sat · 10:00 AM PT / 1:00 PM ET", title: "Train With Jas", access: "Elite & All Access", tone: "guest" },
+  { day: "Tue · 4:00 PM PT / 7:00 PM ET", title: "Intermediate · Cali K9 Trainer", access: "Elite & All Access", tone: "guest" },
+  { day: "Wed · 6:00 PM PT / 9:00 PM ET", title: "Beginner · Cali K9 Trainer", access: "Members Only", tone: "members" },
 ];
 
 const FAQS = [
@@ -518,7 +519,7 @@ export default function AcademyPage({ offer }: { offer: AcademyOffer }) {
                 </h2>
                 <p className="font-body text-base text-white/70 leading-relaxed max-w-[560px] max-md:mx-auto">
                   This isn&rsquo;t a course you buy and forget. Every Wednesday, a Cali K9
-                  trainer goes live with the Academy for Q&amp;A, case breakdowns and
+                  trainer runs a live Beginner session for Q&amp;A, case breakdowns and
                   coaching on your dog. You&rsquo;re never training alone.
                 </p>
               </div>

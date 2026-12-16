@@ -26,7 +26,7 @@ const INCLUDED = [
   {
     title: "TRAINER-LED LIVE SESSION",
     tag: "Every Wednesday",
-    desc: "A live session every week, led by a Cali K9 trainer. Bring your dog and your questions.",
+    desc: "A live Beginner session every Wednesday, led by a Cali K9 trainer. Bring your dog and your questions.",
   },
   {
     title: "FULL TRAINING VIDEO LIBRARY",
@@ -64,7 +64,7 @@ const STEPS = [
   { num: "01", title: "Join", desc: "Complete your $97/month membership in under two minutes." },
   { num: "02", title: "Get Instant Access", desc: "You are inside the full member portal immediately. No waiting." },
   { num: "03", title: "Start Your Roadmap", desc: "Begin at Step 1 on a recommended path built for your dog, with your progress tracker ready to go." },
-  { num: "04", title: "Train Live With Cali K9 Every Week", desc: "Bring your dog and your questions to the trainer-led Academy Live session every Wednesday." },
+  { num: "04", title: "Train Live With Cali K9 Every Week", desc: "Bring your dog and your questions to the trainer-led Beginner session every Wednesday." },
 ];
 
 const COMPARE: { label: string; values: [string, string] }[] = [
