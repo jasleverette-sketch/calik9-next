@@ -354,7 +354,7 @@ export async function POST(req: Request) {
   const lines = [
     `Free Behavior Assessment — ${new Date(submittedAt).toLocaleString("en-US", { timeZone: "America/Los_Angeles" })} PT`,
     `Recommended: ${tier.toUpperCase()}`,
-    ...(resultType ? [`Result page shown: ${resultType} (calik9.com/free-behavior-assessment/results/${resultType})`] : []),
+    ...(resultType ? [`Result page shown: ${resultType} (calik9.com/ba/results/${resultType})`] : []),
     `Source: ${utmSource ? [utmSource, values.utmMedium, values.utmCampaign].filter(Boolean).join(" / ") : `organic${values.referrer ? ` (referrer ${values.referrer})` : ""}`}`,
     "",
     ...Object.entries(QUESTION_LABELS).map(([k, q]) => `${q}: ${values[k] || "—"}`),

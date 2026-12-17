@@ -7,9 +7,9 @@ import { nextOccurrence, SESSIONS } from "@/lib/masterclass-sessions";
 import { DOG_TYPES, SESSION_KEY, resolveDogType, type SessionResult } from "./results/content";
 
 // After the contact gate, the visitor is sent to one of three real result
-// pages: /free-behavior-assessment/results/{pushy|fearful|untrained}.
+// pages: /ba/results/{pushy|fearful|untrained} (short alias of /free-behavior-assessment/results).
 // Nothing about paid programs or the call is shown inside the assessment.
-const RESULT_BASE = "/free-behavior-assessment/results";
+const RESULT_BASE = "/ba/results"; // short URL (same page as /free-behavior-assessment/results)
 
 const TOTAL_STEPS = 12;
 
