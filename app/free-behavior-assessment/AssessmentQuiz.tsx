@@ -729,6 +729,17 @@ export default function AssessmentQuiz({ mode = "results" }: { mode?: QuizMode }
               100% Free &middot; No Credit Card Required
             </p>
           )}
+          <p className="font-body text-[11.5px] text-gray-muted leading-snug text-center mt-3">
+            By continuing, you agree to our{" "}
+            <a href="/terms-of-service" target="_blank" rel="noopener" className="underline hover:text-ink">
+              Terms of Service
+            </a>{" "}
+            and{" "}
+            <a href="/privacy-policy" target="_blank" rel="noopener" className="underline hover:text-ink">
+              Privacy Policy
+            </a>{" "}
+            and to receive texts from Cali K9. Message &amp; data rates may apply. Reply STOP to opt out.
+          </p>
           {contactError && (
             <p className="font-body text-[12.5px] text-red-500 mt-2.5 text-center" role="alert">
               {contactError}
