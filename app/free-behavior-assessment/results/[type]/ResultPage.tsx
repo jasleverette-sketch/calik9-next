@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import EventDate from "../../../free-masterclass/EventDate";
 import MasterclassCalendar from "@/components/MasterclassCalendar";
@@ -69,6 +69,7 @@ export default function ResultPage({ type }: { type: DogType }) {
   // Registered for the masterclass by the assessment itself
   // (/free-masterclass/assessment): confirm the seat, don't ask again.
   const seat = session?.masterclass;
+  const [showCalendar, setShowCalendar] = useState(false);
   const [startA, startB] = r.roadmap.startModules;
   const [goalA, goalB] = r.roadmap.goalModules;
   const inStart = (n: number) => n >= startA && n <= startB;
@@ -468,12 +469,19 @@ export default function ResultPage({ type }: { type: DogType }) {
             </div>
           ) : (
             <>
-              <a
-                href="#register"
-                className="btn btn-gold btn-lg mt-8 inline-block"
-              >
-                Reserve My Free Seat &rarr;
-              </a>
+              {showCalendar ? (
+                <div className="mt-8 max-w-[560px] mx-auto text-left">
+                  <MasterclassCalendar title="" />
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setShowCalendar(true)}
+                  className="btn btn-gold btn-lg mt-8 inline-block"
+                >
+                  Reserve My Free Seat &rarr;
+                </button>
+              )}
               <p className="font-body text-[12.5px] text-white/50 mt-4">
                 Free &middot; Live on Zoom &middot; Replay sent to everyone who
                 registers
@@ -482,31 +490,6 @@ export default function ResultPage({ type }: { type: DogType }) {
           )}
         </div>
       </section>
-
-      {/* ── 12. Webinar opt-in embedded at the bottom (anyone not yet registered) ── */}
-      {!seat && (
-        <section
-          id="register"
-          className="py-16 max-md:py-10 bg-ink text-white scroll-mt-24"
-        >
-          <div className="max-w-[640px] mx-auto px-10 max-md:px-6 max-[480px]:px-4">
-            <div className="text-center mb-7">
-              <div className="font-ui text-[12px] font-bold tracking-[2px] uppercase text-blue-200 mb-2.5">
-                Save Your Seat
-              </div>
-              <h2 className="font-display text-[clamp(28px,4vw,40px)] leading-[1.02] mb-4">
-                RESERVE YOUR FREE SEAT
-              </h2>
-              <EventDate center />
-            </div>
-            <MasterclassCalendar />
-            <p className="font-ui text-xs tracking-[1.5px] uppercase text-white/40 text-center mt-3">
-              Free &middot; Live on Zoom &middot; Replay sent to everyone who
-              registers
-            </p>
-          </div>
-        </section>
-      )}
 
       {/* ── Footer ── */}
       <section className="py-10 bg-cream">
