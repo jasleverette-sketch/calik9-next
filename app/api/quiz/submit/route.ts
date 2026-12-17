@@ -32,6 +32,7 @@ const FIELD_NAMES: Record<string, string> = {
   age: "Quiz: Dog Age",
   breed: "Quiz: Dog Breed",
   problems: "Quiz: Behavior Problems",
+  mainProblem: "Quiz: Main Problem", // short phrase for SMS: {{contact.quiz_main_problem}}
   urgency: "Quiz: Urgency",
   previousTraining: "Quiz: Previous Training",
   outcome: "Quiz: Desired Outcome",
@@ -76,6 +77,28 @@ const QUESTION_LABELS: Record<string, string> = {
 const FIELD_ALIASES: Record<string, string[]> = {
   dogName: ["contact.dog_name", "dog_name", "Dog Name", "Dog's Name", "Dogs Name", "Pet Name", "Pet's Name"],
 };
+
+// One short, text-friendly phrase for the most serious problem picked, so an
+// SMS can read "go over Max's leash pulling". Order = most serious first.
+// Keep in sync with BEHAVIOR_PROBLEMS in AssessmentQuiz.tsx.
+const MAIN_PROBLEM_ORDER: [string, string][] = [
+  ["aggression", "aggression"],
+  ["barking", "reactivity"],
+  ["separation", "separation anxiety"],
+  ["pulling", "leash pulling"],
+  ["jumping", "jumping"],
+  ["not listening", "not listening"],
+  ["potty", "potty training"],
+];
+function mainProblem(problems: unknown): string {
+  const list = (Array.isArray(problems) ? problems : String(problems || "").split(","))
+    .map((p) => String(p).trim().toLowerCase())
+    .filter(Boolean);
+  for (const [start, phrase] of MAIN_PROBLEM_ORDER) {
+    if (list.some((p) => p.startsWith(start))) return phrase;
+  }
+  return "";
+}
 
 function normName(s: string) {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "");
@@ -298,6 +321,7 @@ export async function POST(req: Request) {
     landingPage: clip(attr.landing_page),
     referrer: clip(attr.referrer),
     ...(resultType ? { resultType } : {}),
+    mainProblem: mainProblem(a.problems),
   };
   for (const key of Object.keys(FIELD_NAMES)) {
     const id = fieldIdFor(key, byName);
