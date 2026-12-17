@@ -40,6 +40,10 @@ const nextConfig: NextConfig = {
       { source: "/checkout-1week-board-training", destination: "/board-and-train", permanent: true },
       // Calik9.com had /home as an alias for /
       { source: "/home", destination: "/", permanent: true },
+      // Short link for texting leads: /ba opens the behavior assessment quiz.
+      // (/ba/results/{type} are real pages, see app/ba/results.)
+      { source: "/ba", destination: "/free-behavior-assessment", permanent: false },
+      { source: "/ba/results", destination: "/free-behavior-assessment", permanent: false },
       // Team page hidden for now — keep the route file but redirect visits.
       { source: "/team", destination: "/about-us", permanent: false },
     ];
