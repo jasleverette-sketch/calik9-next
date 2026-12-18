@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { href: "/newclientservices", label: "Services", hasSub: true },
   { href: "/about-us", label: "About" },
   { href: "/testimonials", label: "Testimonials" },
+  { href: "/ask", label: "Ask Jas" },
   { href: "/blog", label: "Blog" },
   { href: "/contact-us", label: "Contact" },
   { href: "/shop", label: "Shop" },

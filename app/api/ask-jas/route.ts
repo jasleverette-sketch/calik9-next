@@ -17,7 +17,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const MODEL = process.env.ASK_JAS_MODEL || "claude-sonnet-5-5";
-const FREE_PER_DAY = Number(process.env.ASK_JAS_FREE_PER_DAY || 3);
+// Free for everyone; the daily cap only stops bots and runaway costs.
+const FREE_PER_DAY = Number(process.env.ASK_JAS_FREE_PER_DAY || 20);
 const COOKIE = "ask_jas_q";
 
 const LABEL: Record<string, string> = {

@@ -100,7 +100,7 @@ export default function AskJas() {
           maxLength={600}
           rows={2}
           placeholder="Example: my 2 year old shepherd barks and lunges at the door when guests come over"
-          className="flex-[1_1_320px] min-h-[64px] resize-y rounded-[4px] bg-white text-ink font-body text-[16px] leading-snug px-4 py-3 outline-none focus:ring-4 focus:ring-blue-400/50"
+          className="flex-[1_1_320px] min-h-[64px] resize-y rounded-xl bg-white text-ink font-body text-[16px] leading-snug px-4 py-3 outline-none focus:ring-4 focus:ring-blue-400/50"
         />
         <button type="submit" disabled={busy || limit} className="btn btn-gold btn-lg min-h-[64px] disabled:opacity-60">
           {busy ? "Thinking" : "Ask Jas"}
@@ -125,15 +125,15 @@ export default function AskJas() {
       </div>
 
       {(asked || limit) && (
-        <div className="mt-8 bg-white rounded-[6px] shadow-lg p-7 max-md:p-5 text-ink" aria-live="polite">
+        <div className="mt-8 bg-white rounded-xl shadow-lg p-7 max-md:p-5 text-ink" aria-live="polite">
           {asked && (
             <p className="font-ui text-[13px] font-bold tracking-[2px] uppercase text-blue-500 mb-3">You asked: {asked}</p>
           )}
           {limit ? (
             <div>
-              <h2 className="font-display text-[40px] leading-[0.95] mb-2">That&apos;s today&apos;s free questions</h2>
+              <h2 className="font-display text-[40px] leading-[0.95] mb-2">That&apos;s it for today</h2>
               <p className="text-gray-muted mb-5">
-                Come back tomorrow for more, or get Jas&apos;s full step-by-step system in the Cali K9 Academy.
+                Ask Jas is free. Come back tomorrow for more, or get Jas&apos;s full step-by-step system in the Cali K9 Academy.
               </p>
               <div className="flex gap-3 flex-wrap">
                 <Link href="/academy-menu" className="btn btn-blue">Explore the Academy</Link>
@@ -145,12 +145,14 @@ export default function AskJas() {
               {busy && !answer && <p className="text-gray-muted">Going through Jas&apos;s videos…</p>}
               {answer && <div className="whitespace-pre-wrap text-[17px] leading-relaxed">{answer}</div>}
               {error && <p className="text-red-700 font-semibold mt-2">{error}</p>}
-              {!busy && answer && remaining !== null && (
+              {!busy && answer && (
                 <p className="font-ui text-[13px] text-gray-muted mt-5">
-                  {remaining > 0
-                    ? `${remaining} free question${remaining === 1 ? "" : "s"} left today.`
-                    : "That was your last free question today."}
-                  {" "}This guidance comes from Jas&apos;s videos and isn&apos;t a substitute for an in-person evaluation or a vet.
+                  {remaining !== null && remaining <= 3
+                    ? remaining > 0
+                      ? `${remaining} question${remaining === 1 ? "" : "s"} left today. `
+                      : "That was your last question for today. "
+                    : ""}
+                  This guidance comes from Jas&apos;s videos and isn&apos;t a substitute for an in-person evaluation or a vet.
                 </p>
               )}
             </>
@@ -163,7 +165,7 @@ export default function AskJas() {
           <h2 className="font-display text-white text-[32px] leading-none mb-3">Where Jas said it</h2>
           <ol className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,260px),1fr))] gap-3">
             {sources.map((s) => (
-              <li key={s.n} className="bg-white/10 border border-white/15 rounded-[6px] p-4 text-white">
+              <li key={s.n} className="bg-white/10 border border-white/15 rounded-xl p-4 text-white">
                 <span className="font-ui text-[12px] font-bold tracking-[2px] uppercase text-blue-200 block mb-1">
                   [{s.n}] {s.kind}
                 </span>
