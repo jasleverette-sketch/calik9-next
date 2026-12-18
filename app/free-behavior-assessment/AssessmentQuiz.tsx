@@ -91,7 +91,7 @@ const SINGLE_SELECT: Record<number, { eyebrow: string; q: string; sub?: string; 
   11: {
     eyebrow: "Budget / Investment Readiness",
     q: "What's your budget range for solving this?",
-    options: ["Under $200", "$200 – $500", "$500 – $1,500", "Whatever it takes"],
+    options: ["Under $100", "Under $500", "$500 and over", "$1,000 and over"],
   },
 };
 
@@ -255,8 +255,8 @@ export default function AssessmentQuiz({ mode = "results" }: { mode?: QuizMode }
   // see which program the answers point to. Driven by primary challenge
   // (Q1), urgency (Q4) and budget (Q11).
   const tier = (): "academy" | "elite" | "vip" => {
-    // quiz-academy is ONLY for "Under $200" (option 1). Every other budget
-    // ($200–$500, $500–$1,500, Whatever it takes) is elite or vip by score,
+    // quiz-academy is ONLY for "Under $100" (option 1). Every other budget
+    // (Under $500, $500 and over, $1,000 and over) is elite or vip by score,
     // so GHL never routes them down the quiz-academy branch.
     if (answers[11] === 1) return "academy";
     const total = (answers[1] || 0) + (answers[4] || 0) + (answers[11] || 0);

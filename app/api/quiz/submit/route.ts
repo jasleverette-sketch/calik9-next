@@ -281,7 +281,13 @@ export async function POST(req: Request) {
   else if (urg.startsWith("crisis")) tags.push("quiz-urgency-crisis");
   else if (urg) tags.push(`quiz-urgency-${slug(urg)}`);
   const bud = asText(a.budget).replace(/\s/g, "");
-  if (bud.startsWith("Under")) tags.push("quiz-budget-under-200");
+  // Current options (Dec 2026): Under $100 / Under $500 / $500 and over / $1,000 and over.
+  if (bud.startsWith("Under$100")) tags.push("quiz-budget-under-100");
+  else if (bud.startsWith("Under$500")) tags.push("quiz-budget-under-500");
+  else if (bud.startsWith("$500andover")) tags.push("quiz-budget-500-plus");
+  else if (bud.startsWith("$1,000andover")) tags.push("quiz-budget-1000-plus");
+  // Earlier versions of the question:
+  else if (bud.startsWith("Under")) tags.push("quiz-budget-under-200");
   else if (bud.startsWith("$200")) tags.push("quiz-budget-200-500");
   else if (bud.startsWith("$500")) tags.push("quiz-budget-500-1500");
   else if (bud.toLowerCase().startsWith("whatever")) tags.push("quiz-budget-whatever-it-takes");

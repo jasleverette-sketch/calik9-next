@@ -7,7 +7,7 @@
  *
  * Data sources (all GHL, token = GHL_API_TOKEN):
  * - Quiz date:   custom field "Quiz: Submitted At" (falls back to dateAdded)
- * - Budget:      tags quiz-budget-* (falls back to "Quiz: Budget")
+ * - Budget:      tags quiz-budget-* (falls back to "Quiz: Budget"); older answers fold into today's 4 buckets
  * - Source:      tags quiz-src-* (written since UTM tracking went live);
  *                older contacts fall back to GHL's own attribution, else "untracked"
  * - Booked:      GET /contacts/{id}/appointments — any non-cancelled appointment
@@ -21,7 +21,7 @@ const GHL = "https://services.leadconnectorhq.com";
 const LOCATION_ID = "9RVPGbjB6dCgPVsRbKEE";
 const VERSION = "2021-07-28";
 
-export type Budget = "under-200" | "200-500" | "500-1500" | "whatever" | "unknown";
+export type Budget = "under-100" | "under-500" | "500-plus" | "1000-plus" | "unknown";
 export type Urgency = "manageable" | "frustrating" | "safety" | "crisis" | "unknown";
 export type CloseKind = "academy" | "premium";
 
@@ -52,7 +52,7 @@ export type Report = {
     completed: number;
     budget: Record<Budget, number>;
     urgency: Record<Urgency, number>;
-    // urgency × budget, e.g. urgencyBudget.safety.whatever
+    // urgency × budget, e.g. urgencyBudget.safety["1000-plus"]
     urgencyBudget: Record<Urgency, Record<Budget, number>>;
     qualified: number;
     booked: number;
@@ -69,13 +69,13 @@ export type Report = {
 };
 
 export const BUDGET_LABELS: Record<Budget, string> = {
-  "under-200": "Under $200",
-  "200-500": "$200 – $500",
-  "500-1500": "$500 – $1,500",
-  whatever: "Whatever it takes",
+  "under-100": "Under $100",
+  "under-500": "Under $500",
+  "500-plus": "$500 and over",
+  "1000-plus": "$1,000 and over",
   unknown: "No answer",
 };
-export const QUALIFIED: Budget[] = ["500-1500", "whatever"];
+export const QUALIFIED: Budget[] = ["500-plus", "1000-plus"];
 
 export const URGENCY_LABELS: Record<Urgency, string> = {
   manageable: "Manageable",
@@ -157,15 +157,21 @@ async function fieldIds(): Promise<Record<string, string>> {
 
 function budgetFrom(tags: string[], answer: string): Budget {
   const t = new Set(tags);
-  if (t.has("quiz-budget-whatever-it-takes") || t.has("quiz-budget-1500-5000") || t.has("quiz-budget-5000-plus")) return "whatever";
-  if (t.has("quiz-budget-500-1500")) return "500-1500";
-  if (t.has("quiz-budget-200-500")) return "200-500";
-  if (t.has("quiz-budget-under-200")) return "under-200";
+  // Current tags (Dec 2026 question).
+  if (t.has("quiz-budget-1000-plus")) return "1000-plus";
+  if (t.has("quiz-budget-500-plus")) return "500-plus";
+  if (t.has("quiz-budget-under-500")) return "under-500";
+  if (t.has("quiz-budget-under-100")) return "under-100";
+  // Earlier versions of the question, folded into the nearest current bucket.
+  if (t.has("quiz-budget-whatever-it-takes") || t.has("quiz-budget-1500-5000") || t.has("quiz-budget-5000-plus")) return "1000-plus";
+  if (t.has("quiz-budget-500-1500")) return "500-plus";
+  if (t.has("quiz-budget-200-500") || t.has("quiz-budget-under-200")) return "under-500";
   const a = answer.replace(/\s/g, "").toLowerCase();
-  if (a.startsWith("under")) return "under-200";
-  if (a.startsWith("$200")) return "200-500";
-  if (a.startsWith("$500")) return "500-1500";
-  if (a.startsWith("whatever") || a.startsWith("$1,500") || a.startsWith("$5,000")) return "whatever";
+  if (a.startsWith("under$100")) return "under-100";
+  if (a.startsWith("under")) return "under-500"; // Under $500, or the old Under $200
+  if (a.startsWith("$200")) return "under-500";
+  if (a.startsWith("$1,000") || a.startsWith("whatever") || a.startsWith("$1,500") || a.startsWith("$5,000")) return "1000-plus";
+  if (a.startsWith("$500")) return "500-plus";
   return "unknown";
 }
 
@@ -377,9 +383,9 @@ export async function buildReport(opts: { from: string; to: string; source: stri
   if (!demo && paymentsScope === "denied") warnings.push('The GHL token can\'t read payments, so closes show as 0 — add the "View Payment Transactions" scope to the Website Quiz private integration (GHL → Settings → Private Integrations).');
   if (rows.some((r) => r.source === "untracked")) warnings.push('"Untracked" = quiz taken before UTM tracking went live (Sep 29, 2026) with no GHL attribution on the contact.');
 
-  const budget = { "under-200": 0, "200-500": 0, "500-1500": 0, whatever: 0, unknown: 0 } as Record<Budget, number>;
+  const budget = { "under-100": 0, "under-500": 0, "500-plus": 0, "1000-plus": 0, unknown: 0 } as Record<Budget, number>;
   for (const r of rows) budget[r.budget]++;
-  const zeroBudget = (): Record<Budget, number> => ({ "under-200": 0, "200-500": 0, "500-1500": 0, whatever: 0, unknown: 0 });
+  const zeroBudget = (): Record<Budget, number> => ({ "under-100": 0, "under-500": 0, "500-plus": 0, "1000-plus": 0, unknown: 0 });
   const urgency = { manageable: 0, frustrating: 0, safety: 0, crisis: 0, unknown: 0 } as Record<Urgency, number>;
   const urgencyBudget = {
     manageable: zeroBudget(), frustrating: zeroBudget(), safety: zeroBudget(), crisis: zeroBudget(), unknown: zeroBudget(),
@@ -389,7 +395,7 @@ export async function buildReport(opts: { from: string; to: string; source: stri
     urgencyBudget[r.urgency][r.budget]++;
   }
   const q = leads.filter((l) => QUALIFIED.includes(l.budget));
-  const byBudget = (["under-200", "200-500", "500-1500", "whatever"] as Budget[]).map((b) => {
+  const byBudget = (["under-100", "under-500", "500-plus", "1000-plus"] as Budget[]).map((b) => {
     const ls = leads.filter((l) => l.budget === b);
     return {
       budget: b,
@@ -431,7 +437,7 @@ export async function buildReport(opts: { from: string; to: string; source: stri
 // ---------- local-dev sample data (never used in production) ----------
 
 function demoContacts(): QuizContact[] {
-  const budgets: Budget[] = ["under-200", "under-200", "200-500", "200-500", "500-1500", "whatever", "500-1500", "under-200"];
+  const budgets: Budget[] = ["under-100", "under-100", "under-500", "under-500", "500-plus", "1000-plus", "500-plus", "under-100"];
   const sources = ["Meta_Ads", "organic", "Meta_Ads", "untracked", "organic", "Meta_Ads", "google"];
   let seed = 7;
   const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);

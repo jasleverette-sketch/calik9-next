@@ -7,10 +7,10 @@ const KEY_STORE = "ck9-report-key";
 const TRACKING_START = "2026-09-01";
 
 const BUDGETS: { key: Budget; label: string; qualified: boolean }[] = [
-  { key: "under-200", label: "Under $200", qualified: false },
-  { key: "200-500", label: "$200 – $500", qualified: false },
-  { key: "500-1500", label: "$500 – $1,500", qualified: true },
-  { key: "whatever", label: "Whatever it takes", qualified: true },
+  { key: "under-100", label: "Under $100", qualified: false },
+  { key: "under-500", label: "Under $500", qualified: false },
+  { key: "500-plus", label: "$500 and over", qualified: true },
+  { key: "1000-plus", label: "$1,000 and over", qualified: true },
 ];
 
 // Q4 urgency, mildest → most severe. Severe = safety + crisis.
@@ -182,7 +182,7 @@ export default function FunnelReport() {
   const t = data?.totals;
   const closed = t ? t.closedAcademy + t.closedPremium : 0;
   const maxBudget = t ? Math.max(1, ...BUDGETS.map((b) => t.budget[b.key])) : 1;
-  const leadRows: Lead[] = (data?.leads || []).filter((l) => showAll || l.budget === "500-1500" || l.budget === "whatever");
+  const leadRows: Lead[] = (data?.leads || []).filter((l) => showAll || l.budget === "500-plus" || l.budget === "1000-plus");
 
   return (
     <div className="bg-off min-h-screen pb-20">
@@ -408,7 +408,7 @@ export default function FunnelReport() {
                 </thead>
                 <tbody>
                   {data!.byBudget.map((r) => {
-                    const tracked = r.budget === "500-1500" || r.budget === "whatever";
+                    const tracked = r.budget === "500-plus" || r.budget === "1000-plus";
                     return (
                       <tr key={r.budget} className="border-b border-border last:border-0">
                         <td className="py-2.5 pr-4">{BUDGETS.find((b) => b.key === r.budget)?.label}</td>
@@ -473,7 +473,7 @@ export default function FunnelReport() {
                             {l.booked.upcoming ? "Upcoming" : /no.?show/i.test(l.booked.status) ? "No-show" : "Date passed"} · {fmtDateTime(l.booked.at)}
                             <div className="text-gray-muted text-[12px]">{l.booked.title}</div>
                           </>
-                        ) : l.budget === "500-1500" || l.budget === "whatever" ? (
+                        ) : l.budget === "500-plus" || l.budget === "1000-plus" ? (
                           <span className="text-gray-muted">—</span>
                         ) : (
                           <span className="text-gray-muted text-[12px]">not tracked</span>
