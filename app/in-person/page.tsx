@@ -127,7 +127,7 @@ export default function InPersonPage() {
         <PackageList
           title="What's Included:"
           items={[
-            "10 VIP Sessions",
+            "8 VIP Sessions",
             "Dog Training Starter Kit",
             "1 Year of Group Classes",
             "1 Year of Group Zoom Classes",

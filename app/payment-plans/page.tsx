@@ -76,7 +76,7 @@ const IN_PERSON: Plan[] = [
     description:
       "One-on-one, fully personalized training tailored to your dog’s needs, lifestyle, and goals: reliable off-leash obedience, service-dog task training, and specialized behaviors, with flexible scheduling and premium support.",
     items: [
-      "10 VIP Sessions",
+      "8 VIP Sessions",
       "Dog Training Starter Kit",
       "1 Year of Group Classes",
       "1 Year of Group Zoom Classes",
