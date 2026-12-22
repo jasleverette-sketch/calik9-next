@@ -5,7 +5,8 @@
 // first class Saturday, December 12 (it replaced Wednesday 4 PM Pacific).
 // Registration on /free-masterclass is the GHL "Cali K9 Masterclass Live"
 // calendar. Add a row to SESSIONS to bring a day back; every date block, FAQ
-// answer and session picker follows automatically.
+// answer and session picker follows automatically. To cancel one class, add
+// its date to that session's skipDates.
 
 export type SessionId = "monday" | "wednesday" | "saturday";
 
@@ -17,6 +18,8 @@ export type Session = {
   label: string;
   // Los Angeles date (YYYY-MM-DD) of the first class; earlier dates are skipped.
   startsOn?: string;
+  // Los Angeles dates (YYYY-MM-DD) with no class; the site shows the next one.
+  skipDates?: readonly string[];
 };
 
 export const SESSIONS: readonly Session[] = [
@@ -27,6 +30,8 @@ export const SESSIONS: readonly Session[] = [
     hourPacific: 12,
     label: "12:00 PM Pacific / 3:00 PM Eastern",
     startsOn: "2026-12-12",
+    // No class the day after Christmas; next class is Saturday, January 2.
+    skipDates: ["2026-12-26"],
   },
 ];
 
@@ -95,16 +100,17 @@ export function nextOccurrence(session: Session, now: Date = new Date()): Occurr
     const [sy, sm, sd] = session.startsOn.split("-").map(Number);
     if (Date.UTC(sy, sm - 1, sd) > Date.UTC(y, m, d)) [y, m, d] = [sy, sm - 1, sd];
   }
-  for (let i = 0; i <= 7; i++) {
+  for (let i = 0; i <= 7 * 12; i++) {
     const day = new Date(Date.UTC(y, m, d + i));
     if (day.getUTCDay() !== session.weekday) continue;
+    const isoDate = `${day.getUTCFullYear()}-${String(day.getUTCMonth() + 1).padStart(2, "0")}-${String(day.getUTCDate()).padStart(2, "0")}`;
+    if (session.skipDates?.includes(isoDate)) continue;
     const instant = slotInstant(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(), session.hourPacific);
     if (instant.getTime() < now.getTime()) continue;
     const dateLabel = instant.toLocaleDateString("en-US", { timeZone: TZ, weekday: "long", month: "long", day: "numeric" });
-    const isoDate = `${day.getUTCFullYear()}-${String(day.getUTCMonth() + 1).padStart(2, "0")}-${String(day.getUTCDate()).padStart(2, "0")}`;
     return { session, instant, dateLabel, isoDate, full: `${dateLabel} · ${session.label}` };
   }
-  // Unreachable: some day in the next 8 always matches.
+  // Unreachable unless twelve weeks in a row are skipped.
   throw new Error("no occurrence");
 }
 
