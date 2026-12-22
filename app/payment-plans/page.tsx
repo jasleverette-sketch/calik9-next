@@ -86,7 +86,7 @@ const IN_PERSON: Plan[] = [
       "Behavior Modification",
       "Problem Solving Techniques",
     ],
-    price: "$5,997",
+    price: "$4,997",
     detailsHref: "/in-person",
     formId: "JADzFpNeVMKgWxqbOdnv", // VIP In-Person Dog Training - Payment Plans
     formHeight: 1610,

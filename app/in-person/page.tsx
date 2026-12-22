@@ -140,7 +140,7 @@ export default function InPersonPage() {
         />
 
         <PriceBlock
-          price="$5,997"
+          price="$4,997"
           note="one-time · Payment plans available"
         />
 
