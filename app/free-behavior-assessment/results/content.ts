@@ -224,7 +224,7 @@ export const RESULTS: Record<DogType, ResultContent> = {
       meta: "Luna · Pit Bull Rescue",
     },
     callNote:
-      "If your dog has bitten, or you're worried about the safety of people or other dogs, don't wait for the masterclass — talk to the team first. A 20-minute call gives you a plan for right now, and tells you honestly whether hands-on help is needed.",
+      "If your dog has bitten, or you're worried about the safety of people or other dogs, don't wait — talk to the team first. A 20-minute call gives you a plan for right now, and tells you honestly whether hands-on help is needed.",
   },
 
   untrained: {

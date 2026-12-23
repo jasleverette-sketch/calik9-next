@@ -1,10 +1,7 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
-import EventDate from "../../../free-masterclass/EventDate";
-import MasterclassCalendar from "@/components/MasterclassCalendar";
-import { posterFor } from "@/lib/video-poster";
 import {
   MODULES,
   PILLARS,
@@ -32,14 +29,9 @@ function firstNameOf(s: string) {
   return s.trim().split(/\s+/)[0] || "";
 }
 
-// Jas's masterclass invite (GHL-hosted). Shown after the results, at the top of
-// the masterclass block. Poster frame: public/images/funnel/posters/<id>.jpg
-const INVITE_VIDEO =
-  "https://assets.cdn.filesafe.space/9RVPGbjB6dCgPVsRbKEE/media/6ac434c6c478ac5535f089ca.mp4";
-
-// Every result page closes the same way, whatever the budget answer: the free
-// Saturday masterclass, with the GHL masterclass calendar (same one the
-// masterclass page uses) embedded at the bottom. No call or Academy CTA here.
+// No offer on this page: the masterclass CTA was removed 2026-12-23. The
+// follow-up text (reply TRAIN) routes people by budget instead. Only visitors
+// who registered through /free-masterclass/assessment see their seat details.
 
 export default function ResultPage({ type }: { type: DogType }) {
   const r = RESULTS[type];
@@ -69,7 +61,6 @@ export default function ResultPage({ type }: { type: DogType }) {
   // Registered for the masterclass by the assessment itself
   // (/free-masterclass/assessment): confirm the seat, don't ask again.
   const seat = session?.masterclass;
-  const [showCalendar, setShowCalendar] = useState(false);
   const [startA, startB] = r.roadmap.startModules;
   const [goalA, goalB] = r.roadmap.goalModules;
   const inStart = (n: number) => n >= startA && n <= startB;
@@ -412,37 +403,11 @@ export default function ResultPage({ type }: { type: DogType }) {
         </div>
       </section>
 
-      {/* ── 11. PRIMARY CTA — free Saturday masterclass (all budgets) ── */}
-      <section className="py-20 max-md:py-12 bg-blue-700 text-white text-center">
-        <div className="max-w-[760px] mx-auto px-10 max-md:px-6 max-[480px]:px-4">
-          <p className="font-body text-lg max-md:text-base text-white/80 leading-relaxed max-w-[600px] mx-auto mb-8">
-            Now that you understand your dog type, let me show you exactly what
-            to do next.
-          </p>
-          <div className="font-ui text-[13px] font-semibold tracking-[3px] uppercase text-blue-200 mb-3">
-            Free Live Masterclass · Every Saturday
-          </div>
-          <h2 className="font-display text-[clamp(32px,5vw,56px)] leading-[0.98] mb-6">
-            TRANSFORM YOUR DOG IN JUST 15 MINUTES A DAY
-          </h2>
-          <video
-            className="w-full rounded-xl bg-black shadow-[0_20px_60px_rgba(0,0,0,0.4)] mb-8"
-            poster={posterFor(INVITE_VIDEO)}
-            controls
-            playsInline
-            preload="metadata"
-          >
-            <source src={INVITE_VIDEO} type="video/mp4" />
-          </video>
-          <p className="font-body text-base text-white/75 leading-relaxed max-w-[600px] mx-auto mb-7">
-            Live with <strong className="text-white">Jas Leverette</strong>,
-            host of Netflix&rsquo;s <em>Canine Intervention</em>. You&rsquo;ll
-            see the exact steps a {r.label.toLowerCase()} dog needs first
-            &mdash; and what to do with your dog this week.
-          </p>
-          <EventDate center />
-          {seat ? (
-            <div className="mt-8 bg-white/[0.08] border border-white/15 rounded-xl px-6 py-5 text-left max-w-[560px] mx-auto">
+      {/* ── 11. Seat details, only for people who already registered ── */}
+      {seat && (
+        <section className="py-14 max-md:py-10 bg-blue-700 text-white">
+          <div className="max-w-[760px] mx-auto px-10 max-md:px-6 max-[480px]:px-4">
+            <div className="bg-white/[0.08] border border-white/15 rounded-xl px-6 py-5 text-left max-w-[560px] mx-auto">
               <div className="font-ui text-[12px] font-bold tracking-[2px] uppercase text-green-400 mb-3">
                 &#10003; You&rsquo;re Registered: Here&rsquo;s What
                 Happens Next
@@ -467,29 +432,9 @@ export default function ResultPage({ type }: { type: DogType }) {
                 </li>
               </ol>
             </div>
-          ) : (
-            <>
-              {showCalendar ? (
-                <div className="mt-8 max-w-[560px] mx-auto text-left">
-                  <MasterclassCalendar title="" />
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setShowCalendar(true)}
-                  className="btn btn-gold btn-lg mt-8 inline-block"
-                >
-                  Reserve My Free Seat &rarr;
-                </button>
-              )}
-              <p className="font-body text-[12.5px] text-white/50 mt-4">
-                Free &middot; Live on Zoom &middot; Replay sent to everyone who
-                registers
-              </p>
-            </>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       {/* ── Footer ── */}
       <section className="py-10 bg-cream">
