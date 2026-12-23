@@ -142,19 +142,6 @@ export default function StarterPackagePage() {
               around, for one simple price.
             </p>
 
-            <video
-              className="w-full h-auto rounded-lg mb-6 block bg-black"
-              poster="https://assets.cdn.filesafe.space/9RVPGbjB6dCgPVsRbKEE/media/67f5b65ea327bf4786ed6f6c.png"
-              controls
-              playsInline
-              preload="metadata"
-            >
-              <source
-                src="https://assets.cdn.filesafe.space/9RVPGbjB6dCgPVsRbKEE/media/67f5b5e93116e652821a1357.mp4"
-                type="video/mp4"
-              />
-            </video>
-
             <div className="font-ui text-xs font-bold tracking-[2px] uppercase text-white/45 mb-3">
               Private sessions at our facilities in:
             </div>
