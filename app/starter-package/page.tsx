@@ -7,13 +7,13 @@ import PackageList from "@/components/PackageList";
 import PriceBlock from "@/components/PriceBlock";
 import CelebMiniGrid from "@/components/CelebMiniGrid";
 import CelebGrid from "@/components/CelebGrid";
+import FormEmbed from "@/components/FormEmbed";
 import MeetJas from "@/components/MeetJas";
 import { BeforeAfterVideos, GoogleReviewCard, SectionHead } from "@/components/ProofSections";
 import { GOOGLE_REVIEWS } from "@/lib/google-reviews";
 import { posterFor } from "@/lib/video-poster";
 
-// MOCK-UP (Dec 23, 2026): the checkout form isn't wired yet. When the GHL
-// form arrives, replace <CheckoutPlaceholder /> with <FormEmbed formId=… />.
+// Checkout: GHL form "Starter Package In Person Training" (Kl1XSCBhvxFEKoZ4wf8z).
 export const metadata: Metadata = {
   title: "The Starter Package",
   description:
@@ -99,30 +99,15 @@ const FAQS = [
   },
 ];
 
-function CheckoutPlaceholder() {
+function Checkout() {
   return (
-    <div id="checkout" className="bg-white/[0.07] border border-white/[0.15] rounded-xl p-7 scroll-mt-28">
-      <div className="font-ui text-base font-bold tracking-[2px] uppercase text-white/85 mb-4">
-        Get The Starter Package
-      </div>
-      <ul className="list-none p-0 m-0 mb-5">
-        {["2 Private Training Sessions", "4 Group Zoom Training Classes"].map((item) => (
-          <li key={item} className="font-body text-[15px] text-white/80 py-2 pl-7 relative border-b border-white/[0.08] last:border-b-0">
-            <span className="absolute left-0 text-green-500 font-bold">&#10003;</span>
-            {item}
-          </li>
-        ))}
-      </ul>
-      <div className="flex items-baseline justify-between mb-5">
-        <span className="font-ui text-sm font-bold tracking-[2px] uppercase text-white/50">Total</span>
-        <span className="font-display text-[44px] leading-none text-white">{PRICE}</span>
-      </div>
-      <div className="rounded-lg border-2 border-dashed border-white/25 bg-white/[0.04] h-[420px] flex flex-col items-center justify-center text-center px-6">
-        <div className="font-ui text-sm font-bold tracking-[2px] uppercase text-white/60 mb-2">Checkout form</div>
-        <p className="font-body text-[14px] text-white/45 leading-relaxed">
-          The GoHighLevel order form goes here.
-        </p>
-      </div>
+    <div id="checkout" className="scroll-mt-28">
+      <FormEmbed
+        formId="Kl1XSCBhvxFEKoZ4wf8z"
+        formName="Starter Package In Person Training"
+        title="Get The Starter Package"
+        height={1712}
+      />
     </div>
   );
 }
@@ -139,7 +124,7 @@ export default function StarterPackagePage() {
   return (
     <main>
       <ServiceHero
-        sidebar={<CheckoutPlaceholder />}
+        sidebar={<Checkout />}
         intro={
           <>
             <StarsRow />
