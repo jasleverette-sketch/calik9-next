@@ -14,7 +14,7 @@ import { GOOGLE_REVIEWS } from "@/lib/google-reviews";
 // MOCK-UP (Dec 23, 2026): the checkout form isn't wired yet. When the GHL
 // form arrives, replace <CheckoutPlaceholder /> with <FormEmbed formId=… />.
 export const metadata: Metadata = {
-  title: "The Starting Package",
+  title: "The Starter Package",
   description:
     "Start training with Cali K9: 2 private sessions with a certified trainer plus 4 live group Zoom classes, for a one-time $497.",
   robots: { index: false, follow: false },
@@ -66,7 +66,7 @@ const FAQS = [
   },
   {
     q: "What if my dog needs more than this?",
-    a: "The Starting Package is the first step. After your sessions, your trainer can recommend whether to keep going with a bigger package like Elite.",
+    a: "The Starter Package is the first step. After your sessions, your trainer can recommend whether to keep going with a bigger package like Elite.",
   },
   {
     q: "Is there a refund?",
@@ -78,7 +78,7 @@ function CheckoutPlaceholder() {
   return (
     <div id="checkout" className="bg-white/[0.07] border border-white/[0.15] rounded-xl p-7 scroll-mt-28">
       <div className="font-ui text-base font-bold tracking-[2px] uppercase text-white/85 mb-4">
-        Get The Starting Package
+        Get The Starter Package
       </div>
       <ul className="list-none p-0 m-0 mb-5">
         {["2 Private Training Sessions", "4 Group Zoom Training Classes"].map((item) => (
@@ -110,7 +110,7 @@ function CheckoutButton({ label = "Get Started for $497 \u2192" }: { label?: str
   );
 }
 
-export default function StartingPackagePage() {
+export default function StarterPackagePage() {
   return (
     <main>
       <ServiceHero
@@ -131,7 +131,7 @@ export default function StartingPackagePage() {
               }}
             >
               <em className="italic" style={{ WebkitTextFillColor: "#fff" }}>
-                The Starting Package
+                The Starter Package
               </em>
             </h1>
             <p className="font-body text-[19px] text-white/85 leading-relaxed mb-6">
@@ -171,7 +171,7 @@ export default function StartingPackagePage() {
       >
         <hr className="border-0 border-t border-white/[0.12] mt-0 mb-9" />
 
-        <PackageHeading as="h2">The Starting Package</PackageHeading>
+        <PackageHeading as="h2">The Starter Package</PackageHeading>
 
         <p className="font-body text-base text-white/70 leading-relaxed mb-6">
           Two private sessions give your dog a real foundation, one-on-one with
@@ -246,7 +246,7 @@ export default function StartingPackagePage() {
             Is This For You?
           </span>
           <h2 className="font-display text-[clamp(28px,3.5vw,42px)] leading-[1.05] text-white mb-8">
-            THE STARTING PACKAGE IS PERFECT IF&hellip;
+            THE STARTER PACKAGE IS PERFECT IF&hellip;
           </h2>
           <ul className="list-none p-0 m-0 text-left max-w-[620px] mx-auto mb-10">
             {FOR_YOU.map((item) => (
@@ -313,7 +313,7 @@ export default function StartingPackagePage() {
           <p className="font-body text-[17px] text-white/70 leading-relaxed mb-8">
             2 private sessions, 4 live group Zoom classes, one price: {PRICE}.
           </p>
-          <CheckoutButton label={"Get The Starting Package \u2192"} />
+          <CheckoutButton label={"Get The Starter Package \u2192"} />
         </div>
       </section>
     </main>

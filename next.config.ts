@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
       // Academy VIP tier retired from the menu (2026-10-30). Temporary so it can return.
       { source: "/vip", destination: "/academy-menu", permanent: false },
       { source: "/starter-bundle-downsell", destination: "/starter-bundle", permanent: false },
+      { source: "/starting-package", destination: "/starter-package", permanent: true },
       // Pre-migration slugs → calik9.com canonical slugs
       { source: "/about", destination: "/about-us", permanent: true },
       { source: "/contact", destination: "/contact-us", permanent: true },
