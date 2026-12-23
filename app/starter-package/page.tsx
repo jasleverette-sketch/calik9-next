@@ -5,7 +5,6 @@ import StarsRow from "@/components/StarsRow";
 import PackageHeading from "@/components/PackageHeading";
 import PackageList from "@/components/PackageList";
 import PriceBlock from "@/components/PriceBlock";
-import CelebMiniGrid from "@/components/CelebMiniGrid";
 import CelebGrid from "@/components/CelebGrid";
 import FormEmbed from "@/components/FormEmbed";
 import MeetJas from "@/components/MeetJas";
@@ -23,13 +22,6 @@ export const metadata: Metadata = {
 
 const PRICE = "$497";
 const LOCATIONS = ["San Jose, CA", "North Hollywood, CA", "Brooklyn, NY", "Miami, FL"];
-
-const MINI_CELEBS = [
-  { name: "Kevin Hart", image: "/images/celebs/kevin-hart.png" },
-  { name: "Kendrick Lamar", image: "/images/celebs/kendrick-lamar.jpeg" },
-  { name: "Demi Moore", image: "/images/celebs/demi-moore.png" },
-  { name: "Jason Derulo", image: "/images/celebs/jason-derulo.png" },
-];
 
 const CDN = "https://assets.cdn.filesafe.space/9RVPGbjB6dCgPVsRbKEE/media";
 
@@ -227,7 +219,6 @@ export default function StarterPackagePage() {
           </div>
         </div>
 
-        <CelebMiniGrid celebs={MINI_CELEBS} />
       </ServiceHero>
 
       {/* ── How it works ── */}
