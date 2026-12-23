@@ -10,6 +10,7 @@ import CelebGrid from "@/components/CelebGrid";
 import MeetJas from "@/components/MeetJas";
 import { BeforeAfterVideos, GoogleReviewCard, SectionHead } from "@/components/ProofSections";
 import { GOOGLE_REVIEWS } from "@/lib/google-reviews";
+import { posterFor } from "@/lib/video-poster";
 
 // MOCK-UP (Dec 23, 2026): the checkout form isn't wired yet. When the GHL
 // form arrives, replace <CheckoutPlaceholder /> with <FormEmbed formId=… />.
@@ -28,6 +29,30 @@ const MINI_CELEBS = [
   { name: "Kendrick Lamar", image: "/images/celebs/kendrick-lamar.jpeg" },
   { name: "Demi Moore", image: "/images/celebs/demi-moore.png" },
   { name: "Jason Derulo", image: "/images/celebs/jason-derulo.png" },
+];
+
+const CDN = "https://assets.cdn.filesafe.space/9RVPGbjB6dCgPVsRbKEE/media";
+
+// Real client videos already used on /academy, /free-masterclass and the eval pages.
+const CLIENT_VIDEOS = [
+  { name: "Manuel & Riyo", src: `${CDN}/6a96e0b528f06327141e25a1.mp4` },
+  { name: "Michelle & Yolo", src: `${CDN}/6a96e0d728f06327141e28b7.mp4` },
+  { name: "Sam & Jax", label: "Reactive \u2192 Calm", src: `${CDN}/6a985a23a1f3f48f4b9d915b.mp4` },
+  { name: "Jen & Prince", label: "No Control \u2192 Reliable Obedience", src: `${CDN}/6a96deb8389c8c461406b4ad.mp4` },
+  { name: "Rachel & Zara", label: "Poor Recall \u2192 Off-Leash Reliability", src: `${CDN}/6a96ded3389c8c461406b7da.mp4` },
+  { name: "Kristen", src: `${CDN}/6a96dee5c7069f4fc79a363b.mp4` },
+  { name: "Courtney", src: `${CDN}/6a96df0cfac7854efe093ca3.mp4` },
+  { name: "VIP Client, Miami", src: `${CDN}/6a96df1efac7854efe093e8f.mp4` },
+];
+
+// YouTube testimonials from /testimonials.
+const YOUTUBE_TESTIMONIALS = [
+  { id: "HJ6Jh9DHAwI", title: "Steph Curry" },
+  { id: "CMp3MQXgifo", title: "Working With Kevin Hart" },
+  { id: "HLFXLmNS-0c", title: "Mylene" },
+  { id: "J6HDoPJZUpg", title: "Dee and Her Frenchie" },
+  { id: "_bkEiPII-X4", title: "Chelsea" },
+  { id: "hxP9Y7SWZyo", title: "Miriam" },
 ];
 
 const STEPS = [
@@ -262,6 +287,67 @@ export default function StarterPackagePage() {
 
       {/* ── Real dogs, real results ── */}
       <BeforeAfterVideos cta={<CheckoutButton />} />
+
+      {/* ── Client video testimonials ── */}
+      <section className="py-20 max-md:py-12 bg-white border-t border-border">
+        <div className="max-w-[1100px] mx-auto px-10 max-md:px-6 max-[480px]:px-4">
+          <SectionHead
+            eyebrow="Client Stories"
+            title="HEAR IT FROM OUR CLIENTS"
+            sub="Real owners and real dogs, in their own words."
+          />
+          <div className="grid grid-cols-4 gap-5 max-lg:grid-cols-2 max-sm:grid-cols-1">
+            {CLIENT_VIDEOS.map((v) => (
+              <div key={v.src}>
+                <video
+                  poster={posterFor(v.src)}
+                  className="w-full aspect-video rounded-xl bg-black shadow-md"
+                  controls
+                  playsInline
+                  preload="none"
+                >
+                  <source src={v.src} type="video/mp4" />
+                </video>
+                {v.label && (
+                  <div className="font-ui text-[12px] font-bold tracking-[1.5px] uppercase text-blue-500 mt-3">{v.label}</div>
+                )}
+                <div className={`font-ui text-sm font-bold tracking-[1px] uppercase text-ink ${v.label ? "mt-1" : "mt-3"}`}>{v.name}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 max-md:py-12 bg-blue-700">
+        <div className="max-w-[1100px] mx-auto px-10 max-md:px-6 max-[480px]:px-4">
+          <p className="font-ui text-[15px] font-semibold tracking-[4px] uppercase text-blue-400 text-center mb-3">
+            More Client Stories
+          </p>
+          <h2 className="font-display text-[clamp(30px,4vw,46px)] leading-[0.95] text-white text-center mb-10">
+            FROM STEPH CURRY TO EVERYDAY FAMILIES
+          </h2>
+          <div className="grid grid-cols-3 max-lg:grid-cols-2 max-sm:grid-cols-1 gap-5 mb-10">
+            {YOUTUBE_TESTIMONIALS.map((v) => (
+              <div key={v.id} className="flex flex-col gap-2.5">
+                <div className="relative pb-[56.25%] h-0 overflow-hidden rounded-lg bg-black/40">
+                  <iframe
+                    src={`https://www.youtube.com/embed/${v.id}`}
+                    title={`${v.title} testimonial`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full border-none"
+                  />
+                </div>
+                <p className="font-ui text-[15px] font-semibold tracking-wide uppercase text-white/85 px-0.5">{v.title}</p>
+              </div>
+            ))}
+          </div>
+          <div className="text-center">
+            <CheckoutButton />
+          </div>
+        </div>
+      </section>
 
       {/* ── Google reviews ── */}
       <section className="py-16 max-md:py-10 bg-cream">
