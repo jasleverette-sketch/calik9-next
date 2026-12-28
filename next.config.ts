@@ -1,6 +1,35 @@
 import type { NextConfig } from "next";
 
+// A client's private Elite page: kept out of search engines, shared caches and
+// referrer headers, and only our own scripts may run on it.
+const PRIVATE_HEADERS = [
+  { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet" },
+  { key: "Referrer-Policy", value: "no-referrer" },
+  { key: "Cache-Control", value: "private, no-store, max-age=0" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+];
+const dev = process.env.NODE_ENV === "development";
+const PRIVATE_CSP = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  `connect-src 'self'${dev ? " ws:" : ""}`,
+  "frame-src 'none'",
+  "frame-ancestors 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join("; ");
+
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      { source: "/my-elite/:path*", headers: [...PRIVATE_HEADERS, { key: "Content-Security-Policy", value: PRIVATE_CSP }] },
+      { source: "/api/elite/:path*", headers: PRIVATE_HEADERS },
+    ];
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "cdn.shopify.com" },

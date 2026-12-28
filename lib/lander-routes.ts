@@ -70,3 +70,10 @@ const NO_MOBILE_HEADER_ROUTES = new Set([
 export function isNoMobileHeaderPath(pathname: string): boolean {
   return NO_MOBILE_HEADER_ROUTES.has(pathname);
 }
+
+// Clients' private Elite booking pages. No site header or footer, no ad pixels,
+// no chat widget and no visit tracking, because the link itself is the key.
+// next.config.ts sets matching headers that block outside scripts.
+export function isPrivatePath(pathname: string): boolean {
+  return /^\/my-elite(?:\/|$)/.test(pathname);
+}
