@@ -63,21 +63,25 @@ export const TYPES: Record<SessionType, TypeConfig> = {
   semi: {
     name: "Semi-Private Session", total: 6, inPackage: true, video: false, locked: true, inPerson: true,
     calendars: {
-      "san-jose": [{ id: "t7PFnBYJlOLxdYDLPgvL", label: "Hamzah" }],
+      "san-jose": [
+        { id: "t7PFnBYJlOLxdYDLPgvL", label: "Hamzah" },
+        // Troy: Saturdays 10 AM to 5 PM, so the last start is 4 PM.
+        { id: "gUKbTBiEEmJgX3r84GCA", slot: (day, hour) => (day === "Sat" && hour >= 10 && hour < 17 ? "Troy" : null) },
+      ],
       "san-leandro": [{ id: "RK6iBh9re6iLz2ivYixf", label: "Hamzah" }],
       "los-angeles": [{ id: "odcdJQPJUYwMOVgwuPqI" }],
     },
-    // Troy, New York, Miami
-    alsoCount: ["gUKbTBiEEmJgX3r84GCA", "2MqlIYe7qcB4N6kQ1m48", "sLdFkAztqZbsCKN2ldYh"],
+    // New York, Miami
+    alsoCount: ["2MqlIYe7qcB4N6kQ1m48", "sLdFkAztqZbsCKN2ldYh"],
   },
   group: {
     name: "Group Class", total: 8, inPackage: true, video: false, locked: true, inPerson: true,
     // 9 AM is the Advanced class everywhere: clients join it only once a trainer
     // promotes them, so it is not offered here.
     calendars: {
-      // Sundays moved to San Leandro (Dec 2026).
+      // San Jose is Saturdays only; Sundays are all in San Leandro.
       "san-jose": [{ id: "SyYdPgMzMMKcEvO1FQXx", slot: (day, hour) => (day === "Sat" && hour === 11 ? "Beginner" : null) }],
-      "san-leandro": [{ id: "bMCvJDWvrfis0IVbGngg", slot: (_day, hour) => (hour === 9 ? null : "Beginner") }],
+      "san-leandro": [{ id: "bMCvJDWvrfis0IVbGngg", slot: (day, hour) => (day === "Sun" && hour === 11 ? "Beginner" : null) }],
       "los-angeles": [{ id: "NRLo7QR3kejmfhhXsOAy", slot: (day, hour) => (day === "Sat" && hour === 10 ? "Beginner" : null) }],
     },
     alsoCount: ["B1VWp5oGXmlGVaMqFlNN", "ybkTazGWxepyoHgb698z"], // New York, Miami

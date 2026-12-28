@@ -23,7 +23,7 @@ function open(calendarId: string, day: string, hour: number): boolean {
     case cal("beginner"): return day === "Wed" && hour === 18;
     case cal("intermediate"): return day === "Tue" && hour === 18;
     case cal("group", "san-jose"): return (day === "Sat" || day === "Sun") && (hour === 9 || hour === 11);
-    case cal("group", "san-leandro"): return day === "Sun" && hour === 9;
+    case cal("group", "san-leandro"): return day === "Sun" && (hour === 9 || hour === 11);
     case cal("group", "los-angeles"): return day === "Sat" && (hour === 9 || hour === 10);
     default: return !["Fri", "Sun"].includes(day) && [10, 12, 13, 15, 16].includes(hour);
   }
