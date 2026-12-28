@@ -282,7 +282,7 @@ export default function Portal({ token, initial }: { token: string; initial: Por
           <Card>
             <fieldset className="mb-6">
               <legend className="font-ui text-lg font-bold text-ink mb-2.5">{state.location ? "Your training location" : "Where will you train?"}</legend>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-3 max-md:grid-cols-1 gap-3">
                 {(Object.keys(LOCATIONS) as LocationId[]).map((l) => {
                   const on = state.location === l;
                   return (

@@ -2,12 +2,13 @@
 // Change calendars, counts, or rules here; the page and API follow.
 
 export type SessionType = "kickstart" | "onboarding" | "beginner" | "private" | "semi" | "group" | "intermediate";
-export type LocationId = "san-jose" | "los-angeles";
+export type LocationId = "san-jose" | "san-leandro" | "los-angeles";
 
 export const TIMEZONE = "America/Los_Angeles";
 
 export const LOCATIONS: Record<LocationId, { name: string; area: string }> = {
-  "san-jose": { name: "San Jose", area: "Bay Area" },
+  "san-jose": { name: "San Jose", area: "South Bay" },
+  "san-leandro": { name: "San Leandro", area: "East Bay" },
   "los-angeles": { name: "Los Angeles", area: "North Hollywood" },
 };
 
@@ -52,33 +53,32 @@ export const TYPES: Record<SessionType, TypeConfig> = {
   private: {
     name: "Private Session", total: 2, inPackage: true, video: false, locked: true, inPerson: true,
     calendars: {
-      "san-jose": [{ id: "RtMm65TckjvzrclgBsV0", label: "Hamzah" }],
-      "los-angeles": [{ id: "hORPpvAYHWr6rVyICmga", label: "Devin" }],
+      "san-jose": [{ id: "RtMm65TckjvzrclgBsV0", label: "Hamzah" }, { id: "MuhzHNhenSRWVGJ8Vsip", label: "Jen" }],
+      "san-leandro": [{ id: "DgZ6gelRbjTR9KlS1ryJ", label: "Hamzah" }],
+      "los-angeles": [{ id: "hORPpvAYHWr6rVyICmga", label: "Devin" }, { id: "I5LZhK0mCIBlQZWZDwHC", label: "Candace" }],
     },
-    // Jen, Candace, Troy, Damola, Jason (Miami), copy of Hamzah
-    alsoCount: ["MuhzHNhenSRWVGJ8Vsip", "I5LZhK0mCIBlQZWZDwHC", "Ozm1gJXKBGp1ab2mOLGv", "2WxobVluYCb3dGoMMwgQ", "78EqJYEHCYkLydeCwTYE", "DgZ6gelRbjTR9KlS1ryJ"],
+    // Troy, Damola, Jason (Miami)
+    alsoCount: ["Ozm1gJXKBGp1ab2mOLGv", "2WxobVluYCb3dGoMMwgQ", "78EqJYEHCYkLydeCwTYE"],
   },
   semi: {
     name: "Semi-Private Session", total: 6, inPackage: true, video: false, locked: true, inPerson: true,
     calendars: {
       "san-jose": [{ id: "t7PFnBYJlOLxdYDLPgvL", label: "Hamzah" }],
+      "san-leandro": [{ id: "RK6iBh9re6iLz2ivYixf", label: "Hamzah" }],
       "los-angeles": [{ id: "odcdJQPJUYwMOVgwuPqI" }],
     },
-    // Troy, Hamza (second calendar), New York, Miami
-    alsoCount: ["gUKbTBiEEmJgX3r84GCA", "RK6iBh9re6iLz2ivYixf", "2MqlIYe7qcB4N6kQ1m48", "sLdFkAztqZbsCKN2ldYh"],
+    // Troy, New York, Miami
+    alsoCount: ["gUKbTBiEEmJgX3r84GCA", "2MqlIYe7qcB4N6kQ1m48", "sLdFkAztqZbsCKN2ldYh"],
   },
   group: {
     name: "Group Class", total: 8, inPackage: true, video: false, locked: true, inPerson: true,
+    // 9 AM is the Advanced class everywhere: clients join it only once a trainer
+    // promotes them, so it is not offered here.
     calendars: {
-      // Saturday 9 AM is the Advanced class, so it is not offered here.
-      "san-jose": [{
-        id: "SyYdPgMzMMKcEvO1FQXx",
-        slot: (day, hour) => (day === "Sat" ? (hour === 9 ? null : "Beginner / Intermediate") : ""),
-      }],
-      "los-angeles": [{
-        id: "NRLo7QR3kejmfhhXsOAy",
-        slot: (day, hour) => (day === "Sat" ? (hour === 9 ? "Intermediate / Advanced" : "Beginner") : ""),
-      }],
+      // Sundays moved to San Leandro (Dec 2026).
+      "san-jose": [{ id: "SyYdPgMzMMKcEvO1FQXx", slot: (day, hour) => (day === "Sat" && hour === 11 ? "Beginner" : null) }],
+      "san-leandro": [{ id: "bMCvJDWvrfis0IVbGngg", slot: (_day, hour) => (hour === 9 ? null : "Beginner") }],
+      "los-angeles": [{ id: "NRLo7QR3kejmfhhXsOAy", slot: (day, hour) => (day === "Sat" && hour === 10 ? "Beginner" : null) }],
     },
     alsoCount: ["B1VWp5oGXmlGVaMqFlNN", "ybkTazGWxepyoHgb698z"], // New York, Miami
   },
