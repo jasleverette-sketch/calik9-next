@@ -31,7 +31,7 @@ GoHighLevel (GHL) holds everything: bookings are GHL appointments, so there is n
 - Unlock someone early: add the tag `elite-inperson-unlocked`.
 - Switch a link off: remove the tag `elite-portal`.
 
-## Local testing
+## Sample pages
 
-`npm run dev`, then /my-elite/demo-new, /my-elite/demo-class (class on now) or /my-elite/demo-unlocked.
-Sample clients never touch GHL and don't exist in production.
+/my-elite/demo-new, /my-elite/demo-class (Join button showing) and /my-elite/demo-unlocked work locally and on calik9.com.
+They never touch GHL. A visitor's changes stay in their own browser for an hour.

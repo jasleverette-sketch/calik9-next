@@ -26,7 +26,7 @@ export default async function MyElitePage({ params }: { params: Promise<{ token:
   const { token } = await params;
   let state;
   try {
-    const portal = openPortal(token);
+    const portal = await openPortal(token);
     state = portal && (await getState(portal));
   } catch (e) {
     console.error("elite-portal page", e instanceof Error ? e.message : e);

@@ -1,16 +1,41 @@
-import { TAGS, TYPES, type LocationId } from "./config";
+import { isLocation, TAGS, TYPES, type LocationId } from "./config";
 import { HOUR, type Appointment, type Backend, type Client } from "./backend";
 import { pacific } from "./time";
 
-// Sample clients for local testing at /my-elite/demo-new, /my-elite/demo-class
-// and /my-elite/demo-unlocked. Never talks to GHL. Off in production builds.
+// Public sample clients for showing the page: /my-elite/demo-new, demo-class and
+// demo-unlocked. Nothing here talks to GHL. What a visitor changes is kept in
+// their own browser cookie for an hour, so visitors never see each other's.
 
 type Store = { client: Client; appointments: Appointment[]; n: number };
-const g = globalThis as unknown as { __eliteDemo?: Map<string, Store> };
-const stores: Map<string, Store> = (g.__eliteDemo ??= new Map());
 const DAY = 24 * HOUR;
+const DEMO_URL = "https://zoom.us/";
+const STATUSES = ["confirmed", "showed"];
 
-export const demoEnabled = () => process.env.NODE_ENV !== "production";
+export const isDemo = (token: string) => ["demo-new", "demo-class", "demo-unlocked"].includes(token);
+export const demoCookie = (token: string) => `elite-${token}`;
+
+function save(s: Store): string {
+  return JSON.stringify([
+    s.n, s.client.location, s.client.tags.includes(TAGS.unlocked) ? 1 : 0,
+    s.appointments.filter((a) => a.status !== "cancelled").map((a) => [Number(a.id.slice(4)), a.calendarId, a.start / 60_000, STATUSES.indexOf(a.status)]),
+  ]);
+}
+
+function restore(text: string | undefined, now: number): Store | null {
+  try {
+    const [n, location, unlocked, rows] = JSON.parse(text || "") as [number, unknown, number, [number, string, number, number][]];
+    if (!Number.isSafeInteger(n) || rows.length > 60) return null;
+    return {
+      n,
+      client: { firstName: "Jordan", tags: unlocked ? [TAGS.access, TAGS.unlocked] : [TAGS.access], location: isLocation(location) ? location : null, enrolledAt: now - 60 * DAY },
+      appointments: rows.map(([id, calendarId, minute, status]) => ({
+        id: `demo${Number(id)}`, calendarId: String(calendarId), start: Number(minute) * 60_000, end: Number(minute) * 60_000 + HOUR, status: STATUSES[status] || "confirmed", address: DEMO_URL,
+      })),
+    };
+  } catch {
+    return null;
+  }
+}
 
 function open(calendarId: string, day: string, hour: number): boolean {
   const cal = (t: keyof typeof TYPES, l?: LocationId) => {
@@ -34,26 +59,26 @@ function seed(kind: string): Store {
   const hour = Math.floor(now / HOUR) * HOUR;
   const s: Store = { client: { firstName: "Jordan", tags: [TAGS.access], location: null, enrolledAt: now - 60 * DAY }, appointments: [], n: 0 };
   const add = (type: "kickstart" | "onboarding" | "beginner", start: number, status = "confirmed") =>
-    s.appointments.push({ id: `demo${++s.n}`, calendarId: (TYPES[type].calendars as { id: string }[])[0].id, start, end: start + HOUR, status, address: "https://example.com/zoom" });
+    s.appointments.push({ id: `demo${++s.n}`, calendarId: (TYPES[type].calendars as { id: string }[])[0].id, start, end: start + HOUR, status, address: DEMO_URL });
   if (kind !== "demo-new") {
     s.client.location = "san-jose";
     add("kickstart", hour - 33 * DAY);
     add("onboarding", hour - 30 * DAY);
     for (const d of [28, 21, 14]) add("beginner", hour - d * DAY, "showed");
-    if (kind === "demo-class") add("beginner", hour); // class is on right now
+    if (kind === "demo-class") add("beginner", now - hour > 40 * 60_000 ? hour + HOUR : hour); // the Join button is showing
     else add("beginner", hour - 7 * DAY, "showed");
   }
   return s;
 }
 
-export function demoBackend(token: string): Backend | null {
-  if (!demoEnabled() || !["demo-new", "demo-class", "demo-unlocked"].includes(token)) return null;
-  if (!stores.has(token)) stores.set(token, seed(token));
-  const s = stores.get(token)!;
+export function demoBackend(token: string, saved?: string): (Backend & { save(): string }) | null {
+  if (!isDemo(token)) return null;
+  const s = restore(saved, Date.now()) || seed(token);
   const edit = (id: string, change: Partial<Appointment>) => {
     s.appointments = s.appointments.map((a) => (a.id === id ? { ...a, ...change } : a));
   };
   return {
+    save: () => save(s),
     client: async () => ({ ...s.client, tags: [...s.client.tags] }),
     appointments: async () => [...s.appointments],
     async freeSlots(calendarId, from, to) {
@@ -66,7 +91,7 @@ export function demoBackend(token: string): Backend | null {
       return out;
     },
     async book(calendarId, start) {
-      const a = { id: `demo${++s.n}`, calendarId, start, end: start + HOUR, status: "confirmed", address: "https://example.com/zoom" };
+      const a = { id: `demo${++s.n}`, calendarId, start, end: start + HOUR, status: "confirmed", address: DEMO_URL };
       s.appointments = [...s.appointments, a];
       return a;
     },

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { openPortal } from "@/lib/elite/open";
+import { keepDemo, openPortal } from "@/lib/elite/open";
 import { act, getState, monthSlots, PortalError, type Action } from "@/lib/elite/portal";
 
 export const runtime = "nodejs";
@@ -23,7 +23,7 @@ async function handle(run: () => Promise<unknown>) {
 
 /** ?type=beginner&month=2027-01 → open times. Without them → the client's current state. */
 export async function GET(req: Request, { params }: Ctx) {
-  const b = openPortal((await params).token);
+  const b = await openPortal((await params).token);
   const q = new URL(req.url).searchParams;
   return handle(async () => {
     if (!b) return null;
@@ -34,7 +34,12 @@ export async function GET(req: Request, { params }: Ctx) {
 }
 
 export async function POST(req: Request, { params }: Ctx) {
-  const b = openPortal((await params).token);
+  const { token } = await params;
+  const b = await openPortal(token);
   const body = (await req.json().catch(() => null)) as Action | null;
-  return handle(async () => (b && body && typeof body === "object" ? act(b, body) : null));
+  return handle(async () => {
+    const result = b && body && typeof body === "object" ? await act(b, body) : null;
+    await keepDemo(token, b);
+    return result;
+  });
 }

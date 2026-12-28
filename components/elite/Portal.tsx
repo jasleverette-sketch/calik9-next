@@ -79,6 +79,25 @@ function SaveCard() {
   );
 }
 
+const DEMOS = [["demo-new", "Just bought"], ["demo-class", "Zoom starting"], ["demo-unlocked", "In-person open"]];
+
+/** Shown only on the public sample pages. */
+function DemoBar({ token }: { token: string }) {
+  if (!DEMOS.some(([t]) => t === token)) return null;
+  return (
+    <div className="bg-blue-500 text-white">
+      <div className="max-w-[940px] mx-auto px-6 max-[480px]:px-4 py-3 flex items-center justify-between gap-x-6 gap-y-2 flex-wrap">
+        <p className="font-ui text-[16px] font-bold">Sample client. Nothing here books a real session.</p>
+        <nav aria-label="Sample stages" className="flex gap-1.5">
+          {DEMOS.map(([t, label]) => (
+            <a key={t} href={`/my-elite/${t}`} aria-current={t === token ? "page" : undefined} className={`font-ui text-[15px] font-bold rounded px-2.5 py-1.5 ${t === token ? "bg-white text-blue-500" : "hover:bg-white/15"}`}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    </div>
+  );
+}
+
 export default function Portal({ token, initial }: { token: string; initial: PortalState }) {
   const [state, setState] = useState(initial);
   const [notice, setNotice] = useState<{ text: string; bad?: boolean } | null>(null);
@@ -187,6 +206,7 @@ export default function Portal({ token, initial }: { token: string; initial: Por
 
   return (
     <div className="bg-cream min-h-screen">
+      <DemoBar token={token} />
       <header className="bg-ink text-white">
         <div className="max-w-[940px] mx-auto px-6 max-[480px]:px-4 pt-7 pb-12">
           <span className="inline-block bg-white rounded px-3 py-2 mb-9"><Image src="/images/logo.webp" alt="Cali K9" width={350} height={54} className="h-6 w-auto" priority /></span>
