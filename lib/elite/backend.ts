@@ -129,7 +129,12 @@ export function ghlBackend(contactId: string): Backend {
       await call("PUT", `/calendars/events/appointments/${id}`, { calendarId, startTime: new Date(start).toISOString() });
     },
     async setStatus(id, status) {
-      await call("PUT", `/calendars/events/appointments/${id}`, { appointmentStatus: status });
+      await call("PUT", `/calendars/events/appointments/${id}`, {
+        appointmentStatus: status,
+        // Checking in must not start automations: two Challenge workflows react to
+        // "Showed" on any calendar with a "100 points added!" notification.
+        ...(status === "showed" ? { toNotify: false } : {}),
+      });
     },
     async setLocation(location) {
       await setFields(contactId, { [FIELDS.location]: location });
