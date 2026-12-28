@@ -20,7 +20,10 @@ export type PortalState = {
   firstName: string;
   location: LocationId | null;
   canChangeLocation: boolean;
+  /** Private, semi-private and intermediate Zooms are open. */
   unlocked: boolean;
+  /** Group classes are open. */
+  groupsUnlocked: boolean;
   bookings: Booking[];
   counts: Record<SessionType, { done: number; upcoming: number; left: number; total: number }>;
 };
@@ -77,11 +80,14 @@ export function buildState(client: Client, appointments: Appointment[], now: num
     const upcoming = mine.filter((b) => b.state === "upcoming").length;
     counts[type] = { done, upcoming, total, left: Math.max(0, total - done - upcoming) };
   }
+  const unlocked = client.tags.includes(TAGS.unlocked) || counts.beginner.done >= TYPES.beginner.total;
+  const sessionsDone = (["private", "semi"] as const).every((t) => counts[t].done >= TYPES[t].total);
   return {
     firstName: client.firstName,
     location: client.location,
     canChangeLocation: !bookings.some((b) => TYPES[b.type].inPerson && b.state === "upcoming"),
-    unlocked: client.tags.includes(TAGS.unlocked) || counts.beginner.done >= TYPES.beginner.total,
+    unlocked,
+    groupsUnlocked: client.tags.includes(TAGS.groupsUnlocked) || (unlocked && sessionsDone),
     bookings,
     counts,
   };
@@ -178,7 +184,8 @@ export async function act(b: Backend, body: Action, now = Date.now()): Promise<A
     case "book": {
       const { type } = body;
       if (!isType(type) || !Array.isArray(body.slots) || !body.slots.length) throw new PortalError("Please pick a time.");
-      if (TYPES[type].locked && !state.unlocked) throw new PortalError("This opens after you attend all 4 beginner Zooms.");
+      if (TYPES[type].needs === "zooms" && !state.unlocked) throw new PortalError("This opens after you attend all 4 beginner Zooms.");
+      if (TYPES[type].needs === "sessions" && !state.groupsUnlocked) throw new PortalError("Group classes open after you finish your private and semi-private sessions.");
       if (body.slots.length > state.counts[type].left) throw new PortalError("That's more sessions than you have left.");
       const wants = body.slots.map((s) => readSlot(s, now)).sort((x, y) => x.start - y.start);
       if (wants.some((w, i) => i > 0 && w.start - wants[i - 1].start < HOUR)) throw new PortalError("Two of those times overlap.");

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import {
-  CHANGE_NOTICE_HOURS, JOIN_OPENS_MINUTES, LOCATIONS, ONLINE_TRAINING_URL, TYPES,
+  CHANGE_NOTICE_HOURS, HELP_EMAIL, JOIN_OPENS_MINUTES, LOCATIONS, ONLINE_TRAINING_URL, TYPES,
   type LocationId, type SessionType,
 } from "@/lib/elite/config";
 import type { ActionResult, Booking, PortalState } from "@/lib/elite/portal";
@@ -26,6 +26,10 @@ function Section({ step, title, intro, children }: { step: string; title: string
       {children}
     </section>
   );
+}
+
+function HelpEmail({ children = HELP_EMAIL, className = "underline text-blue-500" }: { children?: ReactNode; className?: string }) {
+  return <a href={`mailto:${HELP_EMAIL}`} className={className}>{children}</a>;
 }
 
 /** One mark per package session: solid when finished, outlined when booked. */
@@ -79,7 +83,7 @@ function SaveCard() {
   );
 }
 
-const DEMOS = [["demo-new", "Just bought"], ["demo-class", "Zoom starting"], ["demo-unlocked", "In-person open"]];
+const DEMOS = [["demo-new", "Just bought"], ["demo-class", "Zoom starting"], ["demo-unlocked", "In-person open"], ["demo-groups", "Groups open"]];
 
 /** Shown only on the public sample pages. */
 function DemoBar({ token }: { token: string }) {
@@ -88,7 +92,7 @@ function DemoBar({ token }: { token: string }) {
     <div className="bg-blue-500 text-white">
       <div className="max-w-[940px] mx-auto px-6 max-[480px]:px-4 py-3 flex items-center justify-between gap-x-6 gap-y-2 flex-wrap">
         <p className="font-ui text-[16px] font-bold">Sample client. Nothing here books a real session.</p>
-        <nav aria-label="Sample stages" className="flex gap-1.5">
+        <nav aria-label="Sample stages" className="flex flex-wrap gap-1.5">
           {DEMOS.map(([t, label]) => (
             <a key={t} href={`/my-elite/${t}`} aria-current={t === token ? "page" : undefined} className={`font-ui text-[15px] font-bold rounded px-2.5 py-1.5 ${t === token ? "bg-white text-blue-500" : "hover:bg-white/15"}`}>{label}</a>
           ))}
@@ -163,7 +167,15 @@ export default function Portal({ token, initial }: { token: string; initial: Por
   const next = upcoming[0];
   const canJoin = (b: Booking) => now !== null && TYPES[b.type].video && now >= b.start - JOIN_OPENS_MINUTES * MIN && now <= b.end;
   const b4 = state.counts.beginner;
-  const lockNote = `First attend all 4 beginner Zooms. You've done ${Math.min(b4.done, 4)} of 4.`;
+  const zoomNote = `First attend all 4 beginner Zooms. You've done ${Math.min(b4.done, 4)} of 4.`;
+  const sessionsDone = (["private", "semi"] as const).reduce((n, t) => n + Math.min(state.counts[t].done, state.counts[t].total), 0);
+  const lockNote = (type: SessionType) => {
+    const { needs } = TYPES[type];
+    if (needs === "sessions" && !state.groupsUnlocked) {
+      return state.unlocked ? `First finish your 2 private and 6 semi-private sessions. You've done ${sessionsDone} of 8.` : zoomNote;
+    }
+    return needs === "zooms" && !state.unlocked ? zoomNote : undefined;
+  };
 
   const JoinButton = ({ b }: { b: Booking }) => (
     <button type="button" disabled={sending} onClick={() => join(b)} className="btn btn-gold disabled:opacity-50">Join class</button>
@@ -173,7 +185,6 @@ export default function Portal({ token, initial }: { token: string; initial: Por
   const booker = (type: SessionType, heading?: string) => {
     const c = state.counts[type];
     const mine = upcoming.filter((b) => b.type === type);
-    const locked = TYPES[type].locked && !state.unlocked;
     return (
       <div key={type}>
         {heading && <h3 className="font-display text-[27px] leading-none text-ink mb-3">{heading}</h3>}
@@ -195,7 +206,7 @@ export default function Portal({ token, initial }: { token: string; initial: Por
             type={type}
             max={c.left}
             quickPick={type === "beginner" || type === "intermediate"}
-            lockedNote={locked ? lockNote : undefined}
+            lockedNote={lockNote(type)}
             submitLabel={(n) => (n > 1 ? `Book these ${n} sessions` : `Book ${TYPES[type].name}`)}
             onSubmit={book(type)}
           />
@@ -236,7 +247,6 @@ export default function Portal({ token, initial }: { token: string; initial: Por
                           <div className="font-ui text-[20px] font-bold text-ink leading-tight">{fmtDay(b.start)}, {fmtTime(b.start)} PT</div>
                           <div className="font-body text-[16px] text-[#4b4f58]">
                             {TYPES[b.type].name}{b.label && `, ${b.label}`}
-                            {b.type === "onboarding" && ". We'll call your phone."}
                           </div>
                         </div>
                         <div className="flex items-center gap-4">
@@ -248,7 +258,7 @@ export default function Portal({ token, initial }: { token: string; initial: Por
                             </>
                           )}
                           {!b.canChange && TYPES[b.type].inPerson && (
-                            <Link href="/contact-us" className="font-body text-[15px] text-gray-muted underline">Less than {CHANGE_NOTICE_HOURS} hours away. Contact us to change</Link>
+                            <span className="font-body text-[15px] text-gray-muted">Less than {CHANGE_NOTICE_HOURS} hours away. To change it, email <HelpEmail /></span>
                           )}
                         </div>
                       </div>
@@ -276,7 +286,7 @@ export default function Portal({ token, initial }: { token: string; initial: Por
                 })}
                 {missed.map((b) => (
                   <li key={b.id} className="py-4 first:pt-0 last:pb-0 font-body text-[16px] text-[#4b4f58]">
-                    <strong className="text-ink">{TYPES[b.type].name}, {fmtDay(b.start)}: not marked as attended.</strong> Pick a new date below. Were you there? <Link href="/contact-us" className="underline">Let us know</Link> and we&rsquo;ll fix it.
+                    <strong className="text-ink">{TYPES[b.type].name}, {fmtDay(b.start)}: not marked as attended.</strong> Pick a new date below. Were you there? <HelpEmail>Let us know</HelpEmail> and we&rsquo;ll fix it.
                   </li>
                 ))}
               </ul>
@@ -287,18 +297,15 @@ export default function Portal({ token, initial }: { token: string; initial: Por
           </section>
         )}
 
-        <Section step="1." title="KICKSTART AND ONBOARDING" intro="On the Kickstart Call you'll learn how the program works. On the onboarding call, Madison checks that your sessions are set up and answers your questions.">
-          <div className="grid grid-cols-2 max-md:grid-cols-1 gap-5 items-start">
-            <Card>{booker("kickstart", "Kickstart Call")}</Card>
-            <Card>{booker("onboarding", "Onboarding Call")}</Card>
-          </div>
+        <Section step="1." title="KICKSTART CALL" intro="Start here. This Saturday Zoom shows you how the program works and what to expect.">
+          <Card>{booker("kickstart")}</Card>
         </Section>
 
         <Section step="2." title="BEGINNER ZOOMS" intro="4 live classes with a Cali K9 trainer. Finish all 4 to open your in-person training.">
           <Card>{booker("beginner")}</Card>
         </Section>
 
-        <Section step="3." title="IN-PERSON TRAINING" intro={`2 private sessions, 6 semi-private sessions, and 8 group classes. Changes need ${CHANGE_NOTICE_HOURS} hours notice.`}>
+        <Section step="3." title="IN-PERSON TRAINING" intro={`Start with your 2 private and 6 semi-private sessions. Once those are done, your 8 group classes open. Changes need ${CHANGE_NOTICE_HOURS} hours notice.`}>
           <Card>
             <fieldset className="mb-6">
               <legend className="font-ui text-lg font-bold text-ink mb-2.5">{state.location ? "Your training location" : "Where will you train?"}</legend>
@@ -349,7 +356,7 @@ export default function Portal({ token, initial }: { token: string; initial: Por
         </section>
 
         <p className="font-body text-[16px] text-[#4b4f58] text-center pb-16">
-          Need help? <Link href="/contact-us" className="underline text-blue-500">Contact the team</Link>. See our <Link href="/company-policies" className="underline text-blue-500">scheduling policies</Link>.
+          Questions about scheduling? Email <HelpEmail />. See our <Link href="/company-policies" className="underline text-blue-500">scheduling policies</Link>.
         </p>
       </div>
 

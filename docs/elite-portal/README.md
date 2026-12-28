@@ -18,8 +18,9 @@ GoHighLevel (GHL) holds everything: bookings are GHL appointments, so there is n
 
 ## Rules (lib/elite/config.ts)
 
-- Package: 4 beginner Zooms, 2 private, 6 semi-private, 8 group, 4 intermediate Zooms. Kickstart and onboarding calls are extra.
-- In-person and intermediate Zooms open after 4 beginner Zooms are attended.
+- Package: 4 beginner Zooms, 2 private, 6 semi-private, 8 group, 4 intermediate Zooms. The Kickstart Call is extra. Only VIP clients get an onboarding call.
+- Private, semi-private and intermediate Zooms open after 4 beginner Zooms are attended.
+- Group classes open after all 2 private and 6 semi-private sessions are done (their time has passed, or marked Showed or No-show).
 - The Join button opens 15 minutes before class, marks the appointment "Showed" in GHL, then opens the Zoom link stored on the appointment.
 - A beginner or intermediate Zoom that ends without Join counts as missed and can be booked again.
 - In-person changes need 48 hours notice (company policies). A no-show uses the session up.
@@ -28,10 +29,10 @@ GoHighLevel (GHL) holds everything: bookings are GHL appointments, so there is n
 ## Staff controls in GHL
 
 - Attended without using Join: set the appointment to Showed.
-- Unlock someone early: add the tag `elite-inperson-unlocked`.
+- Unlock someone early: add the tag `elite-inperson-unlocked`, or `elite-groups-unlocked` for group classes.
 - Switch a link off: remove the tag `elite-portal`.
 
 ## Sample pages
 
-/my-elite/demo-new, /my-elite/demo-class (Join button showing) and /my-elite/demo-unlocked work locally and on calik9.com.
+/my-elite/demo-new, /my-elite/demo-class (Join button showing) /my-elite/demo-unlocked and /my-elite/demo-groups work locally and on calik9.com.
 They never touch GHL. A visitor's changes stay in their own browser for an hour.

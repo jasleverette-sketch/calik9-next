@@ -2,8 +2,8 @@ import { isLocation, TAGS, TYPES, type LocationId } from "./config";
 import { HOUR, type Appointment, type Backend, type Client } from "./backend";
 import { pacific } from "./time";
 
-// Public sample clients for showing the page: /my-elite/demo-new, demo-class and
-// demo-unlocked. Nothing here talks to GHL. What a visitor changes is kept in
+// Public sample clients for showing the page: /my-elite/demo-new, demo-class,
+// demo-unlocked and demo-groups. Nothing here talks to GHL. What a visitor changes is kept in
 // their own browser cookie for an hour, so visitors never see each other's.
 
 type Store = { client: Client; appointments: Appointment[]; n: number };
@@ -11,7 +11,7 @@ const DAY = 24 * HOUR;
 const DEMO_URL = "https://zoom.us/";
 const STATUSES = ["confirmed", "showed"];
 
-export const isDemo = (token: string) => ["demo-new", "demo-class", "demo-unlocked"].includes(token);
+export const isDemo = (token: string) => ["demo-new", "demo-class", "demo-unlocked", "demo-groups"].includes(token);
 export const demoCookie = (token: string) => `elite-${token}`;
 
 function save(s: Store): string {
@@ -44,7 +44,6 @@ function open(calendarId: string, day: string, hour: number): boolean {
   };
   switch (calendarId) {
     case cal("kickstart"): return day === "Sat" && hour === 9;
-    case cal("onboarding"): return (day === "Tue" || day === "Thu") && hour >= 9 && hour < 12;
     case cal("beginner"): return day === "Wed" && hour === 18;
     case cal("intermediate"): return day === "Tue" && hour === 18;
     case cal("group", "san-jose"): return (day === "Sat" || day === "Sun") && (hour === 9 || hour === 11);
@@ -58,15 +57,18 @@ function seed(kind: string): Store {
   const now = Date.now();
   const hour = Math.floor(now / HOUR) * HOUR;
   const s: Store = { client: { firstName: "Jordan", tags: [TAGS.access], location: null, enrolledAt: now - 60 * DAY }, appointments: [], n: 0 };
-  const add = (type: "kickstart" | "onboarding" | "beginner", start: number, status = "confirmed") =>
-    s.appointments.push({ id: `demo${++s.n}`, calendarId: (TYPES[type].calendars as { id: string }[])[0].id, start, end: start + HOUR, status, address: DEMO_URL });
+  const add = (type: keyof typeof TYPES, start: number, status = "confirmed") =>
+    s.appointments.push({ id: `demo${++s.n}`, calendarId: Object.values(TYPES[type].calendars).flat()[0].id, start, end: start + HOUR, status, address: DEMO_URL });
   if (kind !== "demo-new") {
     s.client.location = "san-jose";
     add("kickstart", hour - 33 * DAY);
-    add("onboarding", hour - 30 * DAY);
     for (const d of [28, 21, 14]) add("beginner", hour - d * DAY, "showed");
     if (kind === "demo-class") add("beginner", now - hour > 40 * 60_000 ? hour + HOUR : hour); // the Join button is showing
     else add("beginner", hour - 7 * DAY, "showed");
+    if (kind === "demo-groups") {
+      for (let i = 0; i < 2; i++) add("private", hour - (6 * 24 - i * 3) * HOUR);
+      for (let i = 0; i < 6; i++) add("semi", hour - (5 * 24 - i * 12) * HOUR);
+    }
   }
   return s;
 }
