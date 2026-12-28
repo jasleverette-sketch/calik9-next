@@ -92,6 +92,11 @@ export const TYPE_IDS = Object.keys(TYPES) as SessionType[];
 export const isType = (v: unknown): v is SessionType => typeof v === "string" && Object.hasOwn(TYPES, v);
 export const isLocation = (v: unknown): v is LocationId => typeof v === "string" && Object.hasOwn(LOCATIONS, v);
 
+/**
+ * false: clients email HELP_EMAIL to cancel or reschedule, so the team can see who
+ * keeps changing sessions. true: Cancel and Reschedule buttons on the page.
+ */
+export const CLIENTS_CAN_CHANGE: boolean = false;
 /** calik9.com/company-policies: 48 hours notice to cancel or move a session. */
 export const CHANGE_NOTICE_HOURS = 48;
 /** The Join button opens this long before class and stays until it ends. */

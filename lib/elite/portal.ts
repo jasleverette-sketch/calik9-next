@@ -1,5 +1,5 @@
 import {
-  bookable, CHANGE_NOTICE_HOURS, isLocation, isType, JOIN_OPENS_MINUTES, TAGS, TYPE_IDS, typeOfCalendar, TYPES,
+  bookable, CHANGE_NOTICE_HOURS, CLIENTS_CAN_CHANGE, HELP_EMAIL, isLocation, isType, JOIN_OPENS_MINUTES, TAGS, TYPE_IDS, typeOfCalendar, TYPES,
   type LocationId, type SessionType,
 } from "./config";
 import { HOUR, type Appointment, type Backend, type Client } from "./backend";
@@ -44,7 +44,7 @@ function toBooking(a: Appointment, type: SessionType, now: number): Booking {
   else if (a.end > now) state = "upcoming";
   else state = t.video && t.inPackage ? "missed" : "done";
   const notice = t.inPerson ? CHANGE_NOTICE_HOURS * HOUR : 0;
-  return { id: a.id, type, start: a.start, end: a.end, label: slotLabel(a.calendarId, a.start) || "", state, canChange: state === "upcoming" && a.start - now > notice };
+  return { id: a.id, type, start: a.start, end: a.end, label: slotLabel(a.calendarId, a.start) || "", state, canChange: CLIENTS_CAN_CHANGE && state === "upcoming" && a.start - now > notice };
 }
 
 function calendarRef(calendarId: string) {
@@ -166,6 +166,7 @@ export async function act(b: Backend, body: Action, now = Date.now()): Promise<A
     return x;
   };
   const changeable = (x: Booking) => {
+    if (!CLIENTS_CAN_CHANGE) throw new PortalError(`To cancel or reschedule, email ${HELP_EMAIL}.`);
     if (!x.canChange) throw new PortalError(TYPES[x.type].inPerson
       ? `In-person sessions need ${CHANGE_NOTICE_HOURS} hours notice to change. Please contact the team.`
       : "This session can no longer be changed.");
@@ -175,7 +176,7 @@ export async function act(b: Backend, body: Action, now = Date.now()): Promise<A
     case "location": {
       if (!isLocation(body.location)) throw new PortalError("Please choose a location.");
       if (client.location !== body.location) {
-        if (!state.canChangeLocation) throw new PortalError("Cancel your upcoming in-person sessions before switching locations.");
+        if (!state.canChangeLocation) throw new PortalError(`You have upcoming in-person sessions. To switch locations, email ${HELP_EMAIL}.`);
         await b.setLocation(body.location);
         client.location = body.location;
       }

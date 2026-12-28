@@ -63,7 +63,7 @@ function seed(kind: string): Store {
     s.client.location = "san-jose";
     add("kickstart", hour - 33 * DAY);
     for (const d of [28, 21, 14]) add("beginner", hour - d * DAY, "showed");
-    if (kind === "demo-class") add("beginner", now - hour > 40 * 60_000 ? hour + HOUR : hour); // the Join button is showing
+    if (kind === "demo-class") add("beginner", now - hour >= 45 * 60_000 ? hour + HOUR : hour); // the Join button is showing
     else add("beginner", hour - 7 * DAY, "showed");
     if (kind === "demo-groups") {
       for (let i = 0; i < 2; i++) add("private", hour - (6 * 24 - i * 3) * HOUR);

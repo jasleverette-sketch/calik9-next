@@ -1,6 +1,7 @@
 # Elite booking page (/my-elite/<private link>)
 
-Each Elite in-person client gets one private page to book, move, cancel and join all 24 sessions.
+Each Elite in-person client gets one private page to book and join all 24 sessions. To cancel or reschedule they email training@calik9.com
+(set `CLIENTS_CAN_CHANGE` to true in lib/elite/config.ts to give them buttons instead).
 GoHighLevel (GHL) holds everything: bookings are GHL appointments, so there is no database.
 
 ## Going live
@@ -28,6 +29,7 @@ GoHighLevel (GHL) holds everything: bookings are GHL appointments, so there is n
 
 ## Staff controls in GHL
 
+- Cancel or reschedule: change the appointment in GHL. The client's page updates by itself.
 - Attended without using Join: set the appointment to Showed.
 - Unlock someone early: add the tag `elite-inperson-unlocked`, or `elite-groups-unlocked` for group classes.
 - Switch a link off: remove the tag `elite-portal`.

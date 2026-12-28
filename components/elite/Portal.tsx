@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import {
-  CHANGE_NOTICE_HOURS, HELP_EMAIL, JOIN_OPENS_MINUTES, LOCATIONS, ONLINE_TRAINING_URL, TYPES,
+  CHANGE_NOTICE_HOURS, CLIENTS_CAN_CHANGE, HELP_EMAIL, JOIN_OPENS_MINUTES, LOCATIONS, ONLINE_TRAINING_URL, TYPES,
   type LocationId, type SessionType,
 } from "@/lib/elite/config";
 import type { ActionResult, Booking, PortalState } from "@/lib/elite/portal";
@@ -30,6 +30,14 @@ function Section({ step, title, intro, children }: { step: string; title: string
 
 function HelpEmail({ children = HELP_EMAIL, className = "underline text-blue-500" }: { children?: ReactNode; className?: string }) {
   return <a href={`mailto:${HELP_EMAIL}`} className={className}>{children}</a>;
+}
+
+function ChangeNote({ className = "" }: { className?: string }) {
+  return (
+    <p className={`font-body text-[16px] text-ink bg-blue-50 rounded-lg px-4 py-3 ${className}`}>
+      Need to cancel or reschedule? Email <HelpEmail className="underline text-blue-500 font-semibold" />. In-person sessions need at least {CHANGE_NOTICE_HOURS} hours notice.
+    </p>
+  );
 }
 
 /** One mark per package session: solid when finished, outlined when booked. */
@@ -72,7 +80,7 @@ function SaveCard() {
       <div>
         <h2 className="font-display text-[28px] leading-none mb-1.5">SAVE THIS PAGE</h2>
         <p className="font-body text-[16px] max-w-[540px]">
-          Book, move, cancel, and join every session here. On a phone, tap Share, then Add to Home Screen. On a computer, bookmark it.
+          Book and join every session here. On a phone, tap Share, then Add to Home Screen. On a computer, bookmark it.
           This link is only for you, so please don&rsquo;t share it.
         </p>
       </div>
@@ -197,8 +205,9 @@ export default function Portal({ token, initial }: { token: string; initial: Por
             ))}
           </ul>
         )}
+        {mine.length > 0 && <ChangeNote className="mb-5" />}
         {c.left === 0 ? (
-          <p className="font-body text-[16px] text-[#4b4f58]">{mine.length ? "All set. To change a time, use Your schedule above." : "Complete. Nice work."}</p>
+          <p className="font-body text-[16px] text-[#4b4f58]">{mine.length ? "You're all set." : "Complete. Nice work."}</p>
         ) : (
           <SlotPicker
             key={`${type}-${state.location}`}
@@ -224,7 +233,7 @@ export default function Portal({ token, initial }: { token: string; initial: Por
           <h1 className="font-display text-[clamp(44px,8vw,78px)] leading-[0.92] mb-4">
             {state.firstName ? `${state.firstName.toUpperCase()}, ` : ""}LET&rsquo;S TRAIN YOUR DOG.
           </h1>
-          <p className="font-body text-lg text-white/75 max-w-[560px] mb-9">This is your Elite home base: 24 sessions, booked and managed in one place.</p>
+          <p className="font-body text-lg text-white/75 max-w-[560px] mb-9">This is your Elite home base: 24 sessions, all booked in one place.</p>
           <Tracker state={state} />
         </div>
       </header>
@@ -257,7 +266,7 @@ export default function Portal({ token, initial }: { token: string; initial: Por
                               <button type="button" aria-expanded={mode === "cancel"} onClick={() => toggle("cancel")} className="font-ui font-bold text-base text-red-700 underline underline-offset-4 py-2 cursor-pointer">Cancel</button>
                             </>
                           )}
-                          {!b.canChange && TYPES[b.type].inPerson && (
+                          {CLIENTS_CAN_CHANGE && !b.canChange && TYPES[b.type].inPerson && (
                             <span className="font-body text-[15px] text-gray-muted">Less than {CHANGE_NOTICE_HOURS} hours away. To change it, email <HelpEmail /></span>
                           )}
                         </div>
@@ -290,7 +299,8 @@ export default function Portal({ token, initial }: { token: string; initial: Por
                   </li>
                 ))}
               </ul>
-              <p className="font-body text-[15px] text-gray-muted mt-5 pt-4 border-t border-border">
+              {upcoming.length > 0 && <ChangeNote className="mt-5" />}
+              <p className="font-body text-[15px] text-gray-muted mt-4">
                 The Join button appears here {JOIN_OPENS_MINUTES} minutes before each Zoom. Always join from this page, because that&rsquo;s how your attendance is counted.
               </p>
             </Card>
@@ -305,7 +315,7 @@ export default function Portal({ token, initial }: { token: string; initial: Por
           <Card>{booker("beginner")}</Card>
         </Section>
 
-        <Section step="3." title="IN-PERSON TRAINING" intro={`Start with your 2 private and 6 semi-private sessions. Once those are done, your 8 group classes open. Changes need ${CHANGE_NOTICE_HOURS} hours notice.`}>
+        <Section step="3." title="IN-PERSON TRAINING" intro="Start with your 2 private and 6 semi-private sessions. Once those are done, your 8 group classes open.">
           <Card>
             <fieldset className="mb-6">
               <legend className="font-ui text-lg font-bold text-ink mb-2.5">{state.location ? "Your training location" : "Where will you train?"}</legend>
@@ -322,7 +332,7 @@ export default function Portal({ token, initial }: { token: string; initial: Por
                   );
                 })}
               </div>
-              {!state.canChangeLocation && <p className="font-body text-[15px] text-gray-muted mt-2">To switch, cancel your upcoming in-person sessions first.</p>}
+              {!state.canChangeLocation && <p className="font-body text-[15px] text-gray-muted mt-2">You have upcoming sessions here. To switch, email <HelpEmail />.</p>}
             </fieldset>
             {state.location ? (
               <>
