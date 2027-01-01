@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -20,6 +20,7 @@ export default function KitOffer() {
   const router = useRouter();
   const params = useSearchParams();
   const tier = parseTier(params.get("tier"));
+  const [paused, setPaused] = useState(false);
   const tierInfo = TIER_INFO[tier];
 
   // VIP already includes the Training Kit — never show this step to VIP.
@@ -29,7 +30,10 @@ export default function KitOffer() {
 
   const addToOrder = () => {
     const url = checkoutUrl(tier, true, false);
-    if (!url) return; // placeholder until the payment link is wired
+    if (!url) {
+      setPaused(true); // no payment link for this plan right now
+      return;
+    }
     const w = window as typeof window & { fbq?: (...args: unknown[]) => void };
     if (typeof w.fbq === "function") {
       w.fbq("track", "AddToCart", { value: KIT_PRICE, currency: "USD" });
@@ -101,6 +105,12 @@ export default function KitOffer() {
         <p className="font-body text-[12.5px] text-gray-muted mt-3 text-center">
           Added to your order total &middot; One secure checkout &middot; Ships with your order
         </p>
+        {paused && (
+          <p role="status" className="font-body text-[14px] text-ink bg-amber-50 border border-amber-300 rounded-lg px-4 py-3 mt-4 text-center">
+            Checkout for this plan is being updated and will be back shortly. Questions? Reach us on the{" "}
+            <a href="/contact-us" className="text-blue-500 underline">contact page</a>.
+          </p>
+        )}
         <Link
           href={`/turbo-treats-upsell?tier=${tier}`}
           className="btn btn-lg w-full mt-5 !bg-red-600 !border-red-600 !text-white hover:!bg-red-700 hover:!border-red-700 text-center"

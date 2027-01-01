@@ -8,9 +8,9 @@ import PaymentPlansSection from "@/components/PaymentPlansSection";
 // reads from the offer so the two pages can't drift apart.
 export type AcademyOffer = {
   startUrl: string; // where every Join CTA goes (the kit upsell for that tier)
-  monthly: string; // "$97/month"
-  monthlyShort: string; // "$97"
-  monthlyLabel: string; // "$97/Month" (button labels)
+  monthly: string; // "$27/month"
+  monthlyShort: string; // "$27"
+  monthlyLabel: string; // "$27/Month" (button labels)
   heroPrice: string; // the one-line price sentence under the hero copy
   extraFaqs?: { q: string; a: string }[]; // shown before the standard FAQs
   founder?: {
@@ -115,7 +115,7 @@ const landscape = (offer: AcademyOffer) => [
   {
     name: "Cali K9 Academy",
     price: offer.monthly,
-    desc: "A complete system plus live coaching and accountability every week. You learn to train your dog.",
+    desc: "A complete step-by-step system plus a live Kickstart call every Saturday. You learn to train your dog.",
     featured: true,
   },
   {
@@ -130,8 +130,7 @@ const OFFER_STACK = [
   "Complete 50-Step Roadmap™",
   "All 8 Training Modules",
   "Full Training Video Library",
-  "Saturday Kickstart Call",
-  "Weekly Trainer-Led Live Training",
+  "Live Saturday Kickstart Call on Zoom",
   "Personalized Training Path",
   "Progress Tracker",
   "Private Member Community",
@@ -199,7 +198,7 @@ const joinSteps = (offer: AcademyOffer) => [
   { num: "01", title: "Join", desc: `Complete your ${offer.monthly} membership in under two minutes.` },
   { num: "02", title: "Get Instant Access", desc: "You're inside the full member portal immediately. No waiting." },
   { num: "03", title: "Start Your Personalized Roadmap", desc: "Begin at Step 1 on a recommended path built for your dog, with your progress tracker ready to go." },
-  { num: "04", title: "Train Live With Cali K9 Every Week", desc: "Bring your dog and your questions to the trainer-led Beginner session every Wednesday." },
+  { num: "04", title: "Join the Saturday Kickstart Call", desc: "Join the live Kickstart call on Zoom to see how the program works, what to train first and what to expect." },
 ];
 
 // Live schedule. Jas runs these from Morocco (UTC+1, no DST); the US times
@@ -209,8 +208,8 @@ const joinSteps = (offer: AcademyOffer) => [
 const SCHEDULE = [
   { day: "Sat · 9:00 AM PT / 12:00 PM ET", title: "Kickstart", access: "Free · Community", tone: "free" },
   { day: "Sat · 10:00 AM PT / 1:00 PM ET", title: "Train With Jas", access: "Elite & All Access", tone: "guest" },
-  { day: "Tue · 4:00 PM PT / 7:00 PM ET", title: "Intermediate · Cali K9 Trainer", access: "Members Only", tone: "members" },
-  { day: "Wed · 6:00 PM PT / 9:00 PM ET", title: "Beginner · Cali K9 Trainer", access: "Members Only", tone: "members" },
+  { day: "Tue · 4:00 PM PT / 7:00 PM ET", title: "Intermediate · Cali K9 Trainer", access: "Elite & All Access", tone: "guest" },
+  { day: "Wed · 6:00 PM PT / 9:00 PM ET", title: "Beginner · Cali K9 Trainer", access: "Elite & All Access", tone: "guest" },
 ];
 
 const FAQS = [
@@ -223,7 +222,7 @@ const FAQS = [
   { q: "Can I cancel?", a: "Yes. There's no contract. Manage or cancel your membership anytime from your account. Your access continues through the end of your current billing period." },
   { q: "Can my spouse or family participate?", a: "Yes. One membership covers your household, so everyone can stay consistent with the same commands and approach." },
   { q: "When will I see progress?", a: "It depends on your dog and your consistency. Most members see noticeable changes within the first one to two modules, roughly two to three weeks." },
-  { q: "What's the difference between Academy, Elite and All Access?", a: "All three include the exact same Cali K9 method and 50-step roadmap. The difference is access, accountability and personalization. Academy is a $97/month membership with the full system and weekly live training. Elite ($997) adds a 6-month term and 4 Train With Jas small-group coaching sessions. All Access ($1,997, one-time) gives you a full year of Academy access, coaching with private WhatsApp access, unlimited Train With Jas and Academy training sessions, and priority video feedback." },
+  { q: "What's the difference between Academy, Elite and All Access?", a: "All three include the exact same Cali K9 method and 50-step roadmap. The difference is access, accountability and personalization. Academy is a $27/month membership with the full system and the live Saturday Kickstart call. Elite ($997) adds a 6-month term, 4 Train With Jas sessions and the weekly trainer-led Zoom sessions. All Access ($1,997, one-time) gives you a full year of Academy access, the weekly trainer-led Zoom sessions, coaching with private WhatsApp access, unlimited Train With Jas sessions, and priority video feedback." },
 ];
 
 function JoinCta({
@@ -315,12 +314,12 @@ export default function AcademyPage({ offer }: { offer: AcademyOffer }) {
                 TRAIN LIVE WITH <span className="text-[#F59E0B]">CALI K9</span>
               </h1>
               <h2 className="font-ui text-[clamp(20px,2.1vw,26px)] font-bold text-white/90 leading-snug mb-5">
-                The complete Cali K9 training system &mdash;{" "}
-                <span className="text-[#6A9FFF]">with live coaching every week.</span>
+                The complete Cali K9 training system,{" "}
+                <span className="text-[#6A9FFF]">with a live Kickstart call every Saturday.</span>
               </h2>
               <p className="font-body text-lg text-white/70 leading-relaxed mb-4 max-w-[540px]">
                 Follow the 8-module, 50-step system from home in 15&ndash;20 minutes a
-                day. Then train live with the Cali K9 team every week.
+                day, and join the live Kickstart call on Saturday to get started right.
                 Whether your dog is reactive, pushy or simply untrained, this is the
                 same method Jas uses with celebrity clients and on Netflix.
               </p>
@@ -506,7 +505,7 @@ export default function AcademyPage({ offer }: { offer: AcademyOffer }) {
                 className="w-full h-auto rounded-xl shadow-[0_20px_60px_rgba(0,0,0,0.4)] max-md:max-w-[420px] max-md:mx-auto"
               />
               <p className="font-ui text-[11px] font-bold tracking-[1.5px] uppercase text-white/40 text-center mt-3">
-                Members Train Live Every Week
+                Live Kickstart Call Every Saturday
               </p>
             </div>
             <div>
@@ -515,12 +514,13 @@ export default function AcademyPage({ offer }: { offer: AcademyOffer }) {
                   Not Another Course
                 </span>
                 <h2 className="font-display text-[clamp(30px,4vw,44px)] leading-[0.95] text-white mb-4">
-                  TRAIN LIVE WITH CALI K9 EVERY WEEK
+                  START WITH A LIVE KICKSTART CALL
                 </h2>
                 <p className="font-body text-base text-white/70 leading-relaxed max-w-[560px] max-md:mx-auto">
-                  This isn&rsquo;t a course you buy and forget. Every Wednesday, a Cali K9
-                  trainer runs a live Beginner session for Q&amp;A, case breakdowns and
-                  coaching on your dog. You&rsquo;re never training alone.
+                  This isn&rsquo;t a course you buy and forget. Every Saturday, the live
+                  Kickstart call on Zoom shows you how the program works, what to train first
+                  and what to expect. Want weekly live coaching? Elite and All Access add
+                  trainer-led sessions and Train With Jas.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-4 max-[480px]:grid-cols-1">
@@ -559,7 +559,7 @@ export default function AcademyPage({ offer }: { offer: AcademyOffer }) {
             dark
             eyebrow="The Offer"
             title={`EVERYTHING YOU GET FOR ${offer.monthly.toUpperCase()}`}
-            sub="The full system, plus live coaching every week. One membership."
+            sub="The full system, plus the live Saturday Kickstart call. One membership."
           />
 
           <div className="bg-white/[0.06] border border-white/[0.15] rounded-xl p-8 max-[480px]:p-5">
@@ -776,7 +776,7 @@ export default function AcademyPage({ offer }: { offer: AcademyOffer }) {
         <div className="max-w-[1140px] mx-auto px-10 max-md:px-6 max-[480px]:px-4">
           <SectionHeading
             eyebrow="Why The Academy"
-            title="A SYSTEM, LIVE COACHING AND ACCOUNTABILITY. NOT JUST INFORMATION."
+            title="A STEP-BY-STEP SYSTEM, NOT JUST INFORMATION."
             maxW="820px"
           />
 
@@ -916,8 +916,8 @@ export default function AcademyPage({ offer }: { offer: AcademyOffer }) {
             START TRAINING TODAY &mdash; {offer.monthly.toUpperCase()}
           </h2>
           <p className="font-body text-base text-white/70 leading-relaxed mb-8 max-w-[560px] mx-auto">
-            The complete Cali K9 system, live coaching from the Cali K9 team every week, and a
-            roadmap that tells you exactly what to train next. Start at Step 1 today.
+            The complete Cali K9 system, a live Kickstart call every Saturday, and a roadmap
+            that tells you exactly what to train next. Start at Step 1 today.
           </p>
           <JoinCta offer={offer} label={`Start Training Today — ${offer.monthlyLabel}`} />
 

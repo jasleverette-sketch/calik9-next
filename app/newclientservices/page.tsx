@@ -21,7 +21,7 @@ const NEW_CLIENT_CARDS = [
     imagePosition: "center center",
   },
   {
-    tag: "Online · From $97/Month",
+    tag: "Online · From $27/Month",
     name: "ONLINE\nACADEMY",
     desc: "Train with Jas from home on the 50-step Cali K9 system. Choose your level: the Academy membership, Elite, or All Access, with more coaching at each step up.",
     href: "/academy-menu",

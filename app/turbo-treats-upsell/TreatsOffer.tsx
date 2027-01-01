@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { TIER_INFO, TREATS_PRICE, checkoutUrl, parseTier } from "@/lib/package-checkout";
@@ -13,6 +14,7 @@ const FEATURES = [
 export default function TreatsOffer() {
   const params = useSearchParams();
   const tier = parseTier(params.get("tier"));
+  const [paused, setPaused] = useState(false);
   const tierInfo = TIER_INFO[tier];
   // This step only runs after the Training Kit was declined (the kit ships
   // with both bags of treats, so a kit "yes" goes straight to checkout) or
@@ -21,7 +23,10 @@ export default function TreatsOffer() {
 
   const goToCheckout = (withTreats: boolean) => {
     const url = checkoutUrl(tier, false, withTreats);
-    if (!url) return; // placeholder until the payment links are wired
+    if (!url) {
+      setPaused(true); // no payment link for this plan right now
+      return;
+    }
     const w = window as typeof window & { fbq?: (...args: unknown[]) => void };
     if (typeof w.fbq === "function") {
       w.fbq("track", "InitiateCheckout", {
@@ -139,6 +144,12 @@ export default function TreatsOffer() {
         >
           No Thanks! Continue To Checkout Without Treats
         </button>
+        {paused && (
+          <p role="status" className="font-body text-[14px] text-ink bg-amber-50 border border-amber-300 rounded-lg px-4 py-3 mt-4 text-center">
+            Checkout for this plan is being updated and will be back shortly. Questions? Reach us on the{" "}
+            <a href="/contact-us" className="text-blue-500 underline">contact page</a>.
+          </p>
+        )}
       </div>
 
       {/* Trust row */}

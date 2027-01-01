@@ -16,17 +16,16 @@ const PLANS = [
     key: "academy",
     name: "Academy",
     tagline: "The complete system, at your own pace",
-    price: "$97",
+    price: "$27",
     priceNote: "/month",
     term: "Cancel anytime · No long-term contract",
     href: "/academy",
     featured: false,
-    bestFor: "Owners who want the full roadmap and weekly live sessions, and are happy to do the reps themselves.",
+    bestFor: "Owners who want the full roadmap at their own pace and are happy to do the reps themselves.",
     items: [
       "Complete 50-Step Roadmap™ — all 8 modules",
       "Full training video library",
       "Kickstart with Jas",
-      "Weekly trainer-led live training",
       "Progress tracker & personalized training path",
       "Private member community",
     ],
@@ -72,11 +71,12 @@ const PLANS = [
 ];
 
 const COMPARE: { label: string; values: [string, string, string] }[] = [
-  { label: "Price", values: ["$97 / month", "$997 one-time", "$1,997 one-time"] },
+  { label: "Price", values: ["$27 / month", "$997 one-time", "$1,997 one-time"] },
   { label: "Access", values: ["While you're a member", "6 months", "1 year"] },
   { label: "50-Step Roadmap™ & all 8 modules", values: ["✓", "✓", "✓"] },
   { label: "Kickstart with Jas", values: ["✓", "✓", "✓"] },
   { label: "Private member community", values: ["✓", "✓", "✓ All Access community"] },
+  { label: "Weekly trainer-led live Zoom sessions", values: ["—", "✓", "✓"] },
   { label: "Train With Jas coaching sessions", values: ["—", "4 sessions", "Unlimited for 1 year"] },
   { label: "Video review & personal feedback", values: ["—", "✓", "✓ Priority"] },
   { label: "Private WhatsApp support", values: ["—", "—", "✓ 1 year"] },

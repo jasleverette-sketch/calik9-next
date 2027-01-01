@@ -56,6 +56,7 @@ const HOW_STEPS = [
 const COMPARE_ROWS = [
   { label: "50-Step Roadmap & Full Academy", academy: "✓", elite: "✓" },
   { label: "Academy & Library Access", academy: "Monthly", elite: "6 Months" },
+  { label: "Weekly Trainer-Led Live Zoom Sessions", academy: "—", elite: "✓" },
   { label: "Train With Jas Coaching Sessions", academy: "—", elite: "4 (via session tokens)" },
   { label: "Personalized training path", academy: "✓", elite: "✓" },
   { label: "Accountability & roadmap adjustments", academy: "—", elite: "✓" },
@@ -240,7 +241,7 @@ export default function ElitePage() {
                   <th className="text-left p-4 font-body font-semibold">&nbsp;</th>
                   <th className="p-4 text-center">
                     <span className="font-display text-lg block">ACADEMY</span>
-                    <span className="font-ui text-xs text-white/60">$97/mo</span>
+                    <span className="font-ui text-xs text-white/60">$27/mo</span>
                   </th>
                   <th className="p-4 text-center bg-blue-500">
                     <span className="font-display text-lg block">ELITE</span>
@@ -302,7 +303,7 @@ export default function ElitePage() {
                 ))}
               </ul>
               <Link href="/academy" className="font-body text-[13.5px] text-blue-500 underline block mt-5">
-                See The Academy &mdash; $97/month &rarr;
+                See The Academy: $27/month &rarr;
               </Link>
             </div>
           </div>

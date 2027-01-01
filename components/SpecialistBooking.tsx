@@ -398,7 +398,7 @@ export default function SpecialistBooking({
                   <div className="flex items-baseline justify-between gap-3 mb-2">
                     <span className="font-display text-[20px] text-ink leading-tight">Cali K9 Online Academy</span>
                     <span className="font-display text-[20px] text-blue-500 shrink-0">
-                      $97<span className="font-body text-[13px] text-gray-muted">/mo</span>
+                      $27<span className="font-body text-[13px] text-gray-muted">/mo</span>
                     </span>
                   </div>
                   <p className="font-body text-[14px] text-ink/80 leading-relaxed mb-3">
@@ -406,7 +406,7 @@ export default function SpecialistBooking({
                     taught by Jas.
                   </p>
                   <ul className="flex flex-col gap-1.5 font-body text-[13.5px] text-ink/80">
-                    {["Full training video library", "Weekly live trainer-led sessions", "Cancel anytime, no long-term contract"].map((t) => (
+                    {["Full training video library", "Live Saturday Kickstart call", "Cancel anytime, no long-term contract"].map((t) => (
                       <li key={t} className="flex gap-2">
                         <span className="text-blue-500 font-bold shrink-0">&#10003;</span>
                         {t}
