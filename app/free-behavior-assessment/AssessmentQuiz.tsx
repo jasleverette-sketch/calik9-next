@@ -579,7 +579,7 @@ export default function AssessmentQuiz({ mode = "results" }: { mode?: QuizMode }
             className={`${fieldClass} mb-4`}
             type="text"
             autoComplete="address-level2"
-            placeholder="e.g. San Jose, CA"
+            placeholder="e.g. Bay Area, CA"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
           />

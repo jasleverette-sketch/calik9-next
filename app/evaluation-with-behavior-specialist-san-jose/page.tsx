@@ -266,7 +266,7 @@ export default function EvaluationPage() {
             {/* Badge */}
             <div className="mb-4 flex flex-wrap items-center justify-center gap-3">
               <span className="inline-flex items-center gap-2 bg-white/[0.12] border border-white/[0.22] text-white font-ui text-base font-bold tracking-[0.08em] uppercase px-[18px] py-2 rounded-full backdrop-blur-md">
-                San Jose Dog Owners
+                Bay Area Dog Owners
               </span>
               <span className="inline-flex items-center gap-2.5 bg-white rounded-full pl-4 pr-5 py-2 shadow-[0_6px_20px_rgba(0,0,0,0.25)]">
                 <span className="font-ui text-[13px] font-bold tracking-[1.5px] uppercase text-ink/60">As seen on</span>

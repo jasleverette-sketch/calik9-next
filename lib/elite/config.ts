@@ -7,7 +7,7 @@ export type LocationId = "san-jose" | "san-leandro" | "los-angeles";
 export const TIMEZONE = "America/Los_Angeles";
 
 export const LOCATIONS: Record<LocationId, { name: string; area: string }> = {
-  "san-jose": { name: "San Jose", area: "South Bay" },
+  "san-jose": { name: "Bay Area", area: "South Bay" },
   "san-leandro": { name: "San Leandro", area: "East Bay" },
   "los-angeles": { name: "Los Angeles", area: "North Hollywood" },
 };
