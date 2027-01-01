@@ -20,6 +20,7 @@ type Service = {
   price: string;
   priceNote?: string;
   included: string;
+  description?: string;
   details: string[];
   note?: string;
 };
@@ -71,11 +72,19 @@ const MORE: Service[] = [
     details: ["Eight 60-minute trainer-and-dog sessions", "Two 60-minute owner handoff lessons"],
   },
   {
-    name: "In-Home Family Coaching",
-    price: "$297",
-    priceNote: "per session, or $997 for four",
-    included: "60-minute sessions in your home",
-    details: ["Household routines", "Visitors", "Boundaries", "Consistent handling across the family"],
+    name: "In-Home Training",
+    price: "$997",
+    priceNote: "for four sessions",
+    included: "Four private 60-minute sessions in your home",
+    description:
+      "Some of the hardest problems happen at home: barking and lunging at the door, jumping on guests, counter surfing, bolting out the front door, guarding food or furniture, and tension between dogs in the same house. Your Cali K9 trainer works on them where they actually happen, and gets everyone in the household on the same plan.",
+    details: [
+      "Door manners and visitors",
+      "Jumping, counter surfing and furniture rules",
+      "Household routines and boundaries",
+      "Consistent handling across the family",
+    ],
+    note: "Availability is based on your proximity to a Cali K9 in-person training location.",
   },
   {
     name: "Recall & Adventure Foundations",
@@ -122,6 +131,7 @@ function ServiceCard({ s, featured = false }: { s: Service; featured?: boolean }
         {s.priceNote && <span className="font-ui text-[13px] font-semibold text-gray-muted">{s.priceNote}</span>}
       </div>
       <p className="font-body text-[15px] font-semibold text-ink mt-3 mb-3">{s.included}</p>
+      {s.description && <p className="font-body text-[14.5px] text-ink/75 leading-relaxed mb-4">{s.description}</p>}
       <ul className="list-none p-0 m-0 flex flex-col gap-1.5 mb-5 flex-1">
         {s.details.map((d) => (
           <li key={d} className="flex items-start gap-2 font-body text-[14.5px] text-ink/75">
