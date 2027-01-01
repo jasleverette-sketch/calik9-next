@@ -30,8 +30,9 @@ export const SESSIONS: readonly Session[] = [
     hourPacific: 12,
     label: "12:00 PM Pacific / 3:00 PM Eastern",
     startsOn: "2026-12-12",
-    // No class the day after Christmas; next class is Saturday, January 2.
-    skipDates: ["2026-12-26"],
+    // No class the day after Christmas or on January 9; after January 2 the
+    // next class is Saturday, January 16.
+    skipDates: ["2026-12-26", "2027-01-09"],
   },
 ];
 
