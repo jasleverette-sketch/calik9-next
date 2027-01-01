@@ -19,12 +19,12 @@ const START_ORDER_URL = "/turbo-treats-upsell?tier=vip";
 const INCLUDED = [
   {
     title: "Everything In Elite (And Academy)",
-    desc: "The full 50-Step Roadmap and 8 modules, Saturday Kickstart & Academy Live, the private member community, Certificate of Completion, and the 30-Day Progress Guarantee™ — the full foundation, included.",
+    desc: "The full 50-Step Roadmap and 8 modules, Saturday Kickstart, trainer-led weekly classes, the private member community, Certificate of Completion, and the 30-Day Progress Guarantee™ — the full foundation, included.",
     highlight: false,
   },
   {
     title: "8 Session Tokens Over 12 Months",
-    desc: "Double Elite's 4 tokens, redeemable for Wednesday Train With Jas small-group coaching across a full year instead of 6 months.",
+    desc: "Double Elite's 4 tokens, redeemable to Train With Jas on Saturdays (10:00 AM PT / 1:00 PM ET) across a full year instead of 6 months.",
     highlight: true,
   },
   {
@@ -58,7 +58,7 @@ const DIFFS = [
   {
     label: "Booking Priority",
     value: "Priority RSVP",
-    desc: "VIP members get priority booking access for Wednesday sessions over Elite members.",
+    desc: "VIP members get priority booking to Train With Jas on Saturdays, ahead of Elite members.",
   },
   {
     label: "Support Access",
@@ -103,7 +103,7 @@ const FAQS = [
   },
   {
     q: "How do the 8 Train With Jas session tokens work?",
-    a: "Each token books one Wednesday Train With Jas small-group coaching session. VIP includes 8 tokens usable throughout the full 12-month term, with priority RSVP over Elite members. Cancel or reschedule at least 24 hours ahead to keep your token — cancellations inside 24 hours or no-shows count as used.",
+    a: "Each token books one Train With Jas session on Saturdays at 10:00 AM PT / 1:00 PM ET. VIP includes 8 tokens usable throughout the full 12-month term, with priority RSVP over Elite members. Cancel or reschedule at least 24 hours ahead to keep your token — cancellations inside 24 hours or no-shows count as used.",
   },
 ];
 

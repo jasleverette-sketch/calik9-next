@@ -14,7 +14,7 @@ const NEXT_STEPS: Record<Tier, { title: string; desc: string; href?: string; cta
   vip: [
     { title: "Check your inbox", desc: "Your Academy login and the Start Here onboarding video arrive within a few minutes. Search for “Cali K9” if it isn't there." },
     { title: "Your private WhatsApp line", desc: "Within one business day you'll get an invite to your direct line to the Cali K9 team — support within 24 hours, for a full year." },
-    { title: "Priority coaching booking", desc: "The team schedules your first of eight Wednesday coaching sessions with Jas and walks you through priority booking." },
+    { title: "Priority coaching booking", desc: "The team books your first of eight Train With Jas sessions on Saturdays and walks you through priority booking." },
     { title: "Your Training Kit ships", desc: "The complete Cali K9 Training Kit is included and ships within 1–2 business days, with any Turbo Treats you added." },
   ],
   academy: [
