@@ -45,7 +45,7 @@ export default function Footer() {
         <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr] gap-12 pb-12 max-[1024px]:grid-cols-[1.4fr_1fr_1fr] max-[1024px]:gap-8 max-[768px]:grid-cols-2 max-[480px]:grid-cols-1">
           {/* Brand */}
           <div>
-            <div className="mb-2">
+            <Link href="/" aria-label="Cali K9 home" className="block w-fit mb-2">
               <Image
                 src="/images/logo.webp"
                 alt="Cali K9® logo"
@@ -53,7 +53,7 @@ export default function Footer() {
                 height={54}
                 className="h-11 w-auto block brightness-0 invert"
               />
-            </div>
+            </Link>
             <span className="font-ui text-xs font-bold uppercase tracking-[3px] text-white/50 block mb-2">
               Elite Dog Training
             </span>
