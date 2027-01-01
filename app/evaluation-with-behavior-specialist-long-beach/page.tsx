@@ -187,7 +187,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Do you work with dogs in Long Beach?",
-    a: "Yes. Your evaluation happens by phone, so you can book from anywhere in Long Beach, from Belmont Shore and Naples to Bixby Knolls and Signal Hill. If in-person training is the right next step, our closest facility is in North Hollywood, and we\u2019ll go over every option on your call, including the online Cali K9 Academy you can do from home.",
+    a: "Yes. Your evaluation happens by phone, so you can book from anywhere in Long Beach, from Belmont Shore and Naples to Bixby Knolls and Signal Hill. If in-person training is the right next step, our closest facility is in Los Angeles, and we\u2019ll go over every option on your call, including the online Cali K9 Academy you can do from home.",
   },
   {
     q: "How soon can I get an evaluation?",

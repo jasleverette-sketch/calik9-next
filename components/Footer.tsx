@@ -19,9 +19,8 @@ const COMPANY_LINKS = [
 ];
 
 const LOCATIONS = [
-  "San Jose, CA",
-  "North Hollywood, CA",
-  "Brooklyn, NY",
+  "Bay Area, CA",
+  "Los Angeles, CA",
   "Miami, FL",
   "Online Worldwide",
 ];

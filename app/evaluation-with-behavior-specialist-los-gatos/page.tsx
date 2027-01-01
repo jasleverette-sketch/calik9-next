@@ -187,7 +187,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Do you work with dogs in Los Gatos?",
-    a: "Yes. Your evaluation happens by phone, so you can book from anywhere in Los Gatos, from downtown and Monte Sereno to Blossom Hill and the hills off Highway 17. If in-person training is the right next step, our San Jose facility is just a short drive away, and we\u2019ll go over every option on your call, including the online Cali K9 Academy you can do from home.",
+    a: "Yes. Your evaluation happens by phone, so you can book from anywhere in Los Gatos, from downtown and Monte Sereno to Blossom Hill and the hills off Highway 17. If in-person training is the right next step, our Bay Area facility is just a short drive away, and we\u2019ll go over every option on your call, including the online Cali K9 Academy you can do from home.",
   },
   {
     q: "How soon can I get an evaluation?",

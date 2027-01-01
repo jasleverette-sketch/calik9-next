@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const PRICE = "$497";
-const LOCATIONS = ["San Jose, CA", "North Hollywood, CA", "Brooklyn, NY", "Miami, FL"];
+const LOCATIONS = ["Bay Area, CA", "Los Angeles, CA", "Miami, FL"];
 
 const CDN = "https://assets.cdn.filesafe.space/9RVPGbjB6dCgPVsRbKEE/media";
 
@@ -75,7 +75,7 @@ const FOR_YOU = [
 const FAQS = [
   {
     q: "Where do the private sessions happen?",
-    a: "At a Cali K9 facility: San Jose, North Hollywood, Brooklyn or Miami. You and your dog attend together so you learn the handling yourself.",
+    a: "At a Cali K9 facility: the Bay Area, Los Angeles or Miami. You and your dog attend together so you learn the handling yourself.",
   },
   {
     q: "How do the group Zoom classes work?",

@@ -15,19 +15,19 @@ import PaymentPlansSection from "@/components/PaymentPlansSection";
 export const metadata: Metadata = {
   title: "Elite In-Person Dog Training",
   description:
-    "Cali K9's Elite in-person dog training package: 24 sessions of private, semi-private, group and Zoom training. San Jose, North Hollywood, Brooklyn & Miami.",
+    "Cali K9's Elite in-person dog training package: 24 sessions of private, semi-private, group and Zoom training. Bay Area, Los Angeles & Miami.",
   // Elite-only version of /in-person for direct links. /in-person stays the indexed page.
   robots: { index: false, follow: false },
   openGraph: {
     title: "Elite In-Person Dog Training | Cali K9\u00ae",
     description:
-      "Cali K9's Elite in-person dog training package: 24 sessions of private, semi-private, group and Zoom training. San Jose, North Hollywood, Brooklyn & Miami.",
+      "Cali K9's Elite in-person dog training package: 24 sessions of private, semi-private, group and Zoom training. Bay Area, Los Angeles & Miami.",
     url: "https://calik9.com/elite-in-person",
     images: ["https://calik9.com/images/cdn/66a311486dce452f20d2ffcd.webp"],
   },
 };
 
-const LOCATIONS = ["San Jose, CA", "North Hollywood, CA", "Brooklyn, NY", "Miami, FL"];
+const LOCATIONS = ["Bay Area, CA", "Los Angeles, CA", "Miami, FL"];
 
 const MINI_CELEBS = [
   { name: "Kevin Hart", image: "/images/celebs/kevin-hart.png" },

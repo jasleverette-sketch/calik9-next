@@ -259,7 +259,7 @@ export default function PaymentPlansPage() {
           id="in-person"
           eyebrow="In-Person Training"
           title="In-Person Payment Plans"
-          note="Training with a Certified Cali K9 Trainer at our San Jose, North Hollywood, Brooklyn, and Miami facilities."
+          note="Training with a Certified Cali K9 Trainer at our Bay Area, Los Angeles, and Miami facilities."
         />
         {IN_PERSON.map((plan) => (
           <PlanSection key={plan.id} plan={plan} />

@@ -6,11 +6,11 @@ import CtaBlock from "@/components/CtaBlock";
 export const metadata: Metadata = {
   title: "Contact Cali K9\u00ae Dog Training",
   description:
-    "Contact Cali K9\u00ae \u2014 reach our San Jose, North Hollywood, Brooklyn, and Miami locations. Call, email, or send a message. Elite dog training since 2009.",
+    "Contact Cali K9\u00ae \u2014 reach our Bay Area, Los Angeles, and Miami locations. Call, email, or send a message. Elite dog training since 2009.",
   openGraph: {
     title: "Contact Cali K9\u00ae Dog Training",
     description:
-      "Contact Cali K9\u00ae \u2014 reach our San Jose, North Hollywood, Brooklyn, and Miami locations. Call, email, or send a message. Elite dog training since 2009.",
+      "Contact Cali K9\u00ae \u2014 reach our Bay Area, Los Angeles, and Miami locations. Call, email, or send a message. Elite dog training since 2009.",
     url: "https://calik9.com/contact-us",
     images: ["https://calik9.com/images/cdn/66a311486dce452f20d2ffcd.webp"],
   },
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
 
 const LOCATIONS = [
   {
-    city: "San Jose",
-    brand: "Cali K9\u00ae San Jose",
+    city: "Bay Area",
+    brand: "Cali K9\u00ae Bay Area",
     phone: "(510)\u00a0890\u20110298",
     phoneHref: "tel:5108900298",
   },
   {
-    city: "North Hollywood",
-    brand: "Cali K9\u00ae North Hollywood",
+    city: "Los Angeles",
+    brand: "Cali K9\u00ae Los Angeles",
     phone: "(510)\u00a0890\u20110298",
     phoneHref: "tel:5108900298",
   },
@@ -37,23 +37,17 @@ const LOCATIONS = [
     phone: "(510)\u00a0890\u20110298",
     phoneHref: "tel:5108900298",
   },
-  {
-    city: "Brooklyn",
-    brand: "Cali K9\u00ae Brooklyn",
-    phone: "(510)\u00a0890\u20110298",
-    phoneHref: "tel:5108900298",
-  },
 ];
 
 const BUSINESS_HOURS = [
   { day: "Tue \u2013 Sat", time: "11am \u2013 8pm" },
-  { day: "Sunday (San Jose)", time: "11am \u2013 5pm" },
+  { day: "Sunday (Bay Area)", time: "11am \u2013 5pm" },
   { day: "Monday", time: "Closed", closed: true },
 ];
 
 const TRAINING_HOURS = [
   { day: "Tue \u2013 Sat", time: "11am \u2013 8pm" },
-  { day: "Sunday (San Jose)", time: "11am \u2013 5pm" },
+  { day: "Sunday (Bay Area)", time: "11am \u2013 5pm" },
   { day: "Monday", time: "Closed", closed: true },
 ];
 
@@ -165,7 +159,7 @@ export default function ContactPage() {
               We&rsquo;re Here To Help
             </span>
             <span className="font-ui text-sm font-bold tracking-[2px] uppercase text-[#7B8CC4]">
-              San Jose &middot; North Hollywood &middot; Brooklyn &middot; Miami
+              Bay Area &middot; Los Angeles &middot; Miami
             </span>
           </div>
           <h1 className="font-display text-[clamp(40px,6vw,72px)] leading-none tracking-[1px] text-white mb-5">

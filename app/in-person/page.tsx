@@ -15,17 +15,17 @@ import PaymentPlansSection from "@/components/PaymentPlansSection";
 export const metadata: Metadata = {
   title: "In-Person Dog Training",
   description:
-    "Hands-on, in-person dog training with certified Cali K9 trainers. VIP one-on-one training, plus Elite 24-session and 12-session packages. San Jose, North Hollywood, Brooklyn & Miami.",
+    "Hands-on, in-person dog training with certified Cali K9 trainers. VIP one-on-one training, plus Elite 24-session and 12-session packages. Bay Area, Los Angeles & Miami.",
   openGraph: {
     title: "In-Person Dog Training | Cali K9\u00ae",
     description:
-      "Hands-on, in-person dog training with certified Cali K9 trainers. VIP one-on-one training, plus Elite 24-session and 12-session packages. San Jose, North Hollywood, Brooklyn & Miami.",
+      "Hands-on, in-person dog training with certified Cali K9 trainers. VIP one-on-one training, plus Elite 24-session and 12-session packages. Bay Area, Los Angeles & Miami.",
     url: "https://calik9.com/in-person",
     images: ["https://calik9.com/images/cdn/66a311486dce452f20d2ffcd.webp"],
   },
 };
 
-const LOCATIONS = ["San Jose, CA", "North Hollywood, CA", "Brooklyn, NY", "Miami, FL"];
+const LOCATIONS = ["Bay Area, CA", "Los Angeles, CA", "Miami, FL"];
 
 const MINI_CELEBS = [
   { name: "Kevin Hart", image: "/images/celebs/kevin-hart.png" },

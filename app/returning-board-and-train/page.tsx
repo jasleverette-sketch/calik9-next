@@ -143,7 +143,7 @@ export default function ReturningBoardAndTrainPage() {
                 {[
                   "Available to returning Cali K9 clients only — dog must have completed a prior Cali K9 program",
                   "Dogs must be up to date on vaccinations including Bordetella (kennel cough)",
-                  "Available in Bay Area, CA, Los Angeles, CA, Miami, FL, and New York, NY",
+                  "Available in Bay Area, CA, Los Angeles, CA, and Miami, FL",
                   "Spots are limited — contact us to check current availability",
                 ].map((note) => (
                   <li
