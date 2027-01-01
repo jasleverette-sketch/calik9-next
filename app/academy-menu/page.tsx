@@ -43,6 +43,7 @@ const PLANS = [
     items: [
       "Everything in the Academy, for 6 months",
       "4 Train With Jas coaching sessions",
+      "Trainer-led weekly classes",
       "Troubleshooting, video review & feedback",
       "Accountability & roadmap adjustments",
       "Certificate of Completion",
@@ -62,7 +63,8 @@ const PLANS = [
     items: [
       "1 year of the Cali K9 Academy, every update included",
       "1 year of coaching & private WhatsApp access",
-      "1 year of unlimited Train With Jas & Academy training sessions",
+      "1 year of unlimited Train With Jas sessions",
+      "1 year of trainer-led weekly classes",
       "Priority video feedback",
       "Advanced workshops & the All Access community",
       "Preferred member pricing & Turbo Treats bonus",
@@ -76,7 +78,7 @@ const COMPARE: { label: string; values: [string, string, string] }[] = [
   { label: "50-Step Roadmap™ & all 8 modules", values: ["✓", "✓", "✓"] },
   { label: "Kickstart with Jas", values: ["✓", "✓", "✓"] },
   { label: "Private member community", values: ["✓", "✓", "✓ All Access community"] },
-  { label: "Weekly trainer-led live Zoom sessions", values: ["—", "✓", "✓"] },
+  { label: "Trainer-led weekly classes", values: ["—", "✓", "✓"] },
   { label: "Train With Jas coaching sessions", values: ["—", "4 sessions", "Unlimited for 1 year"] },
   { label: "Video review & personal feedback", values: ["—", "✓", "✓ Priority"] },
   { label: "Private WhatsApp support", values: ["—", "—", "✓ 1 year"] },

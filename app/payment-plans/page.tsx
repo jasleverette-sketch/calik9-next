@@ -105,7 +105,7 @@ const ONLINE: Plan[] = [
       "4 Train With Jas Coaching Sessions",
       "Complete 50-Step Roadmap™, all 8 modules",
       "Full training video library",
-      "Weekly trainer-led live sessions (Tuesday & Wednesday)",
+      "Trainer-led weekly classes",
       "Troubleshooting, video review & feedback",
       "Accountability & roadmap adjustments",
       "Certificate of Completion",
@@ -124,7 +124,7 @@ const ONLINE: Plan[] = [
     items: [
       "1 Year of the Cali K9 Academy",
       "1 Year of Unlimited Train With Jas Sessions",
-      "1 year of unlimited Academy training sessions",
+      "1 Year of Trainer-Led Weekly Classes",
       "1 year of coaching & private WhatsApp access",
       "Priority video feedback",
       "Advanced workshops",

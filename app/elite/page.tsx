@@ -19,7 +19,7 @@ const START_ORDER_URL = "/training-kit-upsell?tier=elite";
 const INCLUDED = [
   {
     title: "Full Cali K9 Academy",
-    desc: "The complete Cali K9 5 Pillar, 50-Step System™ — all 8 modules, the full 50-Step Roadmap, video curriculum, Saturday Kickstart, the Wednesday trainer-led Academy Live session, community, and Certificate of Completion eligibility.",
+    desc: "The complete Cali K9 5 Pillar, 50-Step System™ — all 8 modules, the full 50-Step Roadmap, video curriculum, Saturday Kickstart, community, and Certificate of Completion eligibility.",
   },
   {
     title: "6 Months Academy & Library Access",
@@ -30,8 +30,8 @@ const INCLUDED = [
     desc: "4 session tokens for live Saturday sessions with Jas at 10:00 AM Pacific / 1:00 PM Eastern, redeemable anytime throughout your full 6-month term.",
   },
   {
-    title: "Wednesday Troubleshooting & Accountability",
-    desc: "Live trainer-led coaching every Wednesday with a Cali K9 trainer for video review, coaching feedback, roadmap adjustments, and advanced problem-solving support.",
+    title: "Trainer-Led Weekly Classes",
+    desc: "Weekly classes led by a Cali K9 trainer, plus video review, coaching feedback, roadmap adjustments, and advanced problem-solving support.",
   },
 ];
 
@@ -56,8 +56,8 @@ const HOW_STEPS = [
 const COMPARE_ROWS = [
   { label: "50-Step Roadmap & Full Academy", academy: "✓", elite: "✓" },
   { label: "Academy & Library Access", academy: "Monthly", elite: "6 Months" },
-  { label: "Weekly Trainer-Led Live Zoom Sessions", academy: "—", elite: "✓" },
   { label: "Train With Jas Coaching Sessions", academy: "—", elite: "4 (via session tokens)" },
+  { label: "Trainer-Led Weekly Classes", academy: "—", elite: "✓" },
   { label: "Personalized training path", academy: "✓", elite: "✓" },
   { label: "Accountability & roadmap adjustments", academy: "—", elite: "✓" },
   { label: "Best positioning", academy: "Do it yourself", elite: "Do it with us" },
@@ -80,7 +80,8 @@ const PRICE_LIST = [
   "Full Cali K9 Academy — all 8 modules & the full 50-Step Roadmap",
   "6 months of Academy & video library access",
   "4 Train With Jas session tokens for Saturdays with Jas, valid for the full 6-month term",
-  "Wednesday trainer-led coaching: troubleshooting, video review & feedback",
+  "Trainer-led weekly classes",
+  "Troubleshooting, video review & feedback",
   "Accountability & roadmap adjustments + advanced problem-solving support",
   "Saturday Kickstart",
   "Certificate of Completion",
@@ -92,7 +93,7 @@ const PRICE_LIST = [
 const FAQS = [
   {
     q: "What's the difference between Academy and Elite?",
-    a: "Both run on the exact same Cali K9 5 Pillar, 50-Step System™. Academy is monthly, roadmap-only access — the system tells you what to do. Elite adds 6 months of Academy access, 4 Train With Jas session tokens for live Saturday sessions with Jas, and trainer-led coaching every Wednesday for troubleshooting, video review, feedback, and roadmap adjustments, to help make sure you're doing it correctly.",
+    a: "Both run on the exact same Cali K9 5 Pillar, 50-Step System™. Academy is monthly, roadmap-only access — the system tells you what to do. Elite adds 6 months of Academy access, 4 Train With Jas session tokens for live Saturday sessions with Jas, trainer-led weekly classes, and troubleshooting, video review, feedback, and roadmap adjustments, to help make sure you're doing it correctly.",
   },
   {
     q: "Is this a subscription?",

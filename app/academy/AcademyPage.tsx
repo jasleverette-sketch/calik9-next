@@ -222,7 +222,7 @@ const FAQS = [
   { q: "Can I cancel?", a: "Yes. There's no contract. Manage or cancel your membership anytime from your account. Your access continues through the end of your current billing period." },
   { q: "Can my spouse or family participate?", a: "Yes. One membership covers your household, so everyone can stay consistent with the same commands and approach." },
   { q: "When will I see progress?", a: "It depends on your dog and your consistency. Most members see noticeable changes within the first one to two modules, roughly two to three weeks." },
-  { q: "What's the difference between Academy, Elite and All Access?", a: "All three include the exact same Cali K9 method and 50-step roadmap. The difference is access, accountability and personalization. Academy is a $27/month membership with the full system and the live Saturday Kickstart call. Elite ($997) adds a 6-month term, 4 Train With Jas sessions and the weekly trainer-led Zoom sessions. All Access ($1,997, one-time) gives you a full year of Academy access, the weekly trainer-led Zoom sessions, coaching with private WhatsApp access, unlimited Train With Jas sessions, and priority video feedback." },
+  { q: "What's the difference between Academy, Elite and All Access?", a: "All three include the exact same Cali K9 method and 50-step roadmap. The difference is access, accountability and personalization. Academy is a $27/month membership with the full system and the live Saturday Kickstart call. Elite ($997) adds a 6-month term, 4 Train With Jas sessions and trainer-led weekly classes. All Access ($1,997, one-time) gives you a full year of Academy access, trainer-led weekly classes, coaching with private WhatsApp access, unlimited Train With Jas sessions, and priority video feedback." },
 ];
 
 function JoinCta({
@@ -519,8 +519,8 @@ export default function AcademyPage({ offer }: { offer: AcademyOffer }) {
                 <p className="font-body text-base text-white/70 leading-relaxed max-w-[560px] max-md:mx-auto">
                   This isn&rsquo;t a course you buy and forget. Every Saturday, the live
                   Kickstart call on Zoom shows you how the program works, what to train first
-                  and what to expect. Want weekly live coaching? Elite and All Access add
-                  trainer-led sessions and Train With Jas.
+                  and what to expect. Want more live coaching? Elite and All Access add
+                  trainer-led weekly classes and Train With Jas on Saturdays.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-4 max-[480px]:grid-cols-1">
