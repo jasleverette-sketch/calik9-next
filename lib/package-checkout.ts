@@ -37,12 +37,11 @@ export const PAYMENT_LINKS: Record<string, string | null> = {
   "elite-treats": "https://link.fastpaydirect.com/payment-link/6aa8922fceb12d9fc1a8ce53", // $1,024
   "vip": "https://link.fastpaydirect.com/payment-link/6aa8929fceb12d9fc1a8ce54", // $2,497
   "vip-treats": "https://link.fastpaydirect.com/payment-link/6aa892c932f95ae35594aa1e", // $2,524
-  // Academy moved to $27/mo (Jan 2027). The old $97/mo links are paused until
-  // the $27 links exist; the checkout buttons show a "being updated" note.
-  // Old: academy 6a9617c6d6768df054449011, -kit 6abae8c1c0e70c7fefb711c8, -treats 6abae9b8c0e70c7fefb711ce
-  "academy": null, // $27/mo — PASTE GHL LINK → /program-welcome?tier=academy&total=27
-  "academy-kit": null, // $27/mo + $197 kit — PASTE GHL LINK → /program-welcome?tier=academy&total=224
-  "academy-treats": null, // $27/mo + $27 treats — PASTE GHL LINK → /program-welcome?tier=academy&total=54
+  // Academy moved to $27/mo (Jan 2027): same GHL links, switched to the
+  // "CALI K9 ACADEMY $27/month" price, redirects updated to the new totals.
+  "academy": "https://link.fastpaydirect.com/payment-link/6a9617c6d6768df054449011", // $27/mo → /program-welcome?tier=academy&total=27
+  "academy-kit": "https://link.fastpaydirect.com/payment-link/6abae8c1c0e70c7fefb711c8", // $27/mo + $197 kit → /program-welcome?tier=academy&total=224
+  "academy-treats": "https://link.fastpaydirect.com/payment-link/6abae9b8c0e70c7fefb711ce", // $27/mo + $27 treats → /program-welcome?tier=academy&total=54
   "all-access": "https://link.fastpaydirect.com/payment-link/6ac6aa85075ea22a20cdcf99", // $1,997 → /program-welcome?tier=all-access&total=1997
   "all-access-kit": "https://link.fastpaydirect.com/payment-link/6b1713005655bbe50c8cdc2b", // $1,997 + $197 kit = $2,194 → /program-welcome?tier=all-access&total=2194
   "all-access-treats": "https://link.fastpaydirect.com/payment-link/6b1713fc69d7f15863abf625", // $1,997 + $27 treats = $2,024 → /program-welcome?tier=all-access&total=2024
