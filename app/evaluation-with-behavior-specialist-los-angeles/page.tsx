@@ -16,7 +16,7 @@ import StreetDogMission from "@/components/StreetDogMission";
 export const metadata: Metadata = {
   title: "Dog Behavior Evaluation",
   description:
-    "Book a behavior evaluation with Cali K9\u00ae. Our experts pinpoint the root cause and give you a custom training roadmap. Discover your dog\u2019s path to transformation.",
+    "Book a behavior evaluation with Cali K9\u00ae, serving the San Fernando Valley, Hollywood, the Westside and the beach cities to Long Beach. Our experts give you a custom training roadmap.",
   openGraph: {
     title: "Dog Behavior Evaluation | Cali K9\u00ae",
     description:
@@ -184,6 +184,10 @@ const FAQ_ITEMS = [
   {
     q: "What breeds and ages do you work with?",
     a: "All breeds, all ages \u2014 from 8-week-old puppies to 12-year-old seniors. From Chihuahuas to Belgian Malinois. We specialize in high-drive and working breeds but our system works across all temperaments. There is no dog we won\u2019t evaluate.",
+  },
+  {
+    q: "Which parts of Los Angeles do you serve?",
+    a: "We work with dog owners across the San Fernando Valley, Hollywood and the Westside, Santa Monica, Marina del Rey and the beach cities down to Long Beach. Your evaluation happens by phone, so you can book from anywhere, and if in-person training is the right next step we\u2019ll go over your options on the call.",
   },
   {
     q: "How soon can I get an evaluation?",

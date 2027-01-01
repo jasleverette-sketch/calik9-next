@@ -95,8 +95,8 @@ const SPECIALIZATIONS = [
 ];
 
 const LOCATIONS = [
-  { name: "Bay Area, CA", desc: "Our flagship facility, with in-person training and group classes for the Bay Area." },
-  { name: "Los Angeles, CA", desc: "In-person training and classes for the Los Angeles area." },
+  { name: "Bay Area, CA", desc: "Our flagship location, with in-person training and group classes serving San Francisco, the East Bay, the South Bay and the Peninsula." },
+  { name: "Los Angeles, CA", desc: "In-person training and classes serving the San Fernando Valley, Hollywood and the Westside, Santa Monica, Marina del Rey and the beach cities down to Long Beach." },
   { name: "Miami, FL", desc: "In-person training and classes on the East Coast, to the same Cali K9 standard." },
   { name: "Online \u00b7 Worldwide", desc: "The full 5-Pillar Online Program and Zoom Group Classes available to clients anywhere in the world.", globe: true },
 ];

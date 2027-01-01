@@ -369,7 +369,7 @@ export default function AboutPage() {
               <p className="font-body text-[15px] text-white/70 leading-[1.85] mb-8">
                 Voted Best Dog Trainer by Metro Silicon Valley&apos;s readers
                 &mdash; a title Cali K9 has received multiple times year after
-                year since 2012. Serving the Bay Area, Los Angeles, Miami,
+                year since 2012. Serving the Bay Area (San Francisco, the East Bay, the South Bay and the Peninsula), Los Angeles (the San Fernando Valley, Hollywood and the Westside, Santa Monica, Marina del Rey and the beach cities down to Long Beach), Miami,
                 and online, the Cali K9&reg; 5-Pillar Method is recognized
                 as the standard for professional dog training in the region.
               </p>

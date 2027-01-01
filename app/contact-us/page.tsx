@@ -22,12 +22,14 @@ const LOCATIONS = [
   {
     city: "Bay Area",
     brand: "Cali K9\u00ae Bay Area",
+    areas: "San Francisco, the East Bay, the South Bay and the Peninsula",
     phone: "(510)\u00a0890\u20110298",
     phoneHref: "tel:5108900298",
   },
   {
     city: "Los Angeles",
     brand: "Cali K9\u00ae Los Angeles",
+    areas: "the San Fernando Valley, Hollywood and the Westside, Santa Monica, Marina del Rey and the beach cities down to Long Beach",
     phone: "(510)\u00a0890\u20110298",
     phoneHref: "tel:5108900298",
   },
@@ -306,6 +308,9 @@ export default function ContactPage() {
                     <div className="font-ui text-xs font-bold tracking-[3px] uppercase text-white/40 mb-4">
                       {loc.brand}
                     </div>
+                    {"areas" in loc && loc.areas && (
+                      <p className="font-body text-sm text-white/70 leading-relaxed mb-4">Serving {loc.areas}</p>
+                    )}
                     {loc.phone && (
                       <div className="flex gap-2.5 items-start">
                         <PhoneSmallIcon className="text-blue-400 shrink-0 mt-0.5" />

@@ -12,7 +12,7 @@ import { dedupeProductsByTitle, getProductsByCollection, isServiceProduct } from
 export const metadata = {
   title: "Elite Dog Training | Cali K9\u00ae",
   description:
-    "Cali K9\u00ae \u2014 elite dog training by Jas Leverette, star of Netflix\u2019s Canine Intervention. 15+ years, 10,000+ dogs transformed. the Bay Area, Los Angeles, Miami & online.",
+    "Cali K9\u00ae \u2014 elite dog training by Jas Leverette, star of Netflix\u2019s Canine Intervention. 15+ years, 10,000+ dogs transformed. Serving San Francisco and the Bay Area, Los Angeles from the Valley to Long Beach, Miami & online.",
 };
 
 const MARQUEE_ITEMS = [

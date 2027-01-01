@@ -95,7 +95,7 @@ export default function InPersonPage() {
             <div className="font-ui text-xs font-bold tracking-[2px] uppercase text-white/45 mb-3">
               Classes take place at our facilities in:
             </div>
-            <div className="flex flex-wrap gap-2 mb-8">
+            <div className="flex flex-wrap gap-2 mb-3">
               {LOCATIONS.map((city) => (
                 <span
                   key={city}
@@ -105,6 +105,10 @@ export default function InPersonPage() {
                 </span>
               ))}
             </div>
+            <p className="font-body text-[14px] text-white/65 mb-8 leading-relaxed">
+              Bay Area: San Francisco, the East Bay, the South Bay and the Peninsula.<br />
+              Los Angeles: The San Fernando Valley, Hollywood and the Westside, Santa Monica, Marina del Rey and the beach cities down to Long Beach.
+            </p>
           </>
         }
       >
